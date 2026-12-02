@@ -30,6 +30,7 @@ from auto_explore.core.navigation import (
     _task_mentions_swipe,
 )
 from auto_explore.core.prompting import build_auto_decider_messages
+from auto_explore.core.safety import find_sensitive_action_reason, find_sensitive_input_context_reason
 
 try:
     from utils.parse_xml import parse_bounds
@@ -235,7 +236,7 @@ def _task_requires_search_input(task_text: str) -> bool:
     text = str(task_text or "").lower()
     has_search = any(keyword in text for keyword in _SEARCH_KEYWORDS)
     has_input = any(keyword in text for keyword in _INPUT_KEYWORDS)
-    return has_search and has_input
+    return (has_search and has_input) or _task_mentions_top_search_control(text)
 
 
 def _task_allows_text_input(task_text: str) -> bool:
@@ -312,6 +313,106 @@ def _extract_search_or_edit_bounds(hierarchy_text: str) -> List[List[int]]:
     return bounds_list
 
 
+def _bbox_area(bbox: List[int]) -> int:
+    return max(1, (bbox[2] - bbox[0]) * (bbox[3] - bbox[1]))
+
+
+def _bbox_center(bbox: List[int]) -> tuple[float, float]:
+    return (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2
+
+
+def _task_mentions_bottom_nav(task_text: str) -> bool:
+    text = str(task_text or "").lower()
+    return any(
+        keyword in text
+        for keyword in (
+            "bottom",
+            "navigation",
+            "nav",
+            "tab",
+            "\u5e95\u90e8",
+            "\u5bfc\u822a",
+            "\u5bfc\u822a\u680f",
+            "\u6807\u7b7e",
+        )
+    )
+
+
+def _task_mentions_top_search_control(task_text: str, target_element: str = "") -> bool:
+    text = f"{task_text or ''} {target_element or ''}".lower()
+    has_search = any(keyword in text for keyword in _SEARCH_KEYWORDS)
+    return has_search and (
+        "\u641c\u7d22\u6846" in text
+        or "\u9876\u90e8" in text
+        or "search box" in text
+        or "search field" in text
+        or any(keyword in text for keyword in _INPUT_KEYWORDS)
+    )
+
+
+def _task_mentions_list_content(task_text: str) -> bool:
+    text = str(task_text or "").lower()
+    return any(
+        keyword in text
+        for keyword in (
+            "first",
+            "list",
+            "item",
+            "post",
+            "topic",
+            "\u7b2c\u4e00",
+            "\u5b8c\u6574\u53ef\u89c1",
+            "\u5217\u8868",
+            "\u6761\u76ee",
+            "\u70ed\u641c",
+            "\u8bdd\u9898",
+            "\u535a\u6587",
+        )
+    )
+
+
+def _choose_bbox_for_task(
+    bounds: List[List[int]],
+    *,
+    step_task: str = "",
+    target_element: str = "",
+    img_w: Optional[int] = None,
+    img_h: Optional[int] = None,
+) -> Optional[List[int]]:
+    if not bounds:
+        return None
+
+    if img_h and _task_mentions_bottom_nav(step_task):
+        bottom_bounds = [bbox for bbox in bounds if _bbox_center(bbox)[1] >= img_h * 0.78]
+        if bottom_bounds:
+            return min(bottom_bounds, key=_bbox_area)
+        logging.info("Hierarchy target bounds rejected for bottom-nav task; no bottom candidate found.")
+        return None
+
+    if img_w and img_h and _task_mentions_top_search_control(step_task, target_element):
+        top_bounds = [
+            bbox
+            for bbox in bounds
+            if _bbox_center(bbox)[1] <= img_h * 0.25 and (bbox[2] - bbox[0]) >= img_w * 0.25
+        ]
+        if top_bounds:
+            return max(top_bounds, key=lambda b: (b[2] - b[0]) * 3 + (b[3] - b[1]))
+        logging.info("Hierarchy target bounds rejected for top-search task; no top search-like candidate found.")
+        return None
+
+    if img_h and _task_mentions_list_content(step_task):
+        content_bounds = [
+            bbox
+            for bbox in bounds
+            if img_h * 0.08 <= _bbox_center(bbox)[1] <= img_h * 0.88
+        ]
+        if content_bounds:
+            return min(content_bounds, key=lambda b: (b[1], b[0], _bbox_area(b)))
+        return None
+
+    return min(bounds, key=_bbox_area)
+
+
 def _contains_obvious_non_target(target_element: str, task_text: str) -> bool:
     target_lower = str(target_element or "").lower()
     task_lower = str(task_text or "").lower()
@@ -353,6 +454,91 @@ def _validate_decider_target_alignment(
             raise DeciderTargetMismatch(
                 f"decider_target_mismatch: decider target {target_element!r} conflicts with task target {task_target!r}"
             )
+
+
+def _can_downgrade_search_click_input_to_click(
+    *,
+    step_task: str,
+    target_element: str,
+    mismatch: Exception,
+) -> bool:
+    if not (_task_requires_search_input(step_task) and _task_mentions_top_search_control(step_task, target_element)):
+        return False
+    text = str(mismatch).lower()
+    return "search/input" in text
+
+
+def _extract_texts_for_bbox(hierarchy_text: str, bbox: Optional[List[int]]) -> List[str]:
+    if not hierarchy_text or not bbox:
+        return []
+
+    x1, y1, x2, y2 = bbox
+    cx = (x1 + x2) // 2
+    cy = (y1 + y2) // 2
+    texts: List[str] = []
+
+    def _append_from_attrs(attrs: Dict[str, Any]) -> None:
+        bounds = _coerce_bounds(attrs.get("bounds") or attrs.get("rect"))
+        if not bounds:
+            return
+        bx1, by1, bx2, by2 = bounds
+        if not (bx1 - 16 <= cx <= bx2 + 16 and by1 - 16 <= cy <= by2 + 16):
+            return
+        for key in ("text", "content-desc", "contentDescription", "label", "name", "title"):
+            value = attrs.get(key)
+            if isinstance(value, str) and value.strip():
+                texts.append(value.strip())
+
+    if hierarchy_text.lstrip().startswith("<"):
+        try:
+            import xml.etree.ElementTree as ET
+
+            root = ET.fromstring(hierarchy_text)
+        except Exception:
+            return []
+        for node in root.iter():
+            _append_from_attrs(dict(node.attrib))
+        return texts
+
+    try:
+        payload = json.loads(hierarchy_text)
+    except Exception:
+        return []
+
+    def _walk(node: Any) -> None:
+        if isinstance(node, dict):
+            attrs = node.get("attributes") if isinstance(node.get("attributes"), dict) else node
+            if isinstance(attrs, dict):
+                _append_from_attrs(attrs)
+            for value in node.values():
+                _walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                _walk(item)
+
+    _walk(payload)
+    return texts
+
+
+def _sensitive_action_guard_reason(
+    *,
+    action: str,
+    step_task: str,
+    params: Dict[str, Any],
+    hierarchy_text: str,
+    bbox: Optional[List[int]],
+) -> Optional[str]:
+    target_element = str(params.get("target_element", "") or "")
+    overlapping_text = " ".join(_extract_texts_for_bbox(hierarchy_text, bbox))
+    reason = find_sensitive_action_reason(step_task, target_element, overlapping_text)
+    if reason:
+        return reason
+
+    if action in {"click_input", "input"}:
+        input_context_reason = find_sensitive_input_context_reason(step_task, target_element, overlapping_text)
+        if input_context_reason:
+            return input_context_reason
+    return None
 
 
 def _hierarchy_has_focus_or_editable(hierarchy_text: str) -> bool:
@@ -452,12 +638,37 @@ def resolve_action_bbox(
     *,
     use_qwen3: bool,
     target_element: str = "",
+    step_task: str = "",
 ) -> List[int]:
+    if _task_mentions_top_search_control(step_task, target_element):
+        search_bounds = _extract_search_or_edit_bounds(hierarchy_text)
+        best_search = _choose_bbox_for_task(
+            search_bounds,
+            step_task=step_task,
+            target_element=target_element,
+            img_w=img_w,
+            img_h=img_h,
+        )
+        if best_search:
+            logging.info("\033[92mBBox resolved by visible search/input control: %s.\033[0m", best_search)
+            return best_search
+
     target_bounds = _extract_text_bounds_from_hierarchy_text(hierarchy_text, target_element)
     if target_bounds:
-        best = min(target_bounds, key=lambda b: max(1, (b[2] - b[0]) * (b[3] - b[1])))
-        logging.info("\033[92mBBox resolved by target text '%s': %s.\033[0m", target_element, best)
-        return best
+        best = _choose_bbox_for_task(
+            target_bounds,
+            step_task=step_task,
+            target_element=target_element,
+            img_w=img_w,
+            img_h=img_h,
+        )
+        if best:
+            logging.info("\033[92mBBox resolved by target text '%s': %s.\033[0m", target_element, best)
+            return best
+        logging.info(
+            "\033[93mTarget text '%s' matched hierarchy, but no bbox fit task semantics. Falling back.\033[0m",
+            target_element,
+        )
 
     candidates = _candidate_absolute_bboxes(raw_bbox, img_w, img_h, use_qwen3)
     if not candidates:
@@ -640,6 +851,7 @@ def execute_decider_one_step(
     step_index: int,
     runtime,
     history: Optional[List[str]] = None,
+    enable_sensitive_action_guard: bool = False,
 ) -> Dict[str, Any]:
     """Execute one decider step and persist its step-local artifacts."""
     metrics = runtime.metrics
@@ -665,23 +877,36 @@ def execute_decider_one_step(
     if allow_hierarchy_text_decider and runtime.features.hierarchy_text_decider and target_text and bounds_from_text:
         green = "\033[92m"
         reset = "\033[0m"
-        logging.info(f"{green}Using hierarchy_text_UI bbox for click target: {target_text}{reset}")
-        best_bbox = min(bounds_from_text, key=lambda b: max(1, (b[2] - b[0]) * (b[3] - b[1])))
-        if use_qwen3:
-            size = _get_current_screen_size(device_type)
-            if size:
-                img_w, img_h = size
+        size = _get_current_screen_size(device_type)
+        img_w = img_h = None
+        if size:
+            img_w, img_h = size
+        best_bbox = _choose_bbox_for_task(
+            bounds_from_text,
+            step_task=step_task,
+            target_element=target_text,
+            img_w=img_w,
+            img_h=img_h,
+        )
+        if best_bbox:
+            logging.info(f"{green}Using hierarchy_text_UI bbox for click target: {target_text}{reset}")
+            if use_qwen3 and img_w and img_h:
                 best_bbox = _convert_bbox_to_qwen3_relative(best_bbox, img_w, img_h)
-        decider_resp = {
-            "action": "click",
-            "parameters": {"bbox": best_bbox, "target_element": target_text},
-            "reasoning": f"Hierarchy text matched the target: {target_text}",
-        }
-        trace["T2"] = trace["T1"]
-        trace["T3"] = trace["T1"]
-        trace["T4"] = trace["T1"]
-        trace["t3_note"] = "hierarchy_shortcut"
-    else:
+            decider_resp = {
+                "action": "click",
+                "parameters": {"bbox": best_bbox, "target_element": target_text},
+                "reasoning": f"Hierarchy text matched the target: {target_text}",
+            }
+            trace["T2"] = trace["T1"]
+            trace["T3"] = trace["T1"]
+            trace["T4"] = trace["T1"]
+            trace["t3_note"] = "hierarchy_shortcut"
+        else:
+            logging.info(
+                "\033[93mHierarchy text matches target '%s' but no bbox fits task semantics; using model output.\033[0m",
+                target_text,
+            )
+    if decider_resp is None:
         red = "\033[91m"
         reset = "\033[0m"
         logging.info(f"{red}Using model output bbox (decider).{reset}")
@@ -816,6 +1041,7 @@ def execute_decider_one_step(
                 img_h,
                 use_qwen3=use_qwen3,
                 target_element=str(params.get("target_element", "")),
+                step_task=step_task,
             )
         _validate_decider_target_alignment(
             hierarchy_text=pre_action_hierarchy_text,
@@ -824,6 +1050,16 @@ def execute_decider_one_step(
             bbox=bbox,
             target_element=str(params.get("target_element", "")),
         )
+        if enable_sensitive_action_guard:
+            guard_reason = _sensitive_action_guard_reason(
+                action=action,
+                step_task=step_task,
+                params=params,
+                hierarchy_text=pre_action_hierarchy_text,
+                bbox=bbox,
+            )
+            if guard_reason:
+                raise DeciderTargetMismatch(f"sensitive_action_guard: blocked {guard_reason} for task {step_task!r}")
         x1, y1, x2, y2 = bbox
         x, y = (x1 + x2) // 2, (y1 + y2) // 2
         device.click(x, y)
@@ -840,26 +1076,89 @@ def execute_decider_one_step(
                 img_h,
                 use_qwen3=use_qwen3,
                 target_element=str(params.get("target_element", "")),
+                step_task=step_task,
             )
-        _validate_decider_target_alignment(
-            hierarchy_text=pre_action_hierarchy_text,
-            step_task=step_task,
-            action=action,
-            bbox=bbox,
-            target_element=str(params.get("target_element", "")),
-        )
-        x1, y1, x2, y2 = bbox
-        x, y = (x1 + x2) // 2, (y1 + y2) // 2
-        post_input_hierarchy_text = _perform_text_input(
-            device=device,
-            device_type=device_type,
-            hierarchy_before=pre_action_hierarchy_text,
-            bbox=[x1, y1, x2, y2],
-            text=text,
-        )
-        action_record.update({"position_x": x, "position_y": y, "bounds": [x1, y1, x2, y2], "text": text})
+        try:
+            _validate_decider_target_alignment(
+                hierarchy_text=pre_action_hierarchy_text,
+                step_task=step_task,
+                action=action,
+                bbox=bbox,
+                target_element=str(params.get("target_element", "")),
+            )
+        except DeciderTargetMismatch as exc:
+            if not _can_downgrade_search_click_input_to_click(
+                step_task=step_task,
+                target_element=str(params.get("target_element", "")),
+                mismatch=exc,
+            ):
+                raise
+            logging.warning(
+                "\033[93mDecider click_input target is not a verified input control; downgrading to click search entry: %s (%s)\033[0m",
+                step_task,
+                exc,
+            )
+            action = "click"
+            decider_resp["action"] = "click"
+            params.pop("text", None)
+            react_item["function"]["name"] = action
+            react_item["function"]["parameters"] = params
+            action_record["type"] = action
+            if enable_sensitive_action_guard:
+                guard_reason = _sensitive_action_guard_reason(
+                    action=action,
+                    step_task=step_task,
+                    params=params,
+                    hierarchy_text=pre_action_hierarchy_text,
+                    bbox=bbox,
+                )
+                if guard_reason:
+                    raise DeciderTargetMismatch(f"sensitive_action_guard: blocked {guard_reason} for task {step_task!r}")
+            x1, y1, x2, y2 = bbox
+            x, y = (x1 + x2) // 2, (y1 + y2) // 2
+            device.click(x, y)
+            action_record.update(
+                {
+                    "position_x": x,
+                    "position_y": y,
+                    "bounds": [x1, y1, x2, y2],
+                    "downgraded_from": "click_input",
+                    "intended_text": text,
+                }
+            )
+        else:
+            if enable_sensitive_action_guard:
+                guard_reason = _sensitive_action_guard_reason(
+                    action=action,
+                    step_task=step_task,
+                    params=params,
+                    hierarchy_text=pre_action_hierarchy_text,
+                    bbox=bbox,
+                )
+                if guard_reason:
+                    raise DeciderTargetMismatch(f"sensitive_action_guard: blocked {guard_reason} for task {step_task!r}")
+            x1, y1, x2, y2 = bbox
+            x, y = (x1 + x2) // 2, (y1 + y2) // 2
+            post_input_hierarchy_text = _perform_text_input(
+                device=device,
+                device_type=device_type,
+                hierarchy_before=pre_action_hierarchy_text,
+                bbox=[x1, y1, x2, y2],
+                text=text,
+            )
+            action_record.update({"position_x": x, "position_y": y, "bounds": [x1, y1, x2, y2], "text": text})
     elif action == "input":
         text = params.get("text", "")
+        if enable_sensitive_action_guard:
+            guard_reason = _sensitive_action_guard_reason(
+                action=action,
+                step_task=step_task,
+                params=params,
+                hierarchy_text=pre_action_hierarchy_text,
+                bbox=None,
+            )
+            if guard_reason:
+                raise DeciderTargetMismatch(f"sensitive_action_guard: blocked {guard_reason} for task {step_task!r}")
         post_input_hierarchy_text = _perform_text_input(
             device=device,
             device_type=device_type,
@@ -946,6 +1245,7 @@ __all__ = [
     "_extract_click_target_text",
     "_extract_search_or_edit_bounds",
     "_extract_text_bounds_from_hierarchy_text",
+    "_sensitive_action_guard_reason",
     "_task_requires_search_input",
     "execute_decider_one_step",
     "refine_bbox_with_hierarchy",

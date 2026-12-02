@@ -11,7 +11,7 @@ NUMBERED_IMAGE_PATTERN = re.compile(r"^(?P<index>\d+)\.(jpg|jpeg|png)$", re.IGNO
 
 
 def _read_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def _is_trace_dir(path: Path) -> bool:

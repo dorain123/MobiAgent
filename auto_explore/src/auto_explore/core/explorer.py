@@ -424,11 +424,23 @@ def call_explorer_model(
     breadth: int,
     action_history: List[Dict[str, Any]],
     already_explored: Optional[List[str]] = None,
+    app_profile: Optional[str] = None,
+    app_profile_coverage: Optional[Dict[str, int]] = None,
+    refill_context: Optional[Dict[str, Any]] = None,
     metrics=None,
     trace_meta: Optional[Dict[str, Any]] = None,
     disable_thinking: bool = False,
 ) -> tuple[List[Dict[str, Any]], Optional[Dict[str, Any]]]:
-    prompt = build_explorer_prompt(depth, breadth, hierarchy_text, action_history, already_explored=already_explored)
+    prompt = build_explorer_prompt(
+        depth,
+        breadth,
+        hierarchy_text,
+        action_history,
+        already_explored=already_explored,
+        app_profile=app_profile,
+        app_profile_coverage=app_profile_coverage,
+        refill_context=refill_context,
+    )
 
     messages = [
         {
@@ -495,12 +507,11 @@ def call_explorer_model(
                     {
                         "rank": candidate.get("rank", i),
                         "single_step_task": task,
+                        "profile_goal": str(candidate.get("profile_goal", "other")).strip() or "other",
+                        "action_kind": str(candidate.get("action_kind", "other")).strip() or "other",
                         "reason": str(candidate.get("reason", "")).strip(),
                     }
                 )
-
-            if not normalized:
-                raise ValueError("No valid candidates returned")
 
             popup_info: Optional[Dict[str, Any]] = None
             raw_popup = parsed.get("popup")
@@ -510,6 +521,9 @@ def call_explorer_model(
                     popup_info = {"detected": True, "close_point": list(close_pt)}
                 else:
                     popup_info = {"detected": True, "close_point": None}
+
+            if not normalized and popup_info is None:
+                raise ValueError("No valid candidates returned")
 
             if metrics is not None:
                 timeline["candidate_count"] = len(normalized)

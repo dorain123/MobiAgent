@@ -36,6 +36,8 @@ def default_experiments(base_flags: Optional[FeatureFlags] = None) -> List[Ablat
         AblationExperiment("E8_no_async_artifact_io", base.with_overrides(async_artifact_io=False), False),
         AblationExperiment("E9_no_concurrent_fingerprint", base.with_overrides(concurrent_fingerprint=False), False),
         AblationExperiment("E10_no_hierarchy_text_decider", base.with_overrides(hierarchy_text_decider=False), False),
+        AblationExperiment("E11_no_profile_priority_ordering", base.with_overrides(profile_priority_ordering=False), False),
+        AblationExperiment("E12_no_unchanged_action_retry", base.with_overrides(unchanged_action_retry=False), False),
         AblationExperiment("U0_ui_collect_off", base, False),
         AblationExperiment("U1_ui_collect_on", base, True),
     ]
@@ -118,6 +120,35 @@ def _write_json(path: Path, payload: Mapping[str, Any]) -> None:
     path.write_text(json.dumps(dict(payload), ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _run_command_with_live_log(cmd: List[str], *, log_path: Path, cwd: Path, env: Mapping[str, str]) -> None:
+    with log_path.open("wb") as log_file:
+        log_file.write(codecs.BOM_UTF8)
+        log_file.flush()
+        process = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            cwd=str(cwd),
+            env=dict(env),
+        )
+        assert process.stdout is not None
+        for chunk in iter(lambda: process.stdout.readline(), b""):
+            if not chunk:
+                break
+            log_file.write(chunk)
+            log_file.flush()
+            try:
+                sys.stdout.buffer.write(chunk)
+                sys.stdout.buffer.flush()
+            except AttributeError:
+                sys.stdout.write(chunk.decode("utf-8", errors="replace"))
+                sys.stdout.flush()
+
+        return_code = process.wait()
+        if return_code != 0:
+            raise subprocess.CalledProcessError(return_code, cmd)
+
+
 def run_ablation(
     *,
     base_args: List[str],
@@ -128,15 +159,24 @@ def run_ablation(
 ) -> Dict[str, Any]:
     output_root.mkdir(parents=True, exist_ok=True)
     per_experiment_summary: Dict[str, Any] = {}
+    total_experiments = len(experiments)
 
-    for experiment in experiments:
+    for experiment_index, experiment in enumerate(experiments, 1):
         metrics_payloads: List[Mapping[str, Any]] = []
         experiment_root = output_root / experiment.name
         experiment_root.mkdir(parents=True, exist_ok=True)
+        print(
+            f"[ablation] collection experiment {experiment_index}/{total_experiments}: {experiment.name}",
+            flush=True,
+        )
         for run_index in range(1, repeats + 1):
             run_dir = experiment_root / f"run_{run_index:03d}"
             run_dir.mkdir(parents=True, exist_ok=True)
             log_path = run_dir / "runner.log"
+            print(
+                f"[ablation]   run {run_index}/{repeats} start: {experiment.name} -> {run_dir}",
+                flush=True,
+            )
             cmd = build_auto_search_command(
                 python_executable=python_executable,
                 base_args=base_args,
@@ -144,20 +184,20 @@ def run_ablation(
                 output_dir=output_root,
                 run_index=run_index,
             )
-            with log_path.open("wb") as log_file:
-                log_file.write(codecs.BOM_UTF8)
-                log_file.flush()
-                subprocess.run(
-                    cmd,
-                    check=True,
-                    stdout=log_file,
-                    stderr=subprocess.STDOUT,
-                    cwd=str(Path(__file__).resolve().parents[4]),
-                    env=_build_subprocess_env(),
-                )
+            _run_command_with_live_log(
+                cmd,
+                log_path=log_path,
+                cwd=Path(__file__).resolve().parents[4],
+                env=_build_subprocess_env(),
+            )
             metrics_path = run_dir / "metrics.json"
             metrics_payloads.append(_read_metrics(metrics_path))
+            print(
+                f"[ablation]   run {run_index}/{repeats} done: {experiment.name} metrics={metrics_path}",
+                flush=True,
+            )
 
+        print(f"[ablation] summarizing experiment: {experiment.name}", flush=True)
         summary = summarize_metric_runs(metrics_payloads)
         summary_payload = {
             "experiment": experiment.name,
@@ -167,6 +207,7 @@ def run_ablation(
         }
         per_experiment_summary[experiment.name] = summary_payload
         _write_json(experiment_root / "summary.json", summary_payload)
+        print(f"[ablation] summary written: {experiment_root / 'summary.json'}", flush=True)
 
     baseline_summary = per_experiment_summary.get("E0_full")
     ablation_metrics: Dict[str, Any] = {}

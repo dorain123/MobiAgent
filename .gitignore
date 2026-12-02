@@ -30,3 +30,9 @@ utils/experience/templates-new-bak.json
 .vscode/
 collect/auto/ui-semantic-output/
 
+# Auto Explore generated outputs may contain local paths, service URLs, and run logs.
+auto_explore/data/
+auto_explore/results/
+auto_explore/eval/results/
+auto_explore/scripts/results/
+

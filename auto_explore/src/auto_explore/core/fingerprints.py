@@ -520,15 +520,59 @@ def _extract_bounds_from_hierarchy_text(hierarchy_text: str) -> List[List[int]]:
     return _extract_bounds_from_json(obj)
 
 
-def _detect_countdown(text: str) -> bool:
+def _countdown_seconds_from_label(label: str) -> List[int]:
+    label = (label or "").strip()
+    if not label:
+        return []
+    seconds: List[int] = []
+    if re.fullmatch(r"\d{1,2}", label):
+        seconds.append(int(label))
+    for match in re.finditer(
+        r"(?:(?:skip|remaining|countdown|跳过|剩余|倒计时)\s*(\d{1,2})|(\d{1,2})\s*(?:s|sec|second|秒))",
+        label,
+        re.IGNORECASE,
+    ):
+        value = int(match.group(1) or match.group(2))
+        if 0 <= value <= 60:
+            seconds.append(value)
+    return sorted(set(seconds))
+
+
+def _extract_countdown_seconds(text: str) -> List[int]:
     if not text:
-        return False
-    patterns = [
-        r"\b\d+\s*(s|sec|second)s?\b",
-        r"(remaining|countdown|skip)\s*\d+",
-        r"\b\d{1,2}:\d{2}\b",
-    ]
-    return any(re.search(pattern, text, re.IGNORECASE) for pattern in patterns)
+        return []
+    labels: List[str] = []
+    json_label_pattern = re.compile(
+        r'"(?:text|content-desc|content_description|label|name|description)"\s*:\s*"([^"]*)"',
+        re.IGNORECASE,
+    )
+    xml_label_pattern = re.compile(
+        r'(?:text|content-desc|content_description|label|name|description)=["\']([^"\']*)["\']',
+        re.IGNORECASE,
+    )
+    labels.extend(match.group(1) for match in json_label_pattern.finditer(text))
+    labels.extend(match.group(1) for match in xml_label_pattern.finditer(text))
+    if not labels:
+        labels.append(text)
+
+    seconds: List[int] = []
+    for label in labels:
+        seconds.extend(_countdown_seconds_from_label(label))
+    return sorted(set(seconds))
+
+
+def _detect_countdown(text: str, next_text: Optional[str] = None) -> Optional[int]:
+    """Return remaining countdown seconds, or None when no countdown is detected."""
+    current_seconds = _extract_countdown_seconds(text)
+    if next_text is None:
+        return min(current_seconds) if current_seconds else None
+
+    next_seconds = _extract_countdown_seconds(next_text)
+    for before in current_seconds:
+        expected_after = before - 1
+        if expected_after in next_seconds:
+            return max(expected_after, 0)
+    return min(next_seconds) if next_seconds else None
 
 
 __all__ = [

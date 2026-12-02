@@ -33,7 +33,7 @@ MobileWorld 快照管理脚本
   python snapshot_manager.py load --all --with-user-interaction
 
   # 自定义 API 地址和设备
-  python snapshot_manager.py list --base-url http://192.168.1.100:6800 --device emulator-5554
+  python snapshot_manager.py list --base-url  --device emulator-5554
 
   # 通过 SSH 隧道连接远程服务器
   # 先建立隧道: ssh -L 6800:localhost:6800 user@remote
@@ -55,7 +55,7 @@ console = Console()
 # ──────────────────────────────────────────────────────────
 # 配置
 # ──────────────────────────────────────────────────────────
-DEFAULT_BASE_URL = "http://123.60.91.241:9001"
+DEFAULT_BASE_URL = ""
 DEFAULT_DEVICE = "emulator-5554"
 SNAPSHOT_LOAD_WAIT = 3  # 快照加载后等待秒数
 

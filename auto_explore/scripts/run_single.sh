@@ -6,9 +6,9 @@ set -euo pipefail
 # Privacy note:
 #   Do not write API keys or private service URLs into this file.
 #   Pass them from environment variables instead, for example:
-#     export AUTO_EXPLORE_DECIDER_BASE_URL=https://your-decider-endpoint/v1
+#     export AUTO_EXPLORE_DECIDER_BASE_URL=
 #     export DECIDER_API_KEY=your-decider-api-key
-#     export AUTO_EXPLORE_EXPLORER_BASE_URL=https://your-explorer-endpoint/v1
+#     export AUTO_EXPLORE_EXPLORER_BASE_URL=
 #     export OPENROUTER_API_KEY=your-explorer-api-key
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,8 +25,9 @@ DECIDER_MODEL="${AUTO_EXPLORE_DECIDER_MODEL:-MobiMind-1.5-4B}"
 DECIDER_API_KEY="${DECIDER_API_KEY:-}"
 
 EXPLORER_MODEL="${AUTO_EXPLORE_EXPLORER_MODEL:-qwen/qwen3-vl-235b-a22b-instruct}"
-OPENROUTER_BASE_URL="${AUTO_EXPLORE_EXPLORER_BASE_URL:-https://openrouter.ai/api/v1}"
+OPENROUTER_BASE_URL="${AUTO_EXPLORE_EXPLORER_BASE_URL:-${EXPLORER_BASE_URL:-}}"
 OPENROUTER_API_KEY="${AUTO_EXPLORE_EXPLORER_API_KEY:-${OPENROUTER_API_KEY:-}}"
+: "${OPENROUTER_BASE_URL:?Please export AUTO_EXPLORE_EXPLORER_BASE_URL or EXPLORER_BASE_URL first}"
 : "${OPENROUTER_API_KEY:?Please export OPENROUTER_API_KEY or AUTO_EXPLORE_EXPLORER_API_KEY first}"
 
 USE_QWEN3="${AUTO_EXPLORE_USE_QWEN3:-on}"

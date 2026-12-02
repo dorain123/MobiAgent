@@ -9,29 +9,32 @@ rem
 rem Privacy note:
 rem   Do not write API keys or private service URLs into this file.
 rem   Pass them from environment variables instead, for example:
-rem     set AUTO_EXPLORE_DECIDER_BASE_URL=https://your-decider-endpoint/v1
+rem     set AUTO_EXPLORE_DECIDER_BASE_URL=
 rem     set DECIDER_API_KEY=your-decider-api-key
-rem     set AUTO_EXPLORE_EXPLORER_BASE_URL=https://your-explorer-endpoint/v1
+rem     set AUTO_EXPLORE_EXPLORER_BASE_URL=
 rem     set OPENROUTER_API_KEY=your-explorer-api-key
 
-set "APP_NAME=DemoApp"
-set "DEPTH=1"
-set "BREADTH=1"
+set "APP_NAME=携程"
+set "DEPTH=6"
+set "BREADTH=20"
+set "COLLECT_NUMBER=10000"
 set "DEVICE=Android"
 
 rem Decider configuration.
-set "DECIDER_BASE_URL="
+if not defined DECIDER_BASE_URL set "DECIDER_BASE_URL="
 set "DECIDER_MODEL=MobiMind-1.5-4B"
-set "DECIDER_API_KEY="
+if not defined DECIDER_API_KEY set "DECIDER_API_KEY="
 
 rem Explorer configuration.
-set "EXPLORER_MODEL=qwen3vl"
-set "OPENROUTER_BASE_URL=https://openrouter.ai/api/v1"
-set "OPENROUTER_API_KEY="
+set "EXPLORER_MODEL=Qwen3.5-35B-A3B"
+if not defined OPENROUTER_BASE_URL set "OPENROUTER_BASE_URL="
+if not defined OPENROUTER_API_KEY set "OPENROUTER_API_KEY="
+set "EXPLORER_DISABLE_THINKING=on"
 
 rem Runtime options.
 set "USE_QWEN3=on"
 set "DATA_DIR="
+set "APP_PROFILE_PATH="
 set "ALLOW_HIERARCHY_TEXT_DECIDER=on"
 set "ENABLE_UI_SEMANTIC_COLLECT=on"
 
@@ -43,6 +46,11 @@ set "BBOX_AREA_RATIO_MAX=3.0"
 
 rem Popup handling.
 set "POPUP_DISMISS_MAX_ATTEMPTS=2"
+
+rem Postprocess options.
+set "POSTPROCESS_TRACES=on"
+set "POSTPROCESS_RUN_EVAL=off"
+set "POSTPROCESS_MAX_DERIVED_PER_TRACE=0"
 
 rem UI collection options.
 set "UI_COLLECT_ASYNC=on"
@@ -61,17 +69,36 @@ set "UI_COLLECT_MIN_AREA=16"
 if defined AUTO_EXPLORE_APP_NAME set "APP_NAME=%AUTO_EXPLORE_APP_NAME%"
 if defined AUTO_EXPLORE_DEPTH set "DEPTH=%AUTO_EXPLORE_DEPTH%"
 if defined AUTO_EXPLORE_BREADTH set "BREADTH=%AUTO_EXPLORE_BREADTH%"
+if defined AUTO_EXPLORE_COLLECT_NUMBER set "COLLECT_NUMBER=%AUTO_EXPLORE_COLLECT_NUMBER%"
 if defined AUTO_EXPLORE_DEVICE set "DEVICE=%AUTO_EXPLORE_DEVICE%"
+if defined AUTO_EXPLORE_APP_PROFILE_PATH set "APP_PROFILE_PATH=%AUTO_EXPLORE_APP_PROFILE_PATH%"
+if defined APP_PROFILE_PATH set "APP_PROFILE_PATH=%APP_PROFILE_PATH%"
+if defined DECIDER_BASE_URL set "DECIDER_BASE_URL=%DECIDER_BASE_URL%"
 if defined AUTO_EXPLORE_DECIDER_BASE_URL set "DECIDER_BASE_URL=%AUTO_EXPLORE_DECIDER_BASE_URL%"
+if defined DECIDER_MODEL set "DECIDER_MODEL=%DECIDER_MODEL%"
 if defined AUTO_EXPLORE_DECIDER_MODEL set "DECIDER_MODEL=%AUTO_EXPLORE_DECIDER_MODEL%"
 if defined DECIDER_API_KEY set "DECIDER_API_KEY=%DECIDER_API_KEY%"
+if defined EXPLORER_MODEL set "EXPLORER_MODEL=%EXPLORER_MODEL%"
 if defined AUTO_EXPLORE_EXPLORER_MODEL set "EXPLORER_MODEL=%AUTO_EXPLORE_EXPLORER_MODEL%"
+if defined EXPLORER_BASE_URL set "OPENROUTER_BASE_URL=%EXPLORER_BASE_URL%"
 if defined AUTO_EXPLORE_EXPLORER_BASE_URL set "OPENROUTER_BASE_URL=%AUTO_EXPLORE_EXPLORER_BASE_URL%"
+if defined EXPLORER_API_KEY set "OPENROUTER_API_KEY=%EXPLORER_API_KEY%"
 if defined OPENROUTER_API_KEY set "OPENROUTER_API_KEY=%OPENROUTER_API_KEY%"
 if defined AUTO_EXPLORE_EXPLORER_API_KEY set "OPENROUTER_API_KEY=%AUTO_EXPLORE_EXPLORER_API_KEY%"
+if defined EXPLORER_DISABLE_THINKING set "EXPLORER_DISABLE_THINKING=%EXPLORER_DISABLE_THINKING%"
+if defined AUTO_EXPLORE_EXPLORER_DISABLE_THINKING set "EXPLORER_DISABLE_THINKING=%AUTO_EXPLORE_EXPLORER_DISABLE_THINKING%"
 if defined AUTO_EXPLORE_UI_COLLECT_BASE_URL set "UI_COLLECT_BASE_URL=%AUTO_EXPLORE_UI_COLLECT_BASE_URL%"
 if defined AUTO_EXPLORE_UI_COLLECT_API_KEY set "UI_COLLECT_API_KEY=%AUTO_EXPLORE_UI_COLLECT_API_KEY%"
 if "%UI_COLLECT_API_KEY%"=="" set "UI_COLLECT_API_KEY=%OPENROUTER_API_KEY%"
+if defined AUTO_EXPLORE_POSTPROCESS_TRACES set "POSTPROCESS_TRACES=%AUTO_EXPLORE_POSTPROCESS_TRACES%"
+if defined AUTO_EXPLORE_POSTPROCESS_RUN_EVAL set "POSTPROCESS_RUN_EVAL=%AUTO_EXPLORE_POSTPROCESS_RUN_EVAL%"
+if defined AUTO_EXPLORE_POSTPROCESS_MAX_DERIVED_PER_TRACE set "POSTPROCESS_MAX_DERIVED_PER_TRACE=%AUTO_EXPLORE_POSTPROCESS_MAX_DERIVED_PER_TRACE%"
+
+if "%OPENROUTER_BASE_URL%"=="" (
+    echo Error: Please set AUTO_EXPLORE_EXPLORER_BASE_URL or EXPLORER_BASE_URL before running.
+    pause
+    exit /b 1
+)
 
 if "%OPENROUTER_API_KEY%"=="" (
     echo Error: Please set OPENROUTER_API_KEY or AUTO_EXPLORE_EXPLORER_API_KEY before running.
@@ -93,25 +120,24 @@ set "SRC_ROOT=%AUTO_EXPLORE_DIR%\src"
 for /f "usebackq delims=" %%I in (`powershell -NoProfile -Command "$ts = Get-Date -Format 'yyyyMMdd_HHmmss'; $name = $env:APP_NAME -replace '[\\/:*?""<>| ]', '_'; Write-Output ($ts + '_' + $name)"`) do set "RUN_DIR_SUFFIX=%%I"
 if "%DATA_DIR%"=="" set "DATA_DIR=%AUTO_EXPLORE_DIR%\results\single\%RUN_DIR_SUFFIX%"
 
-if exist "C:\Users\28125\anaconda3\envs\MobiAgent\python.exe" (
-    set "PYTHON_EXE=C:\Users\28125\anaconda3\envs\MobiAgent\python.exe"
-) else (
-    set "PYTHON_EXE=python"
-)
+set "PYTHON_EXE=python"
+if defined AUTO_EXPLORE_PYTHON_EXE set "PYTHON_EXE=%AUTO_EXPLORE_PYTHON_EXE%"
 
 if "%PYTHONPATH%"=="" (
-    set "PYTHONPATH=%SRC_ROOT%"
+    set "PYTHONPATH=%AUTO_EXPLORE_DIR%;%SRC_ROOT%"
 ) else (
-    set "PYTHONPATH=%SRC_ROOT%;%PYTHONPATH%"
+    set "PYTHONPATH=%AUTO_EXPLORE_DIR%;%SRC_ROOT%;%PYTHONPATH%"
 )
 
-echo Running auto-search with app=%APP_NAME% depth=%DEPTH% breadth=%BREADTH% ...
+echo Running auto-search with app=%APP_NAME% depth=%DEPTH% breadth=%BREADTH% collect_number=%COLLECT_NUMBER% ...
 echo Data dir: %DATA_DIR%
+if not "%APP_PROFILE_PATH%"=="" echo App profile: %APP_PROFILE_PATH%
 
 set CMD="%PYTHON_EXE%" -m auto_explore.cli.auto_search ^
  --app_name "%APP_NAME%" ^
  --depth "%DEPTH%" ^
  --breadth "%BREADTH%" ^
+ --collect_number "%COLLECT_NUMBER%" ^
  --device "%DEVICE%" ^
  --decider_base_url "%DECIDER_BASE_URL%" ^
  --decider_api_key "%DECIDER_API_KEY%" ^
@@ -119,6 +145,7 @@ set CMD="%PYTHON_EXE%" -m auto_explore.cli.auto_search ^
  --openrouter_base_url "%OPENROUTER_BASE_URL%" ^
  --openrouter_api_key "%OPENROUTER_API_KEY%" ^
  --explorer_model "%EXPLORER_MODEL%" ^
+ --explorer_disable_thinking "%EXPLORER_DISABLE_THINKING%" ^
  --use_qwen3 "%USE_QWEN3%" ^
  --allow_hierarchy_text_decider "%ALLOW_HIERARCHY_TEXT_DECIDER%" ^
  --enable_ui_semantic_collect "%ENABLE_UI_SEMANTIC_COLLECT%" ^
@@ -138,9 +165,13 @@ set CMD="%PYTHON_EXE%" -m auto_explore.cli.auto_search ^
  --bbox_center_dist_ratio "%BBOX_CENTER_DIST_RATIO%" ^
  --bbox_area_ratio_min "%BBOX_AREA_RATIO_MIN%" ^
  --bbox_area_ratio_max "%BBOX_AREA_RATIO_MAX%" ^
- --popup_dismiss_max_attempts "%POPUP_DISMISS_MAX_ATTEMPTS%"
+ --popup_dismiss_max_attempts "%POPUP_DISMISS_MAX_ATTEMPTS%" ^
+ --postprocess_traces "%POSTPROCESS_TRACES%" ^
+ --postprocess_run_eval "%POSTPROCESS_RUN_EVAL%" ^
+ --postprocess_max_derived_per_trace "%POSTPROCESS_MAX_DERIVED_PER_TRACE%"
 
 if not "%DATA_DIR%"=="" set CMD=%CMD% --data_dir "%DATA_DIR%"
+if not "%APP_PROFILE_PATH%"=="" set CMD=%CMD% --app_profile_path "%APP_PROFILE_PATH%"
 
 pushd "%SRC_ROOT%"
 %CMD%

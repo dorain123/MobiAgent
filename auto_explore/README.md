@@ -67,7 +67,7 @@ export PYTHONPATH="${PWD}/auto_explore/src${PYTHONPATH:+:${PYTHONPATH}}"
 
 | 变量 | 说明 |
 |------|------|
-| `SJTU_API_KEY` | 上海交大模型服务 API Key，脚本默认会优先使用 |
+
 | `OPENROUTER_API_KEY` | Explorer 或评估模型使用 OpenRouter 时的 API Key |
 | `DECIDER_API_KEY` | Decider 服务需要鉴权时使用；本地兼容服务可为空 |
 | `AUTO_EXPLORE_APP_NAME` | Windows `run_single.bat` 中覆盖默认 App 名称 |
@@ -493,7 +493,7 @@ python -m auto_explore.eval.cli `
 | `--target_level` | `auto` | `auto`、`paths`、`steps` |
 | `--judge_mode` | `legacy_text` | `legacy_text` 或 `path_multimodal` |
 | `--judge_base_url` | 自动推断 | Judge OpenAI-compatible 服务地址 |
-| `--judge_api_key` | 自动推断 | `AUTO_EXPLORE_EVAL_API_KEY`、`SJTU_API_KEY` 或 `OPENROUTER_API_KEY` |
+
 | `--judge_model` | 空 | Judge 模型名，必须提供 |
 | `--max_samples` | `0` | 最大评估样本数，`0` 表示不限制 |
 | `--max_tokens` | `700` | 每次 judge 调用最大输出 token |
@@ -550,7 +550,7 @@ $env:PYTHONPATH = "$PWD\auto_explore\src;$env:PYTHONPATH"
 $env:OPENROUTER_API_KEY = "your-key"
 ```
 
-如果使用 SJTU 服务，也可以在脚本里把 `OPENROUTER_API_KEY` 设置为 `SJTU_API_KEY`。
+
 
 ### Decider 服务无法连接
 

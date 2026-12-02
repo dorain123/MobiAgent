@@ -7,20 +7,21 @@ rem
 rem Privacy note:
 rem   Do not write API keys, private service URLs, or local result paths into this file.
 rem   Pass them from environment variables instead, for example:
-rem     set AUTO_EXPLORE_EVAL_INPUT_PATH=D:\path\to\paths
-rem     set AUTO_EXPLORE_EVAL_BASE_URL=https://your-openai-compatible-endpoint/v1
+rem     set AUTO_EXPLORE_EVAL_INPUT_PATH=<path-to-traces>
+rem     set AUTO_EXPLORE_EVAL_BASE_URL=
 rem     set AUTO_EXPLORE_EVAL_API_KEY=your-api-key
 rem     set AUTO_EXPLORE_EVAL_MODEL=your-judge-model
-rem   Fallback key order: AUTO_EXPLORE_EVAL_API_KEY, SJTU_API_KEY, OPENROUTER_API_KEY.
+rem   Fallback key order: AUTO_EXPLORE_EVAL_API_KEY, EXPLORER_API_KEY, OPENROUTER_API_KEY.
 
 set "TARGET_LEVEL=auto"
 set "JUDGE_MODE=path_multimodal"
-set "JUDGE_BASE_URL=https://openrouter.ai/api/v1"
-set "JUDGE_MODEL="
+set "JUDGE_BASE_URL="
+set "JUDGE_MODEL=Qwen3.6-35B-A3B"
 set "OUTPUT_PATH="
 set "MAX_SAMPLES=0"
 set "MAX_TOKENS=8192"
-set "ENABLE_THINKING=on"
+set "TEMPERATURE=0.7"
+set "ENABLE_THINKING=off"
 set "CONTINUE_ON_ERROR=on"
 set "INPUT_PATH="
 
@@ -36,12 +37,13 @@ if defined AUTO_EXPLORE_EVAL_MODEL set "JUDGE_MODEL=%AUTO_EXPLORE_EVAL_MODEL%"
 if defined AUTO_EXPLORE_EVAL_OUTPUT_PATH set "OUTPUT_PATH=%AUTO_EXPLORE_EVAL_OUTPUT_PATH%"
 if defined AUTO_EXPLORE_EVAL_MAX_SAMPLES set "MAX_SAMPLES=%AUTO_EXPLORE_EVAL_MAX_SAMPLES%"
 if defined AUTO_EXPLORE_EVAL_MAX_TOKENS set "MAX_TOKENS=%AUTO_EXPLORE_EVAL_MAX_TOKENS%"
+if defined AUTO_EXPLORE_EVAL_TEMPERATURE set "TEMPERATURE=%AUTO_EXPLORE_EVAL_TEMPERATURE%"
 if defined AUTO_EXPLORE_EVAL_ENABLE_THINKING set "ENABLE_THINKING=%AUTO_EXPLORE_EVAL_ENABLE_THINKING%"
 if defined AUTO_EXPLORE_EVAL_CONTINUE_ON_ERROR set "CONTINUE_ON_ERROR=%AUTO_EXPLORE_EVAL_CONTINUE_ON_ERROR%"
 
 set "JUDGE_API_KEY="
 if defined AUTO_EXPLORE_EVAL_API_KEY set "JUDGE_API_KEY=%AUTO_EXPLORE_EVAL_API_KEY%"
-if "%JUDGE_API_KEY%"=="" if defined SJTU_API_KEY set "JUDGE_API_KEY=%SJTU_API_KEY%"
+if "%JUDGE_API_KEY%"=="" if defined EXPLORER_API_KEY set "JUDGE_API_KEY=%EXPLORER_API_KEY%"
 if "%JUDGE_API_KEY%"=="" if defined OPENROUTER_API_KEY set "JUDGE_API_KEY=%OPENROUTER_API_KEY%"
 
 if "%INPUT_PATH%"=="" (
@@ -58,19 +60,20 @@ if "%JUDGE_MODEL%"=="" (
     exit /b 1
 )
 
-if "%JUDGE_API_KEY%"=="" (
-    echo Error: Please set AUTO_EXPLORE_EVAL_API_KEY, SJTU_API_KEY, or OPENROUTER_API_KEY first.
+if "%JUDGE_BASE_URL%"=="" (
+    echo Error: Please set AUTO_EXPLORE_EVAL_BASE_URL or EXPLORER_BASE_URL before running.
     pause
     exit /b 1
 )
 
-if exist "C:\Users\28125\anaconda3\envs\collect\python.exe" (
-    set "PYTHON_EXE=C:\Users\28125\anaconda3\envs\collect\python.exe"
-) else if exist "C:\Users\28125\anaconda3\envs\MobiAgent\python.exe" (
-    set "PYTHON_EXE=C:\Users\28125\anaconda3\envs\MobiAgent\python.exe"
-) else (
-    set "PYTHON_EXE=python"
+if "%JUDGE_API_KEY%"=="" (
+    echo Error: Please set AUTO_EXPLORE_EVAL_API_KEY, or OPENROUTER_API_KEY first.
+    pause
+    exit /b 1
 )
+
+set "PYTHON_EXE=python"
+if defined AUTO_EXPLORE_PYTHON_EXE set "PYTHON_EXE=%AUTO_EXPLORE_PYTHON_EXE%"
 
 if "%PYTHONPATH%"=="" (
     set "PYTHONPATH=%SRC_ROOT%"
@@ -84,6 +87,7 @@ echo Target level: %TARGET_LEVEL%
 echo Judge mode: %JUDGE_MODE%
 echo Judge base URL: %JUDGE_BASE_URL%
 echo Judge model: %JUDGE_MODEL%
+echo Judge temperature: %TEMPERATURE%
 echo Judge thinking: %ENABLE_THINKING%
 echo Judge max tokens: %MAX_TOKENS%
 if not "%OUTPUT_PATH%"=="" echo Output path: %OUTPUT_PATH%
@@ -95,6 +99,7 @@ set CMD="%PYTHON_EXE%" -m auto_explore.eval.cli ^
  --judge_base_url "%JUDGE_BASE_URL%" ^
  --judge_api_key "%JUDGE_API_KEY%" ^
  --judge_model "%JUDGE_MODEL%" ^
+ --temperature "%TEMPERATURE%" ^
  --max_samples "%MAX_SAMPLES%" ^
  --max_tokens "%MAX_TOKENS%" ^
  --enable_thinking "%ENABLE_THINKING%" ^

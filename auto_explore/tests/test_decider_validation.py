@@ -5,7 +5,12 @@ from test_support import install_test_stubs
 
 install_test_stubs()
 
-from auto_explore.core.decider import execute_decider_one_step, sanitize_decider_response
+from auto_explore.core.decider import (
+    DeciderTargetMismatch,
+    execute_decider_one_step,
+    resolve_action_bbox,
+    sanitize_decider_response,
+)
 
 
 class _Metrics:
@@ -66,6 +71,50 @@ class DeciderResponseSanitizationTests(TestCase):
                 }
             )
 
+    def test_resolve_action_bbox_prefers_bottom_nav_for_bottom_tab_task(self):
+        hierarchy = """
+        {
+          "nodes": [
+            {"text": "视频", "bounds": [123, 0, 158, 64]},
+            {"text": "视频", "bounds": [144, 1518, 288, 1606]}
+          ]
+        }
+        """
+
+        bbox = resolve_action_bbox(
+            hierarchy,
+            [123, 0, 158, 64],
+            720,
+            1600,
+            use_qwen3=False,
+            target_element="视频",
+            step_task="点击底部导航栏的“视频”图标",
+        )
+
+        self.assertEqual(bbox, [144, 1518, 288, 1606])
+
+    def test_resolve_action_bbox_prefers_top_search_control_over_bad_model_bbox(self):
+        hierarchy = """
+        {
+          "nodes": [
+            {"text": "大家正在搜：王鹤棣", "className": "android.widget.EditText", "bounds": [28, 72, 692, 142]},
+            {"text": "视频", "bounds": [144, 1518, 288, 1606]}
+          ]
+        }
+        """
+
+        bbox = resolve_action_bbox(
+            hierarchy,
+            [144, 1518, 288, 1606],
+            720,
+            1600,
+            use_qwen3=False,
+            target_element="顶部的搜索框",
+            step_task="点击顶部搜索框",
+        )
+
+        self.assertEqual(bbox, [28, 72, 692, 142])
+
 
 class DeciderRetryTests(TestCase):
     def test_execute_decider_retries_after_invalid_bbox_and_succeeds(self):
@@ -115,3 +164,44 @@ class DeciderRetryTests(TestCase):
         self.assertEqual(mocked_call.call_count, 2)
         self.assertEqual(result["decider_response"]["parameters"]["bbox"], [10, 20, 30, 40])
         fake_device.click.assert_called_once_with(20, 30)
+
+    def test_execute_decider_sensitive_guard_blocks_dangerous_target(self):
+        runtime = SimpleNamespace(
+            metrics=_Metrics(),
+            features=SimpleNamespace(hierarchy_text_decider=False, async_artifact_io=False),
+        )
+        fake_device = mock.Mock()
+        fake_device.click = mock.Mock()
+        hierarchy = '<root><node text="提交订单" clickable="true" bounds="[10,20][90,70]" /></root>'
+
+        with mock.patch("auto_explore.core.decider.get_screenshot", return_value="img-b64"), mock.patch(
+            "auto_explore.core.decider.get_hierarchy_text", return_value=hierarchy
+        ), mock.patch(
+            "auto_explore.core.decider.build_auto_decider_messages", return_value=[{"role": "user", "content": []}]
+        ), mock.patch(
+            "auto_explore.core.decider.call_model_with_validation_retry",
+            return_value={"reasoning": "ok", "action": "click", "parameters": {"bbox": [10, 20, 90, 70]}},
+        ), mock.patch(
+            "auto_explore.core.decider.save_raw_screenshot", return_value="dummy.jpg"
+        ), mock.patch(
+            "auto_explore.core.decider.save_hierarchy"
+        ), mock.patch(
+            "auto_explore.core.decider.Image.open",
+            return_value=SimpleNamespace(size=(100, 100)),
+        ), self.assertRaisesRegex(DeciderTargetMismatch, "sensitive_action_guard"):
+            execute_decider_one_step(
+                decider_client=object(),
+                decider_model="demo-model",
+                device=fake_device,
+                device_type="Android",
+                app_name="携程",
+                step_task="点击页面底部主按钮",
+                use_qwen3=False,
+                allow_hierarchy_text_decider=False,
+                output_dir="unused",
+                step_index=1,
+                runtime=runtime,
+                enable_sensitive_action_guard=True,
+            )
+
+        fake_device.click.assert_not_called()

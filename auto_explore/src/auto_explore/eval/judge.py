@@ -430,8 +430,12 @@ class LLMTrajectoryJudge:
         enable_thinking: bool = True,
         max_steps: int = 30,
         max_reasoning_chars: int = 320,
+        request_timeout: float | None = 300.0,
     ) -> None:
-        self.client = OpenAI(base_url=base_url, api_key=api_key or "EMPTY")
+        client_kwargs: Dict[str, Any] = {"base_url": base_url, "api_key": api_key or "EMPTY"}
+        if request_timeout is not None and request_timeout > 0:
+            client_kwargs["timeout"] = request_timeout
+        self.client = OpenAI(**client_kwargs)
         self.base_url = base_url
         self.model = model
         self.judge_mode = judge_mode
@@ -440,6 +444,7 @@ class LLMTrajectoryJudge:
         self.enable_thinking = enable_thinking
         self.max_steps = max_steps
         self.max_reasoning_chars = max_reasoning_chars
+        self.request_timeout = request_timeout
 
     def evaluate(self, sample: Mapping[str, Any]) -> Dict[str, Any]:
         messages = build_evaluation_messages(

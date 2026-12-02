@@ -3,7 +3,7 @@ import logging
 import re
 import time
 import xml.etree.ElementTree as ET
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image
 
@@ -424,6 +424,55 @@ def _extract_selected_bounds(hierarchy_text: str) -> List[List[int]]:
     return [snapshot["bounds"] for snapshot in _extract_selected_tab_snapshots(hierarchy_text)]
 
 
+def _snapshot_looks_like_navigation_tab(
+    snapshot: Dict[str, Any],
+    screen_size: Optional[Tuple[int, int]] = None,
+) -> bool:
+    bounds = snapshot.get("bounds")
+    if not isinstance(bounds, (list, tuple)) or len(bounds) != 4:
+        return False
+    try:
+        x1, y1, x2, y2 = [int(v) for v in bounds]
+    except Exception:
+        return False
+
+    center_y = (y1 + y2) // 2
+    label = str(snapshot.get("text") or snapshot.get("content_desc") or "").strip()
+    res_id = str(snapshot.get("resource_id") or "").lower()
+    cls = str(snapshot.get("class") or "").lower()
+    if screen_size:
+        _, screen_h = screen_size
+        in_top_nav = screen_h * 0.04 <= center_y <= screen_h * 0.20
+        in_bottom_nav = center_y >= screen_h * 0.78
+    else:
+        in_top_nav = 48 <= center_y <= 320
+        in_bottom_nav = y1 >= 1100
+
+    known_label = label in {
+        "\u9996\u9875",
+        "\u89c6\u9891",
+        "\u53d1\u73b0",
+        "\u6d88\u606f",
+        "\u6211",
+        "\u5173\u6ce8",
+        "\u63a8\u8350",
+        "\u70ed\u641c",
+        "\u70ed\u8f6c",
+        "V\u53d1\u5e03",
+        "\u6307\u6570",
+    }
+    nav_id = any(keyword in res_id for keyword in ("tab", "nav", "bottom", "channel", "title"))
+    nav_class = "textview" in cls or "button" in cls or "imageview" in cls
+    return (in_top_nav or in_bottom_nav) and (known_label or nav_id or nav_class)
+
+
+def _filter_navigation_tab_snapshots(
+    snapshots: List[Dict[str, Any]],
+    screen_size: Optional[Tuple[int, int]] = None,
+) -> List[Dict[str, Any]]:
+    return [snapshot for snapshot in snapshots if _snapshot_looks_like_navigation_tab(snapshot, screen_size)]
+
+
 def _choose_tab_snapshot_for_action(
     snapshots: List[Dict[str, Any]],
     action_record: Optional[Dict[str, Any]],
@@ -513,6 +562,7 @@ def semantic_backtrack_action(
         if isinstance(recorded_snapshot, dict) and isinstance(recorded_snapshot.get("bounds"), list):
             snapshots.append(recorded_snapshot)
         snapshots.extend(_extract_selected_tab_snapshots(pre_hierarchy_text))
+        snapshots = _filter_navigation_tab_snapshots(snapshots, _get_current_screen_size(device_type))
         selected_snapshot = _choose_tab_snapshot_for_action(snapshots, action_record)
         if selected_snapshot:
             best = selected_snapshot["bounds"]
@@ -547,6 +597,8 @@ __all__ = [
     "_task_mentions_swipe",
     "_extract_selected_tab_snapshots",
     "_choose_tab_snapshot_for_action",
+    "_filter_navigation_tab_snapshots",
+    "_snapshot_looks_like_navigation_tab",
     "navigate_back",
     "perform_backtrack_action",
     "replay_action_record",

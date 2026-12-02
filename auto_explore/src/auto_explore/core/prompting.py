@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from prompts.decider_qwen3_e2e import (
@@ -5,6 +6,14 @@ from prompts.decider_qwen3_e2e import (
     DECIDER_SYSTEM_PROMPT as AUTO_DECIDER_SYSTEM_PROMPT,
     DECIDER_USER_PROMPT as AUTO_DECIDER_USER_PROMPT,
 )
+
+
+PROMPT_ROOT = Path(__file__).resolve().parents[3] / "prompts"
+EXPLORER_PROMPT_TEMPLATE = "explorer_auto_search.md"
+
+
+def _load_prompt_template(filename: str) -> str:
+    return (PROMPT_ROOT / filename).read_text(encoding="utf-8").strip()
 
 
 def format_action_history(action_history: List[Dict[str, Any]], max_items: int = 20) -> str:
@@ -26,59 +35,109 @@ def format_action_history(action_history: List[Dict[str, Any]], max_items: int =
     return "\n".join(lines)
 
 
+def _format_already_explored(already_explored: Optional[List[str]]) -> str:
+    if not already_explored:
+        return ""
+    items = "\n".join(f"- {task}" for task in already_explored)
+    return f"\n已在当前页面完成探索的操作（请勿重复生成）:\n{items}\n"
+
+
+def _format_refill_context(refill_context: Optional[Dict[str, Any]]) -> str:
+    if not refill_context:
+        return ""
+
+    needed = int(refill_context.get("needed", 0) or 0)
+    attempt = int(refill_context.get("attempt", 0) or 0)
+    max_attempts = int(refill_context.get("max_attempts", 0) or 0)
+    kept_tasks = [str(item).strip() for item in refill_context.get("kept_tasks", []) if str(item).strip()]
+    removed_tasks = [str(item).strip() for item in refill_context.get("removed_tasks", []) if str(item).strip()]
+
+    kept_text = "\n".join(f"- {task}" for task in kept_tasks) if kept_tasks else "- none"
+    removed_text = "\n".join(f"- {task}" for task in removed_tasks) if removed_tasks else "- none"
+    return f"""
+Candidate refill mode:
+- This is a replacement request, not the first candidate generation pass.
+- Need up to {needed} new candidate(s). Refill attempt {attempt}/{max_attempts}.
+- Do not paraphrase or slightly rewrite any task in the kept/excluded lists below.
+- A replacement must use a clearly different visible target, screen region, or action type from kept/excluded tasks.
+- If existing candidates already cover comment, shopping/product, topic/tag, share/more, full-screen, danmaku, like/favorite, and related-search areas, look for other visible entries such as author/profile, search, title/details, tabs/channels, list items, visible buttons, scrollable content, or safe navigation entries.
+- Prefer diversity in profile_goal and action_kind over producing another candidate from the same area.
+- If no genuinely different executable candidate is visible, return {{"candidates": []}} instead of repeating.
+
+Kept candidates that must not be repeated:
+{kept_text}
+
+Filtered/explored candidates that must not be repeated:
+{removed_text}
+""".strip()
+
+
+def _format_repeat_guard() -> str:
+    return """
+Additional hard constraints:
+- Do not repeat a task that is already completed in the action history.
+- Do not click a visible target/tab/button/list item whose same target was already clicked anywhere in the current action history, even if the wording is different.
+- Do not repeat a task that is already listed as explored on the current page.
+- If a navigation/tab/icon entry is already selected, or the target page is already reached, propose the next unexplored action on the current page instead of repeating the same navigation task.
+- If the current page is already a discovery/hot-search/search-results/feed page, prefer opening visible topics, posts, comments, or search controls instead of switching to another bottom tab.
+- Do not output a bottom navigation/tab switching task if it only returns to the page the user is already on.
+- Treat a horizontal row of tags/tabs/channels/chips as mutually exclusive branches, not as a checklist.
+- In one complete path, select at most one tag from the same visual row. Example: for "Home / Market / Me / Messages", if the path already selected "Market", do not propose switching to "Home", "Me", or "Messages" later in the same path.
+- If multiple tag rows are visible, prefer the upper row before lower rows.
+- After entering one tag branch, if the main content area contains visible posts, products, topics, comments, cards, or list items, prefer opening that content instead of switching to another tag in the same row.
+- Only consider another tag row or other navigation entry when the current branch has no clear content to explore.
+""".strip()
+
+
+def _format_app_profile(app_profile: Optional[str]) -> str:
+    if not app_profile or not app_profile.strip():
+        return ""
+    return f"""
+App collection profile:
+{app_profile.strip()}
+
+Profile-guided collection rules:
+- Prefer candidate actions that help collect the app's core functions and one-sentence task examples in the profile.
+- Infer the best clickable target from the current screenshot/hierarchy: choose the visible clickable element most likely to advance a profile task, not a made-up or memorized target.
+- When opening list content such as hot-search topics, posts, products, or comments, prefer role/index descriptions like "click the first fully visible hot-search topic" if the exact title is truncated or uncertain.
+- Do not quote truncated text with ellipses as a click target; use only complete visible text, or describe the visible item's position and role.
+- Avoid low-priority or prohibited behaviors described in the profile, especially final payment, account-security changes, and privacy-setting changes.
+- Transitional actions are allowed when needed, such as closing popups, entering search, switching channels, or opening a visible core-function entry.
+- Candidates must still be executable single-step actions visible or directly available on the current screen.
+""".strip()
+
+
+def _format_profile_coverage(app_profile_coverage: Optional[Dict[str, int]]) -> str:
+    if not app_profile_coverage:
+        return "无"
+    return "\n".join(
+        f"- {goal}: {count}"
+        for goal, count in sorted(app_profile_coverage.items(), key=lambda item: (item[1], item[0]))
+    )
+
+
 def build_explorer_prompt(
     depth: int,
     breadth: int,
     hierarchy_text: str,
     action_history: List[Dict[str, Any]],
     already_explored: Optional[List[str]] = None,
+    app_profile: Optional[str] = None,
+    app_profile_coverage: Optional[Dict[str, int]] = None,
+    refill_context: Optional[Dict[str, Any]] = None,
 ) -> str:
     """构建通用大模型的候选动作生成提示词。"""
-    history_text = format_action_history(action_history)
-    already_explored_text = ""
-    if already_explored:
-        items = "\n".join(f"- {t}" for t in already_explored)
-        already_explored_text = f"\n已在当前页面完成探索的操作（请勿重复生成）:\n{items}\n"
-    repeat_guard_text = """
-Additional hard constraints:
-- Do not repeat a task that is already completed in the action history.
-- Do not repeat a task that is already listed as explored on the current page.
-- If a navigation/tab/icon entry is already selected, or the target page is already reached, propose the next unexplored action on the current page instead of repeating the same navigation task.
-- Do not output a bottom navigation/tab switching task if it only returns to the page the user is already on.
-""".strip()
-    return f"""
-你是移动端GUI探索助手。请结合截图、层级信息以及已发生的交互动作序列，输出当前界面"最有可能被用户下一步操作"的前{breadth}个单步任务，优先选择左侧、顶部或者底部的导航栏中的元素，并尽可能保证前后动作的连贯性。尽量不选择返回按钮和重复的动作。如果只剩下返回按钮，则终止这条收集。
-
-要求：
-1) 只输出一个 JSON object，不要输出任何额外文本、解释、前后缀、markdown 或 ```json 代码块。
-2) 输出字段必须是：
-{{
-  "candidates": [
-    {{
-      "rank": 1,
-      "single_step_task": "一句话单步任务，例如：点击"搜索框"并输入"咖啡"",
-      "reason": "为什么这个动作高概率"
-    }}
-  ]
-}}
-3) candidates 数量 <= {breadth}，按概率从高到低排序；如果确实无法确定候选，也必须返回合法 JSON，例如 {{"candidates": []}}。
-4) single_step_task 必须可执行、原子化（单步），避免多步串联。
-5) reason 必须短句化，尽量控制在 40 个字以内，不要写成长段解释。
-6) 如果是点击输入框的动作，务必跟上合理的当前界面下的输入文本，例如：点击"搜索框"并输入"咖啡"。
-7) 若界面左侧、底部或者顶部侧边栏存在导航列表项（例如设置列表，菜单列表等），请你优先输出对各个列表项的点击操作，如果当前界面显示的列表项不全，可以输出滑动操作以查看更多列表项。
-8) 候选动作需要与最近的交互动作序列保持连贯，避免与已发生动作明显冲突；必要时可继续完成上一动作的后续步骤。
-9) 如果界面的右下角有"我的"、"个人中心"之类的入口图标，并且该图标没有被选中（图标是实心或者如表下面有下滑杠，表示选中），建议优先输出点击该入口的动作。
-10) 【严禁】不得生成任何点击返回按钮、返回箭头、左上角"<"图标、后退、回退的候选动作。这类动作会破坏探索路径的连贯性，即使界面上有返回按钮也不要选它。唯一例外：当前界面完全没有其他任何可交互元素时，才可以输出返回操作。
-11) 最近已经交互过的动作，请不要重复执行了，除非当前界面没有其他明显的可交互元素了。
-12) 【广告/弹窗检测】仔细观察截图，判断当前界面是否被广告、活动推广、权限请求、新手引导等弹窗遮挡了主界面内容。
-- 如果有弹窗遮挡主界面：在 JSON 中额外添加 "popup" 字段：{{"detected": true, "close_point": [x, y]}}，close_point 是关闭/跳过按钮的中心坐标，使用 0-1000 相对坐标格式（与图片宽高对应）。如果找不到关闭按钮，只返回 {{"detected": true}}。
-- 如果没有弹窗遮挡：不需要 popup 字段。
-{already_explored_text}
-当前探索深度: {depth}
-当前路径动作序列(按时间顺序，最多展示20条):
-{history_text}
-{repeat_guard_text}
-""".strip()
+    del hierarchy_text  # Explorer receives hierarchy-derived context through the captured screen and runtime filters.
+    return _load_prompt_template(EXPLORER_PROMPT_TEMPLATE).format(
+        profile_text=_format_app_profile(app_profile),
+        breadth=breadth,
+        already_explored_text=_format_already_explored(already_explored),
+        refill_text=_format_refill_context(refill_context),
+        depth=depth,
+        profile_coverage_text=_format_profile_coverage(app_profile_coverage),
+        history_text=format_action_history(action_history),
+        repeat_guard_text=_format_repeat_guard(),
+    ).strip()
 
 
 def _load_auto_decider_system_prompt() -> str:
@@ -130,7 +189,10 @@ __all__ = [
     "AUTO_DECIDER_CURRENT_STEP_PROMPT",
     "AUTO_DECIDER_SYSTEM_PROMPT",
     "AUTO_DECIDER_USER_PROMPT",
+    "EXPLORER_PROMPT_TEMPLATE",
+    "PROMPT_ROOT",
     "_load_auto_decider_system_prompt",
+    "_load_prompt_template",
     "append_done_to_path",
     "build_auto_decider_messages",
     "build_explorer_prompt",

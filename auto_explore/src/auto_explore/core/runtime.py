@@ -15,6 +15,8 @@ FEATURE_FLAG_DEFAULTS: Dict[str, bool] = {
     "replay_recovery": True,
     "candidate_dedup": True,
     "already_explored_filter": True,
+    "profile_priority_ordering": True,
+    "unchanged_action_retry": True,
     "explorer_cache": True,
     "screen_cache": True,
     "popup_auto_dismiss": True,
@@ -44,6 +46,8 @@ class FeatureFlags:
     replay_recovery: bool = True
     candidate_dedup: bool = True
     already_explored_filter: bool = True
+    profile_priority_ordering: bool = True
+    unchanged_action_retry: bool = True
     explorer_cache: bool = True
     screen_cache: bool = True
     popup_auto_dismiss: bool = True
@@ -126,6 +130,11 @@ class MetricsCollector:
         self._artifact_io_time_sec_total = 0.0
         self._partial_path_count = 0
         self._complete_path_count = 0
+        self._profile_priority_reordered_count = 0
+        self._unchanged_retry_count = 0
+        self._unchanged_candidate_drop_count = 0
+        self._postprocess_summarized_count = 0
+        self._postprocess_truncated_count = 0
 
     def finish_run(self) -> None:
         with self._lock:
@@ -198,6 +207,26 @@ class MetricsCollector:
             elif status == "complete":
                 self._complete_path_count += 1
 
+    def record_profile_priority_reordered(self, count: int = 1) -> None:
+        with self._lock:
+            self._profile_priority_reordered_count += int(count)
+
+    def record_unchanged_retry(self, count: int = 1) -> None:
+        with self._lock:
+            self._unchanged_retry_count += int(count)
+
+    def record_unchanged_candidate_drop(self, count: int = 1) -> None:
+        with self._lock:
+            self._unchanged_candidate_drop_count += int(count)
+
+    def record_postprocess_summarized(self, count: int = 1) -> None:
+        with self._lock:
+            self._postprocess_summarized_count += int(count)
+
+    def record_postprocess_truncated(self, count: int = 1) -> None:
+        with self._lock:
+            self._postprocess_truncated_count += int(count)
+
     def snapshot(self) -> Dict[str, Any]:
         with self._lock:
             run_end = self._run_end if self._run_end is not None else time.perf_counter()
@@ -219,6 +248,11 @@ class MetricsCollector:
             artifact_io_time_sec_total = self._artifact_io_time_sec_total
             partial_path_count = self._partial_path_count
             complete_path_count = self._complete_path_count
+            profile_priority_reordered_count = self._profile_priority_reordered_count
+            unchanged_retry_count = self._unchanged_retry_count
+            unchanged_candidate_drop_count = self._unchanged_candidate_drop_count
+            postprocess_summarized_count = self._postprocess_summarized_count
+            postprocess_truncated_count = self._postprocess_truncated_count
             timing_traces = list(self._timing_traces)
 
         final_backtrack_successes = backtrack_verify_successes + backtrack_recovery_success_count
@@ -251,6 +285,11 @@ class MetricsCollector:
             "partial_path_count": partial_path_count,
             "complete_path_count": complete_path_count,
             "total_saved_trace_count": partial_path_count + complete_path_count,
+            "profile_priority_reordered_count": profile_priority_reordered_count,
+            "unchanged_retry_count": unchanged_retry_count,
+            "unchanged_candidate_drop_count": unchanged_candidate_drop_count,
+            "postprocess_summarized_count": postprocess_summarized_count,
+            "postprocess_truncated_count": postprocess_truncated_count,
             "timing_traces": timing_traces,
         }
 
@@ -263,6 +302,7 @@ def build_metrics_payload(
     feature_flags: FeatureFlags,
     configured_depth_limit: int | None = None,
     configured_breadth: int | None = None,
+    **extra_fields: Any,
 ) -> Dict[str, Any]:
     payload = metrics.snapshot()
     payload["experiment_tag"] = experiment_tag
@@ -270,6 +310,7 @@ def build_metrics_payload(
     payload["feature_flags"] = asdict(feature_flags)
     payload["configured_depth_limit"] = configured_depth_limit
     payload["configured_breadth"] = configured_breadth
+    payload.update(extra_fields)
     return payload
 
 

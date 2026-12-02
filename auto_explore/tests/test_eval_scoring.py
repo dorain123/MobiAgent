@@ -592,11 +592,12 @@ class AutoExploreEvalTests(TestCase):
         finally:
             remove_workspace_tempdir(tmpdir)
 
-    def test_parse_args_prefers_sjtu_api_key_defaults(self):
+    def test_parse_args_uses_provider_environment_defaults(self):
         with mock.patch.dict(
             os.environ,
             {
-                "SJTU_API_KEY": "sjtu-key",
+                "AUTO_EXPLORE_EVAL_BASE_URL": "provider-endpoint",
+                "OPENROUTER_API_KEY": "provider-key",
             },
             clear=True,
         ):
@@ -608,5 +609,28 @@ class AutoExploreEvalTests(TestCase):
                     "mock-judge",
                 ]
             )
-        self.assertEqual(args.judge_api_key, "sjtu-key")
-        self.assertEqual(args.judge_base_url, "https://models.sjtu.edu.cn/api/v1")
+        self.assertEqual(args.judge_api_key, "provider-key")
+        self.assertEqual(args.judge_base_url, "provider-endpoint")
+
+    def test_parse_args_uses_explorer_defaults_for_eval(self):
+        with mock.patch.dict(
+            os.environ,
+            {
+                "EXPLORER_BASE_URL": "http://judge.example/v1/",
+                "EXPLORER_API_KEY": "explorer-key",
+                "EXPLORER_MODEL": "Qwen3.5-35B-A3B",
+                "EXPLORER_DISABLE_THINKING": "off",
+            },
+            clear=True,
+        ):
+            args = eval_cli.parse_args(
+                [
+                    "--input_path",
+                    "auto_explore/data/demo",
+                ]
+            )
+
+        self.assertEqual(args.judge_base_url, "http://judge.example/v1/")
+        self.assertEqual(args.judge_api_key, "explorer-key")
+        self.assertEqual(args.judge_model, "Qwen3.5-35B-A3B")
+        self.assertEqual(args.enable_thinking, "on")

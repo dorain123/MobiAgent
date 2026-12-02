@@ -29,6 +29,8 @@ class AblationRunnerTests(TestCase):
                 "E8_no_async_artifact_io",
                 "E9_no_concurrent_fingerprint",
                 "E10_no_hierarchy_text_decider",
+                "E11_no_profile_priority_ordering",
+                "E12_no_unchanged_action_retry",
                 "U0_ui_collect_off",
                 "U1_ui_collect_on",
             ],
@@ -57,7 +59,7 @@ class AblationRunnerTests(TestCase):
             output_root = tmpdir / "results"
             experiments = default_experiments()[:2]
 
-            def fake_run(cmd, check, stdout, stderr, cwd, env):
+            def fake_run(cmd, *, log_path, cwd, env):
                 metrics_path = Path(cmd[cmd.index("--metrics_output_path") + 1])
                 metrics_path.parent.mkdir(parents=True, exist_ok=True)
                 payload = {
@@ -86,9 +88,8 @@ class AblationRunnerTests(TestCase):
                     "timing_traces": [],
                 }
                 metrics_path.write_text(json.dumps(payload), encoding="utf-8")
-                return mock.Mock(returncode=0)
 
-            with mock.patch("auto_explore.cli.ablation_runner.subprocess.run", side_effect=fake_run):
+            with mock.patch("auto_explore.cli.ablation_runner._run_command_with_live_log", side_effect=fake_run):
                 payload = run_ablation(
                     base_args=["--app_name", "DemoApp", "--depth", "1", "--breadth", "1"],
                     output_root=output_root,

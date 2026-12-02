@@ -16,7 +16,6 @@ from abc import ABC, abstractmethod
 from PIL import Image, ImageDraw, ImageFont
 
 
-from utils.local_experience import PromptTemplateSearch 
 from pathlib import Path
 from hmdriver2.driver import Driver
 from hmdriver2.proto import KeyCode
@@ -1241,6 +1240,8 @@ def get_app_package_name(task_description, use_graphrag=False, device_type="Andr
     # 本地检索经验
     experience_content = ""
     if use_experience:
+        from utils.local_experience import PromptTemplateSearch
+
         search_engine = PromptTemplateSearch(default_template_path)
         experience_content = search_engine.get_experience(task_description, 1)
         logging.debug("检索到的相关经验:\n%s", experience_content)

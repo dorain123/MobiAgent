@@ -28,13 +28,13 @@ PYTHONPATH=auto_explore/src python -m auto_explore.eval.cli \
 默认环境变量优先级：
 
 - `AUTO_EXPLORE_EVAL_API_KEY`
-- `SJTU_API_KEY`
+
 - `OPENROUTER_API_KEY`
 
 默认 `base_url` 规则：
 
 - 若设置了 `AUTO_EXPLORE_EVAL_BASE_URL`，优先使用它
-- 否则如果检测到 `SJTU_API_KEY`，默认使用 `https://models.sjtu.edu.cn/api/v1`
+
 - 再否则回退到 `https://openrouter.ai/api/v1`
 
 默认输出会写到：
@@ -46,7 +46,7 @@ auto_explore/eval/results/<timestamp>/summary.json
 Windows wrapper:
 
 ```bat
-set SJTU_API_KEY=your-sjtu-key
+
 auto_explore\scripts\run_eval.bat
 ```
 
@@ -80,4 +80,5 @@ Notes:
 - It does not silently downgrade to `steps/`.
 - Each step sends the original numbered screenshot and, when present, the matching `N_click_point.jpg`.
 - The summary averages `trajectory_completeness_score`, `image_coherence_score`, and `task_operation_match_score`.
+- In `path_multimodal`, these three scores mean task-shaped trajectory summary quality, adjacent screenshot coherence, and click relevance to the step description.
 - If evaluation is interrupted, a partial summary is written with `interrupted`, `planned_sample_count`, `evaluated_sample_count`, and `remaining_sample_count`.

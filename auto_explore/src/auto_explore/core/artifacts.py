@@ -270,6 +270,8 @@ def persist_outputs(
     actions: List[Dict[str, Any]],
     reacts: List[Dict[str, Any]],
     task_description: Optional[str] = None,
+    collection_mode: str = "free_explore",
+    app_profile_path: Optional[str] = None,
 ) -> None:
     step_words = {
         1: "Step 1",
@@ -317,6 +319,8 @@ def persist_outputs(
     payload = {
         "app_name": app_name,
         "task_type": "auto_search",
+        "collection_mode": collection_mode,
+        "app_profile_path": app_profile_path,
         "old_task_description": None,
         "task_description": computed_task_description,
         "execution_timestamp": execution_timestamp,
@@ -336,6 +340,8 @@ def persist_step_output(
     app_name: str,
     action_record: Dict[str, Any],
     react_item: Dict[str, Any],
+    collection_mode: str = "free_explore",
+    app_profile_path: Optional[str] = None,
 ) -> None:
     persist_outputs(
         output_dir,
@@ -343,6 +349,8 @@ def persist_step_output(
         [action_record],
         [react_item],
         task_description=action_record.get("source_task"),
+        collection_mode=collection_mode,
+        app_profile_path=app_profile_path,
     )
 
 
@@ -352,11 +360,20 @@ def _persist_step_output_safe(
     action_record: Dict[str, Any],
     react_item: Dict[str, Any],
     metrics=None,
+    collection_mode: str = "free_explore",
+    app_profile_path: Optional[str] = None,
 ) -> None:
     """Safe wrapper for per-step JSON persistence."""
     start = time.perf_counter()
     try:
-        persist_step_output(output_dir, app_name, action_record, react_item)
+        persist_step_output(
+            output_dir,
+            app_name,
+            action_record,
+            react_item,
+            collection_mode=collection_mode,
+            app_profile_path=app_profile_path,
+        )
     except Exception as e:
         logging.warning(f"[persist step] {e}")
     finally:
@@ -369,11 +386,20 @@ def _persist_outputs_safe(
     actions: List[Dict[str, Any]],
     reacts: List[Dict[str, Any]],
     metrics=None,
+    collection_mode: str = "free_explore",
+    app_profile_path: Optional[str] = None,
 ) -> None:
     """Safe wrapper for final path JSON persistence."""
     start = time.perf_counter()
     try:
-        persist_outputs(output_dir, app_name, actions, reacts)
+        persist_outputs(
+            output_dir,
+            app_name,
+            actions,
+            reacts,
+            collection_mode=collection_mode,
+            app_profile_path=app_profile_path,
+        )
     except Exception as e:
         logging.warning(f"[persist outputs] {e}")
     finally:

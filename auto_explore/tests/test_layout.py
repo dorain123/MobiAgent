@@ -79,8 +79,20 @@ class AutoExploreLayoutTests(TestCase):
         self.assertIn("path_multimodal", content)
         self.assertIn("image_coherence_score", content)
 
+    def test_path_multimodal_prompt_uses_task_shaped_scoring(self):
+        content = Path("auto_explore/eval/path_multimodal_system_prompt.md").read_text(encoding="utf-8")
+        self.assertIn("one concise, concrete user task", content)
+        self.assertIn("task_summary", content)
+        self.assertIn("adjacent screenshots form a plausible mobile UI trajectory", content)
+        self.assertIn("each model click position is relevant to that step's task description", content)
+
     def test_eval_script_targets_eval_cli(self):
         content = Path("auto_explore/scripts/run_eval.bat").read_text(encoding="utf-8")
         self.assertIn("auto_explore.eval.cli", content)
         self.assertIn("AUTO_EXPLORE_EVAL_INPUT_PATH", content)
         self.assertIn("AUTO_EXPLORE_EVAL_JUDGE_MODE", content)
+        self.assertIn('set "JUDGE_MODEL=Qwen3.6-35B-A3B"', content)
+        self.assertIn('set "TEMPERATURE=0.7"', content)
+        self.assertIn('set "ENABLE_THINKING=off"', content)
+        self.assertIn("EXPLORER_API_KEY", content)
+        self.assertIn("--temperature", content)

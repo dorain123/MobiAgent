@@ -7,9 +7,9 @@ rem
 rem Privacy note:
 rem   Do not write API keys or private service URLs into this file.
 rem   Pass them from environment variables instead, for example:
-rem     set AUTO_EXPLORE_DECIDER_BASE_URL=https://your-decider-endpoint/v1
+rem     set AUTO_EXPLORE_DECIDER_BASE_URL=
 rem     set DECIDER_API_KEY=your-decider-api-key
-rem     set AUTO_EXPLORE_EXPLORER_BASE_URL=https://your-explorer-endpoint/v1
+rem     set AUTO_EXPLORE_EXPLORER_BASE_URL=
 rem     set OPENROUTER_API_KEY=your-explorer-api-key
 
 set "APP_NAME=DemoApp"
@@ -19,13 +19,13 @@ set "DEVICE=Android"
 set "REPEATS=1"
 set "STOP_ON_ERROR=on"
 
-set "DECIDER_BASE_URL="
+if not defined DECIDER_BASE_URL set "DECIDER_BASE_URL="
 set "DECIDER_MODEL=MobiMind-1.5-4B"
-set "DECIDER_API_KEY="
+if not defined DECIDER_API_KEY set "DECIDER_API_KEY="
 
 set "EXPLORER_MODEL=qwen3vl"
-set "OPENROUTER_BASE_URL=https://openrouter.ai/api/v1"
-set "OPENROUTER_API_KEY="
+if not defined OPENROUTER_BASE_URL set "OPENROUTER_BASE_URL="
+if not defined OPENROUTER_API_KEY set "OPENROUTER_API_KEY="
 
 set "USE_QWEN3=on"
 set "ALLOW_HIERARCHY_TEXT_DECIDER=on"
@@ -65,6 +65,12 @@ if defined AUTO_EXPLORE_UI_COLLECT_BASE_URL set "UI_COLLECT_BASE_URL=%AUTO_EXPLO
 if defined AUTO_EXPLORE_UI_COLLECT_API_KEY set "UI_COLLECT_API_KEY=%AUTO_EXPLORE_UI_COLLECT_API_KEY%"
 if "%UI_COLLECT_API_KEY%"=="" set "UI_COLLECT_API_KEY=%OPENROUTER_API_KEY%"
 
+if "%OPENROUTER_BASE_URL%"=="" (
+    echo Error: Please set AUTO_EXPLORE_EXPLORER_BASE_URL or EXPLORER_BASE_URL before running.
+    pause
+    exit /b 1
+)
+
 if "%OPENROUTER_API_KEY%"=="" (
     echo Error: Please set OPENROUTER_API_KEY or AUTO_EXPLORE_EXPLORER_API_KEY before running.
     pause
@@ -87,11 +93,8 @@ set "OUTPUT_ROOT=%AUTO_EXPLORE_DIR%\results\ablation_script_test\%RUN_DIR_SUFFIX
 
 if defined AUTO_EXPLORE_ABLATION_OUTPUT_ROOT set "OUTPUT_ROOT=%AUTO_EXPLORE_ABLATION_OUTPUT_ROOT%"
 
-if exist "C:\Users\28125\anaconda3\envs\MobiAgent\python.exe" (
-    set "PYTHON_EXE=C:\Users\28125\anaconda3\envs\MobiAgent\python.exe"
-) else (
-    set "PYTHON_EXE=python"
-)
+set "PYTHON_EXE=python"
+if defined AUTO_EXPLORE_PYTHON_EXE set "PYTHON_EXE=%AUTO_EXPLORE_PYTHON_EXE%"
 
 if "%PYTHONPATH%"=="" (
     set "PYTHONPATH=%SRC_ROOT%"

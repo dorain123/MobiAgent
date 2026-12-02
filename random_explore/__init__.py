@@ -1,0 +1,2 @@
+"""Random trajectory collection utilities."""
+

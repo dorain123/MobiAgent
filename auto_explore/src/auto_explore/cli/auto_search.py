@@ -1,4 +1,5 @@
 import argparse
+import json
 import logging
 import os
 import queue
@@ -41,7 +42,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--breadth", type=int, required=True, help="DFS breadth")
 
     parser.add_argument("--device", type=str, default="Android", choices=["Android", "Harmony"], help="Device type")
-    parser.add_argument("--adb_endpoint", type=str, default="", help="Android ADB endpoint, for example 127.0.0.1:5555")
+    parser.add_argument("--adb_endpoint", type=str, default="", help="Android ADB endpoint, for example <device-host>:5555")
     parser.add_argument("--service_ip", type=str, default="localhost", help="Decider service IP")
     parser.add_argument("--decider_port", type=int, default=8000, help="Decider service port")
 
@@ -49,7 +50,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--decider_base_url", type=str, default="", help="Decider base URL")
     parser.add_argument("--decider_model", type=str, default="", help="Decider model name")
 
-    parser.add_argument("--openrouter_base_url", type=str, default="https://openrouter.ai/api/v1", help="Explorer base URL")
+    parser.add_argument("--openrouter_base_url", type=str, default="", help="Explorer base URL")
     parser.add_argument("--openrouter_api_key", type=str, default=os.getenv("OPENROUTER_API_KEY", ""), help="Explorer API key")
     parser.add_argument("--explorer_model", type=str, default="google/gemini-3-flash-preview", help="Explorer model name")
     parser.add_argument(
@@ -69,6 +70,29 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--data_dir", type=str, default=None, help="Output directory")
     parser.add_argument("--metrics_output_path", type=str, default="", help="Path to write metrics.json")
     parser.add_argument("--experiment_tag", type=str, default="default", help="Experiment tag written into metrics.json")
+    parser.add_argument(
+        "--collect_number",
+        "--collect-number",
+        dest="collect_number",
+        type=int,
+        default=0,
+        help=(
+            "Stop after collecting this many complete paths; "
+            "0 means unlimited by path count and continues until the DFS search space is exhausted"
+        ),
+    )
+    parser.add_argument(
+        "--app_profile_path",
+        type=str,
+        default="",
+        help="Optional Markdown profile for profile-guided collection",
+    )
+    parser.add_argument(
+        "--enable_sensitive_action_guard",
+        choices=["on", "off"],
+        default="off",
+        help="Block clicks/inputs that target sensitive actions such as payment, ordering, sending messages, ride hailing, or navigation start",
+    )
     parser.add_argument("--enable_ui_semantic_collect", choices=["on", "off"], default="off", help="Enable UI semantic collection")
     parser.add_argument("--ui_collect_async", choices=["on", "off"], default="on", help="Run UI semantic collection asynchronously")
     parser.add_argument("--ui_collect_queue_size", type=int, default=256, help="UI collection queue size")
@@ -90,6 +114,9 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--bbox_area_ratio_min", type=float, default=0.5, help="BBox refine min area ratio")
     parser.add_argument("--bbox_area_ratio_max", type=float, default=2.0, help="BBox refine max area ratio")
     parser.add_argument("--popup_dismiss_max_attempts", type=int, default=2, help="Max popup dismiss attempts")
+    parser.add_argument("--postprocess_traces", choices=["on", "off"], default="on", help="Postprocess complete paths after collection")
+    parser.add_argument("--postprocess_run_eval", choices=["on", "off"], default="off", help="Run eval for original and truncated paths after postprocess")
+    parser.add_argument("--postprocess_max_derived_per_trace", type=int, default=0, help="Max truncated derived paths per original path; 0 means unlimited")
     add_feature_flag_args(parser)
     return parser.parse_args(argv)
 
@@ -107,6 +134,14 @@ def _validate_args(args: argparse.Namespace) -> None:
         raise ValueError("ui_collect_queue_size must be > 0")
     if args.ui_collect_drain_timeout_sec < 0:
         raise ValueError("ui_collect_drain_timeout_sec must be >= 0")
+    if args.collect_number < 0:
+        raise ValueError("collect_number must be >= 0")
+    if args.postprocess_max_derived_per_trace < 0:
+        raise ValueError("postprocess_max_derived_per_trace must be >= 0")
+    if args.app_profile_path:
+        profile_path = Path(args.app_profile_path).expanduser()
+        if not profile_path.is_file():
+            raise ValueError(f"app_profile_path does not exist or is not a file: {args.app_profile_path}")
 
 
 def _apply_runtime_overrides(args: argparse.Namespace) -> None:
@@ -137,9 +172,37 @@ def _init_device(args: argparse.Namespace):
     return HarmonyDevice()
 
 
+def _load_app_profile(args: argparse.Namespace) -> tuple[str, Optional[str], Optional[str]]:
+    if not args.app_profile_path:
+        return "free_explore", None, None
+
+    profile_path = Path(args.app_profile_path).expanduser().resolve()
+    try:
+        profile_content = profile_path.read_text(encoding="utf-8").strip()
+    except OSError as exc:
+        raise ValueError(f"Failed to read app_profile_path: {profile_path}") from exc
+
+    if not profile_content:
+        raise ValueError(f"app_profile_path is empty: {profile_path}")
+
+    structured_path = profile_path.with_suffix(".json")
+    if structured_path.is_file():
+        try:
+            structured_payload = json.loads(structured_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Failed to read structured app profile: {structured_path}") from exc
+        profile_content = (
+            f"{profile_content}\n\n"
+            "Structured app profile (JSON):\n"
+            f"{json.dumps(structured_payload, ensure_ascii=False, indent=2)}"
+        )
+    return "profile_guided", str(profile_path), profile_content
+
+
 def run(args: argparse.Namespace) -> Dict[str, Any]:
     _validate_args(args)
     _apply_runtime_overrides(args)
+    collection_mode, app_profile_path, app_profile_content = _load_app_profile(args)
 
     data_dir = _resolve_data_dir(args)
     os.makedirs(data_dir, exist_ok=True)
@@ -162,10 +225,22 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
     enable_ui_semantic_collect = args.enable_ui_semantic_collect == "on"
     ui_collect_async = args.ui_collect_async == "on"
     ui_collect_drain_on_exit = args.ui_collect_drain_on_exit == "on"
+    enable_sensitive_action_guard = args.enable_sensitive_action_guard == "on"
     logging.info("Explorer provider base_url=%s", explorer_base_url)
     logging.info("UI collect provider base_url=%s", ui_collect_base_url)
     logging.info("Experiment tag=%s", args.experiment_tag)
+    collect_limit_text = (
+        str(args.collect_number)
+        if args.collect_number > 0
+        else "unlimited (until DFS exhausted)"
+    )
+    logging.info("Collect number limit=%s", collect_limit_text)
+    logging.info("Collection mode=%s", collection_mode)
+    if app_profile_path:
+        logging.info("App profile path=%s", app_profile_path)
+    logging.info("Sensitive action guard=%s", "on" if enable_sensitive_action_guard else "off")
     logging.info("Feature flags=%s", feature_flags)
+    logging.info("Postprocess traces=%s eval=%s", args.postprocess_traces, args.postprocess_run_eval)
 
     logging.info("Starting app: %s", args.app_name)
     device.start_app(args.app_name)
@@ -195,6 +270,7 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
     collect_queue: Optional["queue.Queue[Dict[str, Any]]"] = None
     collect_stop_event: Optional[threading.Event] = None
     collect_threads: List[threading.Thread] = []
+    postprocess_summary: Dict[str, Any] = {}
 
     if enable_ui_semantic_collect and ui_collect_async:
         collect_queue = queue.Queue(maxsize=args.ui_collect_queue_size)
@@ -266,6 +342,11 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
             explorer_cache=explorer_cache,
             screen_cache=screen_cache,
             popup_dismiss_max_attempts=args.popup_dismiss_max_attempts if feature_flags.popup_auto_dismiss else 0,
+            collection_mode=collection_mode,
+            app_profile_path=app_profile_path,
+            app_profile_content=app_profile_content,
+            enable_sensitive_action_guard=enable_sensitive_action_guard,
+            collect_number=args.collect_number,
         )
     finally:
         if enable_ui_semantic_collect and ui_collect_async and collect_queue is not None:
@@ -295,6 +376,30 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
             collect_threads.clear()
 
         flush_artifact_tasks(timeout=60.0)
+        if args.postprocess_traces == "on":
+            try:
+                from auto_explore.cli.postprocess_traces import run as run_postprocess
+
+                postprocess_summary = run_postprocess(
+                    argparse.Namespace(
+                        input_path=data_dir,
+                        output_dir="",
+                        model=args.explorer_model,
+                        base_url=explorer_base_url,
+                        api_key=explorer_api_key,
+                        summarize_tasks="on",
+                        derive_truncated="on",
+                        run_eval=args.postprocess_run_eval,
+                        max_derived_per_trace=args.postprocess_max_derived_per_trace,
+                        force_json_response="on",
+                        disable_thinking=args.explorer_disable_thinking,
+                    )
+                )
+                metrics.record_postprocess_summarized(postprocess_summary.get("summarized_count", 0))
+                metrics.record_postprocess_truncated(postprocess_summary.get("truncated_count", 0))
+                logging.info("Postprocess finished: %s", postprocess_summary)
+            except Exception as exc:
+                logging.warning("Postprocess failed and collection output is kept as-is: %s", exc)
         metrics.finish_run()
         metrics_payload = build_metrics_payload(
             metrics=metrics,
@@ -303,6 +408,10 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
             feature_flags=feature_flags,
             configured_depth_limit=args.depth,
             configured_breadth=args.breadth,
+            configured_collect_number=args.collect_number,
+            collected_complete_paths=path_counter[0],
+            collect_number_reached=bool(args.collect_number > 0 and path_counter[0] >= args.collect_number),
+            postprocess_summary=postprocess_summary,
         )
         write_metrics_payload(metrics_output_path, metrics_payload)
         logging.info("Auto-search finished. data_dir=%s metrics=%s", data_dir, metrics_output_path)
