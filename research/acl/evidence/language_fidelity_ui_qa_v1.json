@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "Browser UI-only synthetic QA, not a human annotation",
+  "actual_human_ratings": 0,
+  "browser": "Existing Microsoft Edge, inspected with computer-use",
+  "checks": [
+    "before-image rendering",
+    "independent image target selection",
+    "explicit QA identifier",
+    "author-status selection",
+    "partial CSV export",
+    "UTF-8 BOM and CSV parsing",
+    "natural-image point bounds"
+  ],
+  "export_sha256": "89cf208d5c5b5efb3e8e55fdf0d034488adef38d4db3bdd0ddac31a0da37c4e4",
+  "source_generator_sha256": "6db10e8fae9b8310b2b25b426362a95206e686978d3ea6170ff88c9ed3cb5ead"
+}

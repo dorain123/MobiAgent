@@ -1,0 +1,192 @@
+{
+  "study": "instruction_contrast_v1",
+  "scope": "Public benchmark within-screenshot language-conditioned localization diagnostic; not a new untouched benchmark or independent model generation",
+  "status": "exploratory_analysis_of_existing_predictions_after_v1_outcomes",
+  "protocol_sha256": "f38413de796987a55806aadfc10e3143cfe24f201795e7dd87b9c57962e3b8f2",
+  "script_sha256": "e9264e428b97d9ab36648d276c2e7568b84bbec4f710ed4ba9a2ec0bf025c60c",
+  "source_manifest_sha256": "df7360b5103b3dd4e3e7573eae6a9d4ae64a5d5b7c8a561679fb7ddd06f4edc9",
+  "cells": {
+    "base_mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7456876456876457,
+          "micro_pair_mean": 0.7428571428571429,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6815850815850816,
+            0.8083916083916084
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8501165501165501,
+          "micro_pair_mean": 0.8480519480519481,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.808974358974359,
+            0.8895104895104895
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.01515151515151515,
+          "micro_pair_mean": 0.015584415584415584,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.002331002331002331,
+            0.03263403263403263
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "c00e0ad251f313c038fa85bcee8c35cd70887743c14382671a766f4d41e8568e"
+    },
+    "target_seed42_mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7438228438228438,
+          "micro_pair_mean": 0.7636363636363637,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6783216783216783,
+            0.8086247086247086
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.836013986013986,
+          "micro_pair_mean": 0.8493506493506493,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7893939393939394,
+            0.8803030303030303
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.022144522144522144,
+          "micro_pair_mean": 0.01818181818181818,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.004662004662004662,
+            0.04662004662004662
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "8f056d284153c1db73bfc7b2543155e0dd50afda190cb44e43d011f9a303ed4b"
+    },
+    "target_seed43_mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7524475524475525,
+          "micro_pair_mean": 0.7844155844155845,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6876456876456877,
+            0.817016317016317
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8412587412587412,
+          "micro_pair_mean": 0.8623376623376623,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7948717948717948,
+            0.8857808857808858
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.015151515151515152,
+          "micro_pair_mean": 0.007792207792207792,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.03613053613053613
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "e40522c8c5c2ba7dbeefd84aaae3390411454f7aeb151483043b723099940e88"
+    },
+    "target_seed44_mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7321678321678322,
+          "micro_pair_mean": 0.7506493506493507,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6650349650349651,
+            0.7979020979020979
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8231934731934731,
+          "micro_pair_mean": 0.8376623376623377,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7733100233100233,
+            0.8703962703962704
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.024475524475524476,
+          "micro_pair_mean": 0.015584415584415584,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0034965034965034965,
+            0.05244755244755245
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "4a2b1db1c017e1ae608ee964d17f0654e6c3e71a1279adcd6b0a56c4f1274652"
+    }
+  },
+  "limitations": [
+    "Different instruction strings and disjoint source boxes do not independently validate instruction semantics or remove annotation ambiguity.",
+    "Cross-target hits are an alignment diagnostic, not standard benchmark accuracy.",
+    "This reuses existing outputs and cannot be presented as a newly blinded confirmatory evaluation.",
+    "Input sensitivity does not itself establish robust intent understanding or explain the causal effect of training language."
+  ]
+}

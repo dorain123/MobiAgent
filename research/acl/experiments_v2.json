@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "registered_on": "2026-12-30",
+  "purpose": "Separate instruction provenance from visual/action evidence and compare a public synthetic-data reference",
+  "study_type": "exploratory_mobile_replication_with_prespecified_additional_transfer_endpoints",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "conditions": {
+    "target": "Original 512 short labels; reuse experiments_v1 only after provenance verification",
+    "template": "The same 512 screenshots/clicks, with a fixed procedural Chinese template around the target label",
+    "intent": "The same 512 screenshots/clicks, using recovered numbered step intents; no free post-hoc summaries",
+    "osgenesis": "512 fixed-seed clicks and published low-level thoughts from pinned OS-Genesis AC training data"
+  },
+  "seeds": [42, 43, 44],
+  "training_examples_per_condition": 512,
+  "optimizer_updates": 128,
+  "batch_size": 1,
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0001,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.0,
+  "max_pixels": 301056,
+  "coordinate_space": "pixels",
+  "decoding": {"do_sample": false, "max_new_tokens": 48},
+  "selection_rule": "Final fixed-step checkpoint, all seeds and conditions; no checkpoint selection or optimization using any public endpoint",
+  "additional_transfer_endpoints": {
+    "dataset": "os-copilot/ScreenSpot-v2",
+    "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+    "splits": ["desktop", "web"],
+    "cohort": "All examples; inspect schema and conversion correctness before inference, without using outcomes to tune methods",
+    "status_at_registration": "No model predictions for these two splits have been generated in this project"
+  },
+  "primary_contrast": "intent minus target on additional transfer endpoints; report each split separately",
+  "secondary_contrasts": ["intent minus template", "each condition minus frozen base", "osgenesis minus target"],
+  "statistics": {
+    "seed_reporting": "All three accuracies, mean and sample standard deviation; seeds do not multiply the number of test examples",
+    "sampling_uncertainty": "Paired screenshot-cluster bootstrap for each seed; shared test set and training-seed variation reported separately",
+    "multiple_comparisons": "Exploratory interval reporting; no selective significance or best-of-endpoint headline",
+    "internal_validation": "Conditional on only three source sessions; no broad cross-session generalization claim"
+  },
+  "limitations": [
+    "Mobile pilot results were already observed before this registration; mobile findings remain exploratory.",
+    "The base model may have seen ScreenSpot-related data during pretraining; absence of exact local image overlap cannot exclude pretraining contamination.",
+    "OS-Genesis is supervision-volume matched, not collection-cost, application, language or token-count matched.",
+    "Instruction variants change token length; wall-clock compute is measured, not assumed equal.",
+    "Recovered serialized intent text is not independently validated as semantically faithful."
+  ],
+  "stopping_rule": "Complete the fixed matrix unless correctness/resource failure or user steering intervenes. Preserve every failed run and negative result. No test-driven method iteration within this matrix."
+}

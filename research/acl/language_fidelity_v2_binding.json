@@ -1,0 +1,27 @@
+{
+  "study": "language_fidelity_v2",
+  "frozen_on": "2026-12-31",
+  "actual_human_ratings_at_freeze": 0,
+  "protocol_sha256": "1d489a3feea6e70eefed4c47077a6ca0c4e18a9b597193b6a1bfff9a58312d5d",
+  "material_fingerprints": {
+    "preparation_manifest_sha256": "9ca6b256c1fe3fdd8811e7aff2308f6b014762d1a5d10cb18ea6a26866d53332",
+    "assignment_key_sha256": "5be76fc961536baab3338d8cad537db4208bf8e1786edb9adafef7b7bf368351",
+    "viewing_packets": {
+      "1": {
+        "html_sha256": "146572411dadb465db8cb2c671e9ba91e698258057bd2895d86c79d3fd2ffbd8",
+        "image_files": 64,
+        "image_tree_sha256": "0e62010435c3e58366bf4ad56baabd1d0eca5d464e32b73256e8a1e160c94671"
+      },
+      "2": {
+        "html_sha256": "00cac6a663f9ee0c96148e45f1e97176fc63ebe86280474603793859c8524a0c",
+        "image_files": 64,
+        "image_tree_sha256": "0e62010435c3e58366bf4ad56baabd1d0eca5d464e32b73256e8a1e160c94671"
+      }
+    }
+  },
+  "clarifications": [
+    "No explicit paired-item key is shown; repeated screenshots and identical image paths allow participants to recognize pairs. This is source/action/outcome masking, not complete pair blinding.",
+    "Source labels and original action evidence are hidden, but instruction style can reveal condition cues.",
+    "Original protocol, sample, questions, and scoring rules are unchanged; the supplement clarifies the masking boundary and freezes the current artifacts before any actual returned ratings."
+  ]
+}

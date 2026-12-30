@@ -1,0 +1,186 @@
+{
+  "study": "replication_v1",
+  "study_type": "exploratory",
+  "endpoints": {
+    "mobile": {
+      "n": 501,
+      "base_correct": 425,
+      "base_accuracy": 0.8483033932135728,
+      "seeds": {
+        "42": {
+          "correct": 425,
+          "invalid": 0,
+          "accuracy": 0.8483033932135728,
+          "paired_vs_base": {
+            "n": 501,
+            "base_accuracy": 0.8483033932135728,
+            "adapter_accuracy": 0.8483033932135728,
+            "delta": 0.0,
+            "paired_bootstrap_95_percent_ci": [
+              -0.022774327122153208,
+              0.021912350597609563
+            ],
+            "improved_examples": 18,
+            "regressed_examples": 18,
+            "bootstrap_unit": "screenshot",
+            "screenshot_clusters": 247
+          }
+        },
+        "43": {
+          "correct": 424,
+          "invalid": 0,
+          "accuracy": 0.846307385229541,
+          "paired_vs_base": {
+            "n": 501,
+            "base_accuracy": 0.8483033932135728,
+            "adapter_accuracy": 0.846307385229541,
+            "delta": -0.001996007984031936,
+            "paired_bootstrap_95_percent_ci": [
+              -0.02434077079107505,
+              0.01968503937007874
+            ],
+            "improved_examples": 17,
+            "regressed_examples": 18,
+            "bootstrap_unit": "screenshot",
+            "screenshot_clusters": 247
+          }
+        },
+        "44": {
+          "correct": 414,
+          "invalid": 1,
+          "accuracy": 0.8263473053892215,
+          "paired_vs_base": {
+            "n": 501,
+            "base_accuracy": 0.8483033932135728,
+            "adapter_accuracy": 0.8263473053892215,
+            "delta": -0.021956087824351298,
+            "paired_bootstrap_95_percent_ci": [
+              -0.04554455445544554,
+              0.0
+            ],
+            "improved_examples": 12,
+            "regressed_examples": 23,
+            "bootstrap_unit": "screenshot",
+            "screenshot_clusters": 247
+          }
+        }
+      },
+      "mean_accuracy": 0.8403193612774451,
+      "sample_standard_deviation": 0.012141242575445577,
+      "mean_seed_vs_base": {
+        "delta": -0.007984031936127747,
+        "conditional_screenshot_bootstrap_95_percent_ci": [
+          -0.028930817610062894,
+          0.011605415860735007
+        ],
+        "screenshots": 247,
+        "test_examples": 501,
+        "fixed_training_seeds": 3,
+        "scope": "Test-screenshot sampling conditional on these trained models; not a training-seed population interval"
+      }
+    },
+    "internal": {
+      "n": 64,
+      "base_correct": 42,
+      "base_accuracy": 0.65625,
+      "seeds": {
+        "42": {
+          "correct": 54,
+          "invalid": 1,
+          "accuracy": 0.84375,
+          "paired_vs_base": {
+            "n": 64,
+            "base_accuracy": 0.65625,
+            "adapter_accuracy": 0.84375,
+            "delta": 0.1875,
+            "paired_bootstrap_95_percent_ci": [
+              0.078125,
+              0.296875
+            ],
+            "improved_examples": 13,
+            "regressed_examples": 1,
+            "bootstrap_unit": "screenshot",
+            "screenshot_clusters": 64
+          }
+        },
+        "43": {
+          "correct": 51,
+          "invalid": 0,
+          "accuracy": 0.796875,
+          "paired_vs_base": {
+            "n": 64,
+            "base_accuracy": 0.65625,
+            "adapter_accuracy": 0.796875,
+            "delta": 0.140625,
+            "paired_bootstrap_95_percent_ci": [
+              0.046875,
+              0.234375
+            ],
+            "improved_examples": 10,
+            "regressed_examples": 1,
+            "bootstrap_unit": "screenshot",
+            "screenshot_clusters": 64
+          }
+        },
+        "44": {
+          "correct": 51,
+          "invalid": 0,
+          "accuracy": 0.796875,
+          "paired_vs_base": {
+            "n": 64,
+            "base_accuracy": 0.65625,
+            "adapter_accuracy": 0.796875,
+            "delta": 0.140625,
+            "paired_bootstrap_95_percent_ci": [
+              0.046875,
+              0.234375
+            ],
+            "improved_examples": 10,
+            "regressed_examples": 1,
+            "bootstrap_unit": "screenshot",
+            "screenshot_clusters": 64
+          }
+        }
+      },
+      "mean_accuracy": 0.8125,
+      "sample_standard_deviation": 0.027063293868263706,
+      "mean_seed_vs_base": {
+        "delta": 0.15625,
+        "conditional_screenshot_bootstrap_95_percent_ci": [
+          0.06770833333333333,
+          0.25
+        ],
+        "screenshots": 64,
+        "test_examples": 64,
+        "fixed_training_seeds": 3,
+        "scope": "Test-screenshot sampling conditional on these trained models; not a training-seed population interval"
+      }
+    }
+  },
+  "sources": {
+    "mobile": {
+      "base_predictions_sha256": "9ef954d94154d02aa28a11409e98238e5c85af48373b0a54c147da5c206e3f84",
+      "logical_cohort_sha256": "c217e39959fbef72d4740bc3f91be7bbf111a60fe987bd363fa38e88eae474bc",
+      "data_sha256": "a0b7edec1943869c633b270dfee2564967c66ce0d2bdf81b347b60a09d3f29e6",
+      "prediction_sha256": {
+        "42": "fe2529d170aa32dca6e60d7584fa7ad99f3176d777a5ac3a32682f185e916d9e",
+        "43": "a90950d1e1bc157912198efba42ccbc2aa5a0cdaa274720c712b43787b5188c0",
+        "44": "d727499a6435de4b6eee0483c2ed36fea88bdf048ff9c3939a275ea78713665a"
+      }
+    },
+    "internal": {
+      "base_predictions_sha256": "9020fe2cd0c7a8a604c603fa3a61833f291362c0223f1973d66f5c75729b9743",
+      "logical_cohort_sha256": "fab483cdcb2be10e242a82bebc2e23dc87e2cb27c55c95c027a4fa541999657d",
+      "data_sha256": "629f08f54914b67ff56b71d2dc9858492102c1e733a06c3e2823d7e1ed3aa2f0",
+      "prediction_sha256": {
+        "42": "76703e2ba9c9d6d20ee632ba9ed06fc9b417cfaf3604ebf4713d6c3cee69f2e9",
+        "43": "63a51d42d921d585715f937bb69b5f7442a64350712a375422a460094571542a",
+        "44": "da982a3098ad1b3be52b39aa5c4155ba4b4f8e13b2a4f5a5b9c421fea99e5a34"
+      }
+    }
+  },
+  "limitations": [
+    "Public mobile outcomes had already been observed in the initial pilot.",
+    "The internal endpoint has only three source sessions; screenshot intervals are conditional and do not imply session-level generalization."
+  ]
+}

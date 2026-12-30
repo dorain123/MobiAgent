@@ -1,0 +1,54 @@
+{
+  "scope": "CPU inspection of complete histories and saved adapters; not a new training run or efficacy claim",
+  "script_sha256": "3a72e1da40f0bee8bbc696f884461913d9310082b33ecad11d475460b04d17e6",
+  "training": {
+    "target_seed42": {
+      "steps": 128,
+      "examples_seen": 512,
+      "finite_losses": true,
+      "finite_adapter_tensors": true,
+      "adapter_tensors": 144,
+      "adapter_parameters": 1843200,
+      "nonzero_lora_B_tensors": 72,
+      "adapter_sha256": "6d725da5e66065a68eb69a93f24aef3141f023d8a7d97f6aca0c09344d7798f6",
+      "loss_sha256": "e6c721707890fc5e6f8788bec98a3ea05994c0bf7086b9950176d99929c04cba",
+      "completed_sha256": "58c90f3cd993e9bb24d79d04fb75758d4d9f4b7f126d605fc4b3368d5c0047a2",
+      "training_data_sha256": "ba60bee357acfad59bd45044b0fa692470da0ba0d6859a177223fc0d6c67153a",
+      "first_loss": 0.6781749650835991,
+      "final_loss": 0.3318154029548168,
+      "note": "Finite losses and nonzero adapter updates establish training execution, not downstream utility"
+    },
+    "target_seed43": {
+      "steps": 128,
+      "examples_seen": 512,
+      "finite_losses": true,
+      "finite_adapter_tensors": true,
+      "adapter_tensors": 144,
+      "adapter_parameters": 1843200,
+      "nonzero_lora_B_tensors": 72,
+      "adapter_sha256": "c7747d9fca183a569d0bba3371dde0c6aa35d8a8d502befa2a080ebe3d83b80c",
+      "loss_sha256": "c08fbd157fcb9c58a62a6bda138e7fee1205d2dfce1a1accd72ed6213e338671",
+      "completed_sha256": "8e8dcd0493bed459a24912cf0e62841aea4acf1bc67fe0e12ffc7e6de1c79fb6",
+      "training_data_sha256": "ba60bee357acfad59bd45044b0fa692470da0ba0d6859a177223fc0d6c67153a",
+      "first_loss": 0.7514484375715256,
+      "final_loss": 0.28493667393922806,
+      "note": "Finite losses and nonzero adapter updates establish training execution, not downstream utility"
+    },
+    "target_seed44": {
+      "steps": 128,
+      "examples_seen": 512,
+      "finite_losses": true,
+      "finite_adapter_tensors": true,
+      "adapter_tensors": 144,
+      "adapter_parameters": 1843200,
+      "nonzero_lora_B_tensors": 72,
+      "adapter_sha256": "b3757db553d9322a7eead2279bc3d11e1df5c0e3131a6815ac4f615ff02d5999",
+      "loss_sha256": "6f84a307f705c61d1c9cd5d4a2c164db0abc4134db2c63854110431fcfa8fb71",
+      "completed_sha256": "cd594b79a84ca18336303d654f27ba8bd37609527abaa0b426ce84c3c7711af2",
+      "training_data_sha256": "ba60bee357acfad59bd45044b0fa692470da0ba0d6859a177223fc0d6c67153a",
+      "first_loss": 0.6701182872056961,
+      "final_loss": 0.47300828620791435,
+      "note": "Finite losses and nonzero adapter updates establish training execution, not downstream utility"
+    }
+  }
+}

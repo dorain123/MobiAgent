@@ -1,0 +1,51 @@
+{
+  "study": "instruction_contrast_paired_v1",
+  "status": "exploratory_extension_after_v1_outcomes_and_before_complete_v2_v3_v4",
+  "split": "mobile",
+  "protocol_sha256": "71783247eeaba7813b17dc892c3c28809da0d143229ce14ded9fa9cca44fef8b",
+  "script_sha256": "fdc38c176333cbd238b7e0f3167d996cd6bd60d7ef2df0bdc620791776abd653",
+  "source_manifest_sha256": [
+    "df7360b5103b3dd4e3e7573eae6a9d4ae64a5d5b7c8a561679fb7ddd06f4edc9"
+  ],
+  "prediction_sha256": {
+    "base": "c00e0ad251f313c038fa85bcee8c35cd70887743c14382671a766f4d41e8568e",
+    "target/42": "8f056d284153c1db73bfc7b2543155e0dd50afda190cb44e43d011f9a303ed4b",
+    "target/43": "e40522c8c5c2ba7dbeefd84aaae3390411454f7aeb151483043b723099940e88",
+    "target/44": "4a2b1db1c017e1ae608ee964d17f0654e6c3e71a1279adcd6b0a56c4f1274652"
+  },
+  "limitations": [
+    "Intervals are conditional on these fixed trained models, not uncertainty over a training-seed population.",
+    "All intervals are descriptive and unadjusted for the multiple exploratory comparisons; no confirmatory significance claims.",
+    "Annotation eligibility does not independently validate instruction semantics.",
+    "Different dataset sources have unmatched language, applications and episode exposure.",
+    "No checkpoint, pair, screenshot or condition is selected using prediction success."
+  ],
+  "eligible_screenshots": 143,
+  "eligible_unordered_pairs": 385,
+  "screenshots_by_eligible_pair_count": {
+    "1": 58,
+    "2": 4,
+    "3": 62,
+    "5": 1,
+    "6": 13,
+    "10": 5
+  },
+  "conditional_fixed_models_per_condition": {
+    "base": 1,
+    "target": 3
+  },
+  "comparisons": {
+    "target_minus_base": {
+      "macro_screenshot_difference": -0.0028749028749028758,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.042035742035742035,
+        0.037296037296037296
+      ],
+      "micro_pair_difference": 0.023376623376623377,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.013071895424836603,
+        0.062162162162162166
+      ]
+    }
+  }
+}

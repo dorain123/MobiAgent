@@ -1,0 +1,32 @@
+{
+  "original": {
+    "pairs": 42,
+    "decisions_replayed_exactly": true,
+    "counts": {
+      "current_simple": {
+        "false_accepts": 12,
+        "false_rejects": 0
+      },
+      "current_relaxed": {
+        "false_accepts": 24,
+        "false_rejects": 0
+      }
+    },
+    "scope": "Controlled observation equivalence, not task success or a sampled application population"
+  },
+  "controls": {
+    "pairs": 30,
+    "decisions_replayed_exactly": true,
+    "counts": {
+      "before_control_guard": {
+        "false_accepts": 18,
+        "false_rejects": 0
+      },
+      "after_control_guard": {
+        "false_accepts": 6,
+        "false_rejects": 0
+      }
+    },
+    "scope": "Controlled observation equivalence, not task success or a sampled application population"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "scope": "First ordered screenshot in each of six fixed cohorts; this comparison does not count all decoder discrepancies",
+  "script_sha256": "d4e4a4f1e37bf060785999b9313f10192cbce422287ef69ee77b7912411bd178",
+  "method": "Same source files, RGB conversion, sha256(str(image.size).encode() + image.tobytes()) in isolated Python processes",
+  "sources": {
+    "train_target": {
+      "cohort_sha256": "ba60bee357acfad59bd45044b0fa692470da0ba0d6859a177223fc0d6c67153a",
+      "source_image_file_sha256": "d0941567d42f42652ce53c36b241d4f6850416c561a690244475dead668d13ce",
+      "frozen_decoded_sha256": "6f581e9d31eaa7142fb5c0475d13bae250445ac6f06b66ffd581811149075bd1"
+    },
+    "train_osgenesis": {
+      "cohort_sha256": "11c9115939ec53e2c9d3e0536e247e70546fe3b69b5dc9c429b3738197cbea6d",
+      "source_image_file_sha256": "608b6b9069451507cc74abb348d1efdff6f263911db3ad3039154a401334e921",
+      "frozen_decoded_sha256": "a4aa18e0b98322b80fda23f61bc33adef6fd547a63aac3c9eaa25587f09f0cd2"
+    },
+    "eval_internal": {
+      "cohort_sha256": "629f08f54914b67ff56b71d2dc9858492102c1e733a06c3e2823d7e1ed3aa2f0",
+      "source_image_file_sha256": "4080ae5bbb85ae330dde6decc19ac0b4da51c371c7187715f4c7a18a141b8c25",
+      "frozen_decoded_sha256": "53833a6d41986cb7b59e10a1a90752c99e70005a2d066234caf950a93ee8ae66"
+    },
+    "eval_mobile": {
+      "cohort_sha256": "a0b7edec1943869c633b270dfee2564967c66ce0d2bdf81b347b60a09d3f29e6",
+      "source_image_file_sha256": "40ad28585f0e84a0eeb450fe9f53e7cfb7588c161efc7eed4075ca9140cc6a25",
+      "frozen_decoded_sha256": "db97e344226a4d38597525c37ee6198db5fa16353a3251710d80ef84954b7671"
+    },
+    "eval_desktop": {
+      "cohort_sha256": "c55e1fb9590b11c334528faae360864de2f69e06b1b1a1b07b4030c4d3536a20",
+      "source_image_file_sha256": "0bd0ef0024e40e9b9085447154f6dc60cff8e5c9baffcc82a0495949b35dfe9e",
+      "frozen_decoded_sha256": "6a7e0c10fbe595b3460a160194863c5df6a73187269e18a27bb4164250df06b5"
+    },
+    "eval_web": {
+      "cohort_sha256": "ef3b537f81737608113eb9c6e2f8d3caf3aab482d6419a5df6a2206fc5b86107",
+      "source_image_file_sha256": "7a056e83d79de0ba5637760832f9aae13dd53a075d02d8d7ed4b2aacc12a51f0",
+      "frozen_decoded_sha256": "d39b9dc055850532280b22db8461953f828a6882e9082119c8541f00c150ef5e"
+    }
+  },
+  "environments": {
+    "training": {
+      "pillow": "11.0.0",
+      "jpeg": "8.0",
+      "libjpeg_turbo": "3.0.4",
+      "cohorts": {
+        "train_target": {
+          "decoded_sha256": "6f581e9d31eaa7142fb5c0475d13bae250445ac6f06b66ffd581811149075bd1",
+          "matches_frozen": true
+        },
+        "train_osgenesis": {
+          "decoded_sha256": "a4aa18e0b98322b80fda23f61bc33adef6fd547a63aac3c9eaa25587f09f0cd2",
+          "matches_frozen": true
+        },
+        "eval_internal": {
+          "decoded_sha256": "53833a6d41986cb7b59e10a1a90752c99e70005a2d066234caf950a93ee8ae66",
+          "matches_frozen": true
+        },
+        "eval_mobile": {
+          "decoded_sha256": "db97e344226a4d38597525c37ee6198db5fa16353a3251710d80ef84954b7671",
+          "matches_frozen": true
+        },
+        "eval_desktop": {
+          "decoded_sha256": "6a7e0c10fbe595b3460a160194863c5df6a73187269e18a27bb4164250df06b5",
+          "matches_frozen": true
+        },
+        "eval_web": {
+          "decoded_sha256": "d39b9dc055850532280b22db8461953f828a6882e9082119c8541f00c150ef5e",
+          "matches_frozen": true
+        }
+      }
+    },
+    "development": {
+      "pillow": "11.1.0",
+      "jpeg": "9.0",
+      "libjpeg_turbo": null,
+      "cohorts": {
+        "train_target": {
+          "decoded_sha256": "605b49db7baf82fe4308074bf496121bbf612461cea3cc5ac4543d634c7f7a94",
+          "matches_frozen": false
+        },
+        "train_osgenesis": {
+          "decoded_sha256": "a4aa18e0b98322b80fda23f61bc33adef6fd547a63aac3c9eaa25587f09f0cd2",
+          "matches_frozen": true
+        },
+        "eval_internal": {
+          "decoded_sha256": "dba403f77cc6fddf36decc8123649bee6e4f04891477a6919ace2f73499170f9",
+          "matches_frozen": false
+        },
+        "eval_mobile": {
+          "decoded_sha256": "4e189937cf42c305bd9ce820cb4381853317372989201ce9440d2af7b2c19992",
+          "matches_frozen": false
+        },
+        "eval_desktop": {
+          "decoded_sha256": "6a7e0c10fbe595b3460a160194863c5df6a73187269e18a27bb4164250df06b5",
+          "matches_frozen": true
+        },
+        "eval_web": {
+          "decoded_sha256": "d39b9dc055850532280b22db8461953f828a6882e9082119c8541f00c150ef5e",
+          "matches_frozen": true
+        }
+      }
+    }
+  },
+  "interpretation": "Decoded-pixel identity depends on the image decoding implementation. Different hashes here do not demonstrate a source-file change. No training or evaluation records are modified."
+}

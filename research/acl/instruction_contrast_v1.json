@@ -1,0 +1,19 @@
+{
+  "study": "instruction_contrast_v1",
+  "status": "exploratory_analysis_of_existing_predictions_after_v1_outcomes",
+  "scope": "Public benchmark within-screenshot language-conditioned localization diagnostic; not a new untouched benchmark or independent model generation",
+  "eligibility": "All unordered pairs of distinct instruction hashes on the same decoded screenshot whose closed normalized boxes are strictly separated on at least one axis. Boundary-touching boxes are excluded.",
+  "primary_summary": "Macro average over eligible screenshots of the fraction of eligible pairs for which both instructions are localized correctly",
+  "secondary_summaries": [
+    "Aligned minus cross-target hit rate, first averaged within each screenshot then across screenshots",
+    "Same valid predicted point for both distinct instructions; both-invalid is reported separately",
+    "Micro pair-weighted summaries with the explicitly different denominator"
+  ],
+  "uncertainty": "10000 bootstrap samples of eligible screenshot summaries with seed42, conditional on each trained model; no pair IID or multiplied seed denominator",
+  "limitations": [
+    "Different instruction strings and disjoint source boxes do not independently validate instruction semantics or remove annotation ambiguity.",
+    "Cross-target hits are an alignment diagnostic, not standard benchmark accuracy.",
+    "This reuses existing outputs and cannot be presented as a newly blinded confirmatory evaluation.",
+    "Input sensitivity does not itself establish robust intent understanding or explain the causal effect of training language."
+  ]
+}

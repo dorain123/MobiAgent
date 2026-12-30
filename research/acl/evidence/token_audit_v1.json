@@ -1,0 +1,201 @@
+{
+  "scope": "Actual CPU processor input and answer tokens; not FLOPs or wall-clock matching",
+  "script_sha256": "d049faf57c853f1e6655a954d4cf043132236cdfd40926187bae7bf20001149d",
+  "conditions": {
+    "target": {
+      "n": 512,
+      "data_sha256": "ba60bee357acfad59bd45044b0fa692470da0ba0d6859a177223fc0d6c67153a",
+      "logical_cohort_sha256": "1f9c88cd4bab3b23d044481d0fe013d1b7959755652c3242c7cd566f3654d2df",
+      "total_sequence_tokens": {
+        "sum": 245343,
+        "mean": 479.185546875,
+        "median": 478.0,
+        "minimum": 474,
+        "maximum": 494,
+        "p95": 485
+      },
+      "answer_tokens": {
+        "sum": 7441,
+        "mean": 14.533203125,
+        "median": 15.0,
+        "minimum": 12,
+        "maximum": 15,
+        "p95": 15
+      },
+      "image_tokens": {
+        "sum": 193024,
+        "mean": 377,
+        "median": 377.0,
+        "minimum": 377,
+        "maximum": 377,
+        "p95": 377
+      },
+      "instruction_characters": {
+        "sum": 3403,
+        "mean": 6.646484375,
+        "median": 4.0,
+        "minimum": 1,
+        "maximum": 46,
+        "p95": 15
+      },
+      "instructions_with_cjk": 512
+    },
+    "template": {
+      "n": 512,
+      "data_sha256": "3c8b56b29f059a99b6b498dc8c420552be55e9ef1f5a331965dc55a2645caec2",
+      "logical_cohort_sha256": "4bc4748bcace064a499905aadf50f5aecafd68b0b739dc4f82c4138c7eaad68f",
+      "total_sequence_tokens": {
+        "sum": 251326,
+        "mean": 490.87109375,
+        "median": 489.0,
+        "minimum": 485,
+        "maximum": 507,
+        "p95": 497
+      },
+      "answer_tokens": {
+        "sum": 7441,
+        "mean": 14.533203125,
+        "median": 15.0,
+        "minimum": 12,
+        "maximum": 15,
+        "p95": 15
+      },
+      "image_tokens": {
+        "sum": 193024,
+        "mean": 377,
+        "median": 377.0,
+        "minimum": 377,
+        "maximum": 377,
+        "p95": 377
+      },
+      "instruction_characters": {
+        "sum": 11595,
+        "mean": 22.646484375,
+        "median": 20.0,
+        "minimum": 17,
+        "maximum": 62,
+        "p95": 31
+      },
+      "instructions_with_cjk": 512
+    },
+    "intent": {
+      "n": 512,
+      "data_sha256": "79b1f5bdd5039bb1d217d95cf31cfbc3c82c692dc156a71627dd819f7a75a1ac",
+      "logical_cohort_sha256": "5995c1fde9543c5134f3e768b2ade3b25397a012d4e8e4fcdb1c2eef20108a2b",
+      "total_sequence_tokens": {
+        "sum": 247764,
+        "mean": 483.9140625,
+        "median": 484.0,
+        "minimum": 478,
+        "maximum": 495,
+        "p95": 489
+      },
+      "answer_tokens": {
+        "sum": 7441,
+        "mean": 14.533203125,
+        "median": 15.0,
+        "minimum": 12,
+        "maximum": 15,
+        "p95": 15
+      },
+      "image_tokens": {
+        "sum": 193024,
+        "mean": 377,
+        "median": 377.0,
+        "minimum": 377,
+        "maximum": 377,
+        "p95": 377
+      },
+      "instruction_characters": {
+        "sum": 6722,
+        "mean": 13.12890625,
+        "median": 13.5,
+        "minimum": 5,
+        "maximum": 36,
+        "p95": 21
+      },
+      "instructions_with_cjk": 512
+    },
+    "osgenesis": {
+      "n": 512,
+      "data_sha256": "11c9115939ec53e2c9d3e0536e247e70546fe3b69b5dc9c429b3738197cbea6d",
+      "logical_cohort_sha256": "7a836fc4727a1e093141183b1008014d16e3e10eeaa77403714439a306eec8b5",
+      "total_sequence_tokens": {
+        "sum": 253738,
+        "mean": 495.58203125,
+        "median": 493.0,
+        "minimum": 483,
+        "maximum": 530,
+        "p95": 511
+      },
+      "answer_tokens": {
+        "sum": 7458,
+        "mean": 14.56640625,
+        "median": 15.0,
+        "minimum": 13,
+        "maximum": 15,
+        "p95": 15
+      },
+      "image_tokens": {
+        "sum": 193024,
+        "mean": 377,
+        "median": 377.0,
+        "minimum": 377,
+        "maximum": 377,
+        "p95": 377
+      },
+      "instruction_characters": {
+        "sum": 49229,
+        "mean": 96.150390625,
+        "median": 87.0,
+        "minimum": 39,
+        "maximum": 224,
+        "p95": 166
+      },
+      "instructions_with_cjk": 0
+    },
+    "shuffled": {
+      "n": 512,
+      "data_sha256": "df459dd74122b52ab9645464a5d8a08bf029ae689ea437b0c76433ee950c7e56",
+      "logical_cohort_sha256": "b53b30fc183db97a8b8ab628264ca20b6af36055ad1c470da810394f0739f2c3",
+      "total_sequence_tokens": {
+        "sum": 245343,
+        "mean": 479.185546875,
+        "median": 478.0,
+        "minimum": 473,
+        "maximum": 493,
+        "p95": 485
+      },
+      "answer_tokens": {
+        "sum": 7441,
+        "mean": 14.533203125,
+        "median": 15.0,
+        "minimum": 12,
+        "maximum": 15,
+        "p95": 15
+      },
+      "image_tokens": {
+        "sum": 193024,
+        "mean": 377,
+        "median": 377.0,
+        "minimum": 377,
+        "maximum": 377,
+        "p95": 377
+      },
+      "instruction_characters": {
+        "sum": 3403,
+        "mean": 6.646484375,
+        "median": 4.0,
+        "minimum": 1,
+        "maximum": 46,
+        "p95": 15
+      },
+      "instructions_with_cjk": 512
+    }
+  },
+  "versions": {
+    "torch": "2.13.0.dev20260602+cu132",
+    "transformers": "4.57.6",
+    "Pillow": "11.0.0"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "Actual CPU processor input and answer tokens; not FLOPs or wall-clock matching",
+  "script_sha256": "d049faf57c853f1e6655a954d4cf043132236cdfd40926187bae7bf20001149d",
+  "conditions": {
+    "human": {
+      "n": 512,
+      "data_sha256": "8f7ed38b4d22ff8ace4a4da595457288cefc78f51207c1f01c98a6af11fd8a7f",
+      "logical_cohort_sha256": "4919890cc148a1e17bcc60509925fcc70422f2653c909b172f7e66a2ac0e5f9a",
+      "total_sequence_tokens": {
+        "sum": 246454,
+        "mean": 481.35546875,
+        "median": 481.0,
+        "minimum": 451,
+        "maximum": 497,
+        "p95": 489
+      },
+      "answer_tokens": {
+        "sum": 7523,
+        "mean": 14.693359375,
+        "median": 15.0,
+        "minimum": 13,
+        "maximum": 15,
+        "p95": 15
+      },
+      "image_tokens": {
+        "sum": 192569,
+        "mean": 376.111328125,
+        "median": 377.0,
+        "minimum": 351,
+        "maximum": 377,
+        "p95": 377
+      },
+      "instruction_characters": {
+        "sum": 19781,
+        "mean": 38.634765625,
+        "median": 33.0,
+        "minimum": 9,
+        "maximum": 104,
+        "p95": 68
+      },
+      "instructions_with_cjk": 0
+    }
+  },
+  "versions": {
+    "torch": "2.13.0.dev20260602+cu132",
+    "transformers": "4.57.6",
+    "Pillow": "11.0.0"
+  }
+}

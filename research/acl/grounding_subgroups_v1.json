@@ -1,0 +1,25 @@
+{
+  "study": "grounding_subgroups_v1",
+  "status": "exploratory_analysis_after_v1_outcomes_and_during_v2_execution",
+  "selection": "All public evaluation instructions; no filtering based on predictions. Use provider element_type labels and normalized target-box area only.",
+  "strata": [
+    "All instructions",
+    "Every observed provider element_type, including any unexpected label as its own reported stratum",
+    "Four normalized box-area bins: full-split inclusive quartiles computed with statistics.quantiles(method=inclusive), ties assigned to the lower bin with bisect_left; report cutoffs, actual sizes and empty bins"
+  ],
+  "primary_metric": "Per-instruction point-in-box accuracy, with invalid outputs incorrect; average all three fixed model accuracies equally",
+  "comparisons": "Every included training condition against base, all registered optimization seeds42,43,44; report every stratum and every seed, never select favorable subgroups",
+  "complete_analysis_scope": {
+    "mobile": ["target", "intent", "template", "osgenesis", "shuffled", "human"],
+    "desktop": ["target", "intent", "template", "osgenesis"],
+    "web": ["target", "intent", "template", "osgenesis"]
+  },
+  "uncertainty": "10000 paired screenshot-cluster bootstrap draws with seed42, conditional on the three trained models; average model hit counts per screenshot before resampling and recompute the instruction-weighted ratio in each draw. No interval for empty or single-screenshot strata.",
+  "limitations": [
+    "Descriptive subgroup intervals are unadjusted for multiple exploratory comparisons and do not establish subgroup interactions.",
+    "Provider label types and box sizes are not independent semantic validation or a measure of instruction ambiguity.",
+    "Box-area bins are relative to each endpoint's annotation distribution, not common physical target sizes across devices.",
+    "Three model seeds do not multiply the number of independent test screenshots or represent population seed uncertainty.",
+    "Different training sources have unmatched language, applications and episode exposure."
+  ]
+}

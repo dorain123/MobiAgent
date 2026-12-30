@@ -1,0 +1,18 @@
+{
+  "registration_sha256": "04ccf92f77187f62f5632c133f096302445c65bff33ceca5b20dd3ad84ac517b",
+  "logical_cohort_sha256": {
+    "train": {
+      "target": "1f9c88cd4bab3b23d044481d0fe013d1b7959755652c3242c7cd566f3654d2df",
+      "template": "4bc4748bcace064a499905aadf50f5aecafd68b0b739dc4f82c4138c7eaad68f",
+      "intent": "5995c1fde9543c5134f3e768b2ade3b25397a012d4e8e4fcdb1c2eef20108a2b",
+      "osgenesis": "7a836fc4727a1e093141183b1008014d16e3e10eeaa77403714439a306eec8b5"
+    },
+    "eval": {
+      "mobile": "c217e39959fbef72d4740bc3f91be7bbf111a60fe987bd363fa38e88eae474bc",
+      "internal": "fab483cdcb2be10e242a82bebc2e23dc87e2cb27c55c95c027a4fa541999657d",
+      "desktop": "7b57c075739d96388aeaaf15dbeadb4fb22e74b56f00c21edbbd45a8f5079e40",
+      "web": "370869147a4f869feb8bdf3ea43ddb42c317d907295b5f4920950a75ac5e5b52"
+    }
+  },
+  "scope": "Ordered row identities and supervision, excluding machine-local image/source paths. Reconstructed or relocated manifests must preserve this identity."
+}

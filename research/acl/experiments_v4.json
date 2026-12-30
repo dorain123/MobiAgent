@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "registered_on": "2026-12-31",
+  "study_type": "exploratory_human_demonstration_reference",
+  "purpose": "Add the missing supervision-volume human-demonstration reference; not a claim of matched collection cost or a source-quality causal effect",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "train_manifest": "auto_explore/results/acl_study/datasets/androidcontrol_human_v1/train.json",
+  "validation_manifest": "auto_explore/results/local_training/autosearch_native_data/validation.json",
+  "public_manifest": "auto_explore/results/local_training/screenspot_mobile_full/test.json",
+  "human_source": {
+    "provider": "Google Research AndroidControl",
+    "official_readme": "https://github.com/google-research/google-research/blob/master/android_control/README.md",
+    "bucket": "gresearch",
+    "shard": "android_control/android_control-00000-of-00020",
+    "shard_generation": "1717537205165914",
+    "shard_size": 2492987829,
+    "shard_md5_base64": "QuhP+X5aiP+iD5amlNM6tA==",
+    "split_file": "android_control/splits.json",
+    "split_generation": "1717536900388589",
+    "split_size": 98603,
+    "split_md5_base64": "0Xn03OtQxw3DHeE3a90rkg==",
+    "eligible_pool": "Only official train episode IDs from the first fixed shard; full shard traversed. Not uniform over all 20 shards.",
+    "labels": "Human low-level step instruction and click action aligned to the pre-action screenshot; no retrospective model thought",
+    "sampling": "Seed-42 reservoir over first eligible click per unique decoded screenshot; final rows in source episode/step order",
+    "selection_seed": 42,
+    "exclude_manifests": [
+      "auto_explore/results/acl_study/matrix_v2/eval_mobile.json",
+      "auto_explore/results/acl_study/matrix_v2/eval_internal.json",
+      "auto_explore/results/acl_study/matrix_v2/eval_desktop.json",
+      "auto_explore/results/acl_study/matrix_v2/eval_web.json"
+    ]
+  },
+  "seeds": [42, 43, 44],
+  "reuse_completed_pilot_seed_42": false,
+  "training_examples": 512,
+  "optimizer_updates": 128,
+  "batch_size": 1,
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0001,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.0,
+  "max_pixels": 301056,
+  "coordinate_space": "pixels",
+  "trainer_sha256": {
+    "grounding_dataset.py": "104a1b42d82bd0e79656e267967ac0268bb8a70aad38ecc4c41afbd06cf53564",
+    "grounding_experiment.py": "d3dd1b2e59d35bf61ce6766946b9ed7f79891cf4dc916c715d5de9f6c0f95997"
+  },
+  "decoding": {"do_sample": false, "max_new_tokens": 48},
+  "primary_endpoint": "ScreenSpot-v2 mobile point-in-box accuracy, n=501; report all three seeds and paired changes against the existing base model",
+  "secondary_endpoint": "Internal point-in-box accuracy, n=64; only three source sessions",
+  "selection_rule": "Final 128-update checkpoint; never select a shard, label subset, seed, or checkpoint based on downstream performance",
+  "limitations": [
+    "The pool is a single fixed official shard, not a uniform draw from all human demonstrations.",
+    "A human instruction can cover multiple actions and may be repeated; source authorship does not guarantee a unique visible target.",
+    "Reference source, English language, application distribution, and unique-image exposure differ from AutoSearch; sample/update matching is not token/FLOP or collection-cost matching.",
+    "Human and synthetic release quality cannot be causally ranked by this cross-source study.",
+    "Existing endpoints were already inspected or registered; this is exploratory, not a new untouched confirmation set.",
+    "This is grounding adaptation, not full multi-step agent success."
+  ],
+  "stopping_rule": "Prepare exactly 512 eligible examples or fail explicitly; train all three fixed seeds after v2 and v3 release the GPU, preserving every failure"
+}

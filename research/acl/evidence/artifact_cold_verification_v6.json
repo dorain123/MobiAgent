@@ -1,0 +1,51 @@
+{
+  "status": "passed_working_artifact_not_submission_readiness",
+  "archive_sha256": "e4ec864d250343ee9ac13f0694b1379e59c631963f4269f29c620a8ff8c19e2e",
+  "files_checked": 492,
+  "no_git_metadata": true,
+  "tests": {
+    "collector": 159,
+    "comparison": 6,
+    "collect": 73
+  },
+  "controlled_state_pairs_replayed": 72,
+  "public_examples_recomputed": 2004,
+  "instruction_contrast_screenshots": 143,
+  "instruction_contrast_pairs": 385,
+  "paired_diagnostic_exact_recomputation": true,
+  "checks": {
+    "collector_tests": {
+      "exit_code": 0,
+      "tests": 159
+    },
+    "comparison_tests": {
+      "exit_code": 0,
+      "tests": 6
+    },
+    "collect_tests": {
+      "exit_code": 0,
+      "tests": 73
+    },
+    "probe_replay": {
+      "exit_code": 0,
+      "tests": null
+    },
+    "public_points": {
+      "exit_code": 0,
+      "tests": null
+    },
+    "instruction_contrasts": {
+      "exit_code": 0,
+      "tests": null
+    },
+    "paired_instruction_contrasts": {
+      "exit_code": 0,
+      "tests": null
+    }
+  },
+  "prior_failed_invocations": [
+    "First harness omitted documented auto_explore/src PYTHONPATH;22 import errors in40 discovered cases. Corrected to documented src+root path; original log retained.",
+    "Second invocation passed159collector tests but log summarizer hit mixed Windows stdout encoding; original bytes retained. Explicit child UTF8 encoding and ASCII summary parsing used for the successful invocation."
+  ],
+  "scope": "CPU-only existing development Python outside original checkout; every diagnostic field matches; not a fresh dependency installation"
+}

@@ -1,0 +1,28 @@
+{
+  "study": "language_fidelity_v2",
+  "recorded_on": "2026-12-31",
+  "status": "materials_only_no_actual_human_ratings",
+  "population": "The fixed 512 target/intent training rows in matrix_v2, not the historical full corpus",
+  "sample_size_cases": 64,
+  "selection_seed": 20261231,
+  "strata": "Recorded App string crossed with recovered intent-origin field; App aliases remain separate recorded strata",
+  "allocation": "Start with min(2,N_h) per stratum, then repeatedly assign one remaining slot to the largest exact proportional quota deficit, ties by sorted stratum; sample without replacement within stratum",
+  "planned_rater_slots": 2,
+  "rater_requirements": "Independent actual people; non-author raters preferred. Record author participation and recruitment/consent; folder slots do not establish actual independent raters.",
+  "blinding": "Each rater sees 128 individually shuffled instruction items on pre-action screenshots. Source condition, paired item, recorded click, source box, post-action screen and model outcomes are withheld. Text style can still reveal condition cues.",
+  "questions": ["Is the instruction supported by the pre-action screenshot?", "Is there a unique plausible visible target?", "Select the target independently when possible."],
+  "allowed_answers": ["yes", "no", "uncertain"],
+  "analysis": {
+    "primary": "Per-condition two-rater confirmation: both raters answer supported=yes and unique=yes and provide an in-image target point falling in the recorded source box. Every other completed judgment is unconfirmed, not automatically semantically wrong.",
+    "aggregation": "Report counts within every stratum and weight stratum rates by N_h/512; the same sampled cases compare the two conditions. Do not count raters as additional sampled cases.",
+    "secondary": "Individual-rater support/uniqueness and point-in-source-box agreement with all denominators; nominal agreement and Cohen kappa without converting disagreements into invented consensus.",
+    "missing": "Refuse a complete-study summary for missing raters, duplicate items, or unfinished categorical answers. Report partial status without imputing answers.",
+    "uncertainty": "Do not report a naive IID interval over 256 judgments. Any later interval must account for the fixed stratified case sample and paired conditions and be explicitly documented."
+  },
+  "limits": [
+    "This does not establish historical authoring chronology, absence of unlogged rewriting, or downstream task completion.",
+    "Spatial agreement uses the existing source box and does not independently validate that box's full extent.",
+    "The screenshot sample is private; author privacy screening, consent and sharing authorization precede distribution.",
+    "This new audit does not repair the unexplained historical human-score correction chain."
+  ]
+}

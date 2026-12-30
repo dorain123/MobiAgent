@@ -1,0 +1,4 @@
+# Preserve the byte identities pinned by the registered scientific protocols.
+/collect/grounding_dataset.py text eol=lf
+/collect/grounding_experiment.py text eol=lf
+/research/acl/*.json -text

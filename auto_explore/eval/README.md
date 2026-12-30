@@ -1,0 +1,36 @@
+# GUI supervision study: working code snapshot
+
+This branch is a code-only research checkpoint, not a submission-ready paper or final experiment release. It contains allowlisted AutoSearch collector code, local grounding training/scoring tools, tests, fixed study protocols, safe aggregate evidence and manuscript source. It has separate Git history from the private research checkout. Original source headers and the Apache-2.0 license are retained.
+
+The completed three-seed replication uses 512 training clicks. ScreenSpot-v2 mobile correct counts are 425, 424 and 414 out of 501, versus base425/501; internal counts are 54, 51 and 51 out of64, versus base42/64. The internal cohort has only three sessions. The public-mobile mean is84.03%, versus84.83% for base: no public-mobile improvement is established. The expanded four-condition matrix, shuffled-label control and original human-demonstration reference are running or queued at this checkpoint. Actual new language-fidelity human ratings remain zero.
+
+## Run the code
+
+Use Python3.10+ and a separate environment for the pinned GPU experiment stack. The observed training versions are in `research/acl/requirements-experiments.txt` and `research/acl/evidence/runtime_versions.json`. CPU development dependencies are recorded separately in `research/acl/requirements-development-observed.txt`; that inventory describes an existing environment, not a freshly rebuilt lockfile. Do not mix its Pillow/NumPy versions into the training environment. Real device collection additionally needs the relevant Android/Harmony driver and configured ADB connection.
+
+From this branch's root in PowerShell:
+
+```powershell
+$env:PYTHONPATH = "$PWD\auto_explore\src;$PWD"
+python -m collect.grounding_experiment --help
+python -m unittest discover -s collect/tests
+python -m unittest discover -s auto_explore/tests
+python -m unittest discover -s auto_explore/comparison -p test_comparison.py
+```
+
+The tests use fixtures and mocks; passing them does not establish real-phone task success. The observed development environment includes OpenCV. Dataset preparation, training and evaluation commands expose `--help`; supply authorized model/data paths and fresh output directories. Obtain model weights and public datasets from the providers at the pinned versions in the protocols. The Qwen model has its own research license; repository code licensing does not replace provider terms.
+
+The legacy `path_multimodal` evaluator saves `trajectory_completeness_score`, `reasoning_quality_score` and `image_coherence_score` as model judgments of retained traces. These are descriptive judge outputs, not independently verified task-success labels. Likewise, collector restoration metrics describe local observable acceptance rather than an independent task-state oracle.
+
+Private AutoSearch training/internal screenshots are absent. This branch alone cannot reconstruct that private cohort or independently repeat its training. Portable cohort hashes bind the recorded supervised examples, while public per-example benchmark data must be obtained separately. Do not infer semantic task success from spatial click labels or local restoration acceptance.
+
+## Contents and limits
+
+- `auto_explore/src/`: collector invariants, intent provenance, bounded restoration and artifact publication.
+- `collect/`: dataset conversion, matched studies, training, scoring and exploratory diagnostics.
+- `research/acl/`: fixed protocols, source/model pins, dependency inventories and aggregate evidence.
+- `paper/acl/`: anonymous working manuscript sources and bibliography. Official ACL style files and compiled PDFs are omitted here; obtain the two style files from the exact official revision/hashes in `template_provenance.json`, then run `latexmk -pdf main.tex`. A missing figure is optional in this draft.
+
+Raw screenshots, state-probe observation images, private reviews, annotation packets/keys/ratings, public per-example benchmark exports, logs, model weights, credentials and the original Git history are excluded. Aggregate reports do not replace the separate complete source/result archive or its independent reproduction checks. The archive packaging and retained-observation replay tools require their documented source assets; this code-only branch does not include those assets.
+
+`publication_manifest.json` lists every released file's SHA256 and records the limited transformation of mocked test IP addresses to RFC5737 addresses. Production source is otherwise copied byte-for-byte. The working manuscript and model-assisted code/audits require author verification; this checkpoint does not certify scientific novelty, independent human evaluation, complete reviewer resolution or ACL acceptance.

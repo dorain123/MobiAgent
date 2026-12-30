@@ -1,0 +1,29 @@
+{
+  "recorded_on": "2026-12-31",
+  "scope": "Clarify source terminology without modifying registered cohorts, experiments, or results",
+  "legacy_intent": {
+    "description": "Recoverable numbered step descriptions, with retained original descriptions preferred where present",
+    "limits": [
+      "Matching the collector's numbered format is not independent evidence of authoring time or absence of unlogged rewriting.",
+      "Legacy historical model identities and original per-step chronology cannot be reconstructed fully from these fields.",
+      "The intent condition tests recovered step text; it does not isolate verified pre-action provenance or certify semantic fidelity."
+    ]
+  },
+  "osgenesis_reference": {
+    "dataset": "OS-Copilot/OS-Genesis-mobile-data",
+    "dataset_revision": "872b66a76210a43fca7c15c2b160c31829e9dc52",
+    "file": "os_genesis_ac_training_data.jsonl",
+    "description": "OS-Genesis mobile synthetic-data release used for its AC-targeted training setting",
+    "source_id_audit": "All 23924 source records and all 512 selected examples have the aw prefix. This naming alone is not a complete original trajectory lineage proof.",
+    "official_code_revision": "72128850dad4ca9ba642ee7399794b4fb8f5154d",
+    "official_sources": [
+      "https://raw.githubusercontent.com/OS-Copilot/OS-Genesis/72128850dad4ca9ba642ee7399794b4fb8f5154d/README.md",
+      "https://raw.githubusercontent.com/OS-Copilot/OS-Genesis/72128850dad4ca9ba642ee7399794b4fb8f5154d/collection/README.md"
+    ],
+    "limits": [
+      "AC-targeted formatting does not establish collection from the original AndroidControl human-demonstration dataset.",
+      "The public collection documentation describes primarily AndroidWorld-based collection; a complete AC conversion lineage was not verified.",
+      "This is a synthetic supervision-volume reference, not the human-demonstration baseline requested by the reviewer."
+    ]
+  }
+}

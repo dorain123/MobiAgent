@@ -1,0 +1,441 @@
+{
+  "scope": "Model-assisted bibliographic source verification; no external human review claim",
+  "recorded_on": "2026-12-31",
+  "bib_sha256": {
+    "references.bib": "e99cb8b6683381a9ffc6f78b8a8f2eae9046f16ac1a477d4dbd48d8c89db25aa",
+    "additional_references.bib": "73f109f857c532ee1a607c7fa8669f23d39b5d6c4432d8c4b52a29060b27f5d1"
+  },
+  "entries": {
+    "yoon2024droidagent": {
+      "bib_key": "yoon2024droidagent",
+      "publication_status": "formal_verified",
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1109/ICST60714.2024.00020",
+          "status": "retrieved",
+          "verifies": [
+            "title",
+            "authors",
+            "year",
+            "venue",
+            "pages",
+            "doi"
+          ]
+        },
+        {
+          "url": "https://pure.kaist.ac.kr/en/publications/intent-driven-mobile-gui-testing-with-autonomous-large-language-m/",
+          "status": "retrieved_in_prior_domain_audit",
+          "verifies": [
+            "formal_publication",
+            "title",
+            "authors",
+            "venue",
+            "pages",
+            "doi"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/abs/2311.08649v1",
+          "status": "retrieved",
+          "verifies": [
+            "preprint_title",
+            "preprint_authors",
+            "preprint_year"
+          ]
+        }
+      ],
+      "version_notes": [
+        "The 2023 preprint title is Autonomous Large Language Model Agents Enabling Intent-Driven Mobile GUI Testing; the 2024 formal title reverses the title components.",
+        "The three-author order is unchanged in the inspected records.",
+        "The formal venue is ICST, not ISSTA."
+      ],
+      "unresolved": []
+    },
+    "liu2023gptdroid": {
+      "bib_key": "liu2023gptdroid",
+      "publication_status": "preprint_verified_formal_version_unresolved",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2305.09434v1",
+          "status": "retrieved",
+          "verifies": [
+            "title",
+            "authors",
+            "year",
+            "version",
+            "arxiv_doi"
+          ]
+        },
+        {
+          "url": "https://github.com/LLM-Testing/LLM4SoftwareTesting",
+          "status": "retrieved",
+          "verifies": [
+            "author_project_describes_ICSE_2024_paper_as_followup"
+          ]
+        }
+      ],
+      "version_notes": [
+        "Do not attach the follow-up paper's ICSE venue or DOI to this exact title.",
+        "The arXiv DOI identifies a preprint, not a peer-reviewed proceedings article."
+      ],
+      "unresolved": [
+        "No formal publication corresponding to this exact title was verified. This does not prove that none exists."
+      ]
+    },
+    "liu2024testingexpert": {
+      "bib_key": "liu2024testingexpert",
+      "publication_status": "formal_verified_separate_followup",
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1145/3597503.3639180",
+          "status": "retrieved",
+          "verifies": [
+            "title",
+            "authors",
+            "year",
+            "venue",
+            "pages",
+            "doi"
+          ]
+        },
+        {
+          "url": "https://github.com/LLM-Testing/LLM4SoftwareTesting",
+          "status": "retrieved",
+          "verifies": [
+            "separate_followup_relationship"
+          ]
+        }
+      ],
+      "version_notes": [
+        "Crossref records pages 1-13; some institutional indexing uses continuous conference pages. The BibTeX follows Crossref and omits unverified article-number fields.",
+        "This is an additional separate reference, not a silent formal-version substitution for arXiv:2305.09434."
+      ],
+      "unresolved": []
+    },
+    "liu2025visiondroid": {
+      "bib_key": "liu2025visiondroid",
+      "publication_status": "formal_verified",
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1109/TSE.2025.3614469",
+          "status": "retrieved",
+          "verifies": [
+            "title",
+            "authors",
+            "year",
+            "venue",
+            "volume",
+            "number",
+            "pages",
+            "doi"
+          ]
+        },
+        {
+          "url": "https://portal.fis.tum.de/en/publications/seeing-is-believing-vision-driven-non-crash-functional-bug-detect/",
+          "status": "retrieved",
+          "verifies": [
+            "formal_metadata",
+            "VisionDroid_system_name"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/abs/2407.03037v1",
+          "status": "retrieved",
+          "verifies": [
+            "original_preprint_title",
+            "eight_author_list"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/abs/2407.03037v2",
+          "status": "retrieved_via_latest_arxiv_record",
+          "verifies": [
+            "revised_preprint_title",
+            "nine_author_list"
+          ]
+        },
+        {
+          "url": "https://ieeexplore.ieee.org/document/11181197",
+          "status": "javascript_verification_blocked",
+          "verifies": []
+        }
+      ],
+      "version_notes": [
+        "arXiv v1 (2024-07-03) is titled Vision-driven Automated Mobile GUI Testing via Multimodal Large Language Model and lists eight authors without Mengzhuo Chen.",
+        "arXiv v2 (2024-12-04) and the formal record use Seeing is Believing and a nine-author list with Mengzhuo Chen after Junjie Wang.",
+        "The inspected arXiv v2 abstract calls the system Trident, whereas the formal institutional abstract calls it VisionDroid. Use the formal paper when attributing method details; do not combine version-specific claims.",
+        "This resolves the formal-publication metadata uncertainty left in domain_audit_v1.md; that earlier audit is retained as a dated record."
+      ],
+      "unresolved": [
+        "IEEE full-page retrieval required JavaScript verification; formal bibliographic fields were verified through Crossref and the author institution record, not through that blocked page."
+      ]
+    },
+    "wen2024autodroid": {
+      "bib_key": "wen2024autodroid",
+      "publication_status": "formal_verified",
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1145/3636534.3649379",
+          "status": "retrieved",
+          "verifies": [
+            "title",
+            "authors",
+            "year",
+            "venue",
+            "pages",
+            "doi"
+          ]
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/07/mobicom24-autodroid.pdf",
+          "status": "retrieved",
+          "verifies": [
+            "formal_title",
+            "authors",
+            "venue",
+            "year",
+            "doi"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/abs/2308.15272v1",
+          "status": "retrieved",
+          "verifies": [
+            "preprint_original_title",
+            "preprint_authors",
+            "preprint_year"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/abs/2308.15272v4",
+          "status": "retrieved_via_latest_arxiv_record",
+          "verifies": [
+            "revised_preprint_title",
+            "revision_date"
+          ]
+        }
+      ],
+      "version_notes": [
+        "The 2023 v1 title is Empowering LLM to use Smartphone for Intelligent Task Automation.",
+        "The 2024 v4 and formal publication use AutoDroid: LLM-powered Task Automation in Android; the inspected author list has the same ten names and order.",
+        "The author PDF contains conflicting event-date text; no conference day/month is supplied in the BibTeX."
+      ],
+      "unresolved": []
+    },
+    "bai2024digirl": {
+      "bib_key": "bai2024digirl",
+      "publication_status": "formal_verified",
+      "sources": [
+        {
+          "url": "https://papers.neurips.cc/paper_files/paper/2024/file/1704ddd0bb89f159dfe609b32c889995-Bibtex-Conference.bib",
+          "status": "retrieved_and_UTF8_decoded",
+          "verifies": [
+            "title",
+            "authors",
+            "year",
+            "venue",
+            "volume",
+            "pages",
+            "doi",
+            "publisher"
+          ]
+        },
+        {
+          "url": "https://papers.neurips.cc/paper_files/paper/2024/hash/1704ddd0bb89f159dfe609b32c889995-Abstract-Conference.html",
+          "status": "retrieved",
+          "verifies": [
+            "formal_publication",
+            "title",
+            "authors"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/abs/2406.11896",
+          "status": "retrieved",
+          "verifies": [
+            "preprint_title",
+            "preprint_authors",
+            "preprint_year"
+          ]
+        }
+      ],
+      "version_notes": [
+        "The inspected preprint and formal BibTeX have the same title and seven-author order.",
+        "The proceedings abstract and final PDF contain differences in model-scale/result descriptions. Bibliographic agreement does not imply result-level agreement; use one specified final version for numerical claims."
+      ],
+      "unresolved": []
+    },
+    "xu2025agenttrek": {
+      "bib_key": "xu2025agenttrek",
+      "publication_status": "formal_verified",
+      "sources": [
+        {
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/c681fb2bf1d785fbc766f3ea14758aab-Bibtex-Conference.bib",
+          "status": "retrieved_and_UTF8_decoded",
+          "verifies": [
+            "title",
+            "authors",
+            "year",
+            "venue",
+            "volume",
+            "pages"
+          ]
+        },
+        {
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c681fb2bf1d785fbc766f3ea14758aab-Abstract-Conference.html",
+          "status": "retrieved",
+          "verifies": [
+            "formal_publication",
+            "title",
+            "authors"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/abs/2412.09605v1",
+          "status": "retrieved",
+          "verifies": [
+            "preprint_title",
+            "preprint_authors",
+            "preprint_year"
+          ]
+        },
+        {
+          "url": "https://openreview.net/forum?id=EEgYUccwsV",
+          "status": "challenge_blocked_in_current_pass",
+          "verifies": []
+        }
+      ],
+      "version_notes": [
+        "The 2024 arXiv v1 and formal proceedings list the same title and eight-author order; use the formal publication year 2025 when citing ICLR.",
+        "The project website retains an arXiv-year 2024 BibTeX. The selected entry follows the official ICLR proceedings, not that older project citation.",
+        "PDF text extraction interleaves two author columns; this is not evidence of an author-order change.",
+        "No DOI is supplied by the inspected official BibTeX; none is invented."
+      ],
+      "unresolved": []
+    },
+    "ou2024synatra": {
+      "bib_key": "ou2024synatra",
+      "publication_status": "formal_verified",
+      "sources": [
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/a6a6891cf1dfc64d664f086cf5976e93-Bibtex-Conference.bib",
+          "status": "retrieved_and_UTF8_decoded",
+          "verifies": [
+            "title",
+            "authors",
+            "year",
+            "venue",
+            "volume",
+            "pages",
+            "doi",
+            "publisher"
+          ]
+        },
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a6a6891cf1dfc64d664f086cf5976e93-Abstract-Conference.html",
+          "status": "retrieved",
+          "verifies": [
+            "formal_publication",
+            "title",
+            "authors"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/abs/2409.15637",
+          "status": "retrieved",
+          "verifies": [
+            "preprint_title",
+            "preprint_authors",
+            "preprint_year"
+          ]
+        }
+      ],
+      "version_notes": [
+        "The inspected arXiv v2 and formal proceedings list the same title and ten-author order.",
+        "Use Frank F. Xu as in the official record rather than expanding an unverified middle name."
+      ],
+      "unresolved": []
+    },
+    "xie-etal-2025-gui": {
+      "bib_key": "xie-etal-2025-gui",
+      "sources": [
+        "https://aclanthology.org/2025.acl-long.282/",
+        "https://doi.org/10.18653/v1/2025.acl-long.282"
+      ],
+      "verification": "Previously retrieved primary-source bibliographic record; publication type retained from that source"
+    },
+    "sun-etal-2025-os": {
+      "bib_key": "sun-etal-2025-os",
+      "sources": [
+        "https://aclanthology.org/2025.acl-long.277/",
+        "https://doi.org/10.18653/v1/2025.acl-long.277"
+      ],
+      "verification": "Previously retrieved primary-source bibliographic record; publication type retained from that source"
+    },
+    "chai-etal-2025-amex": {
+      "bib_key": "chai-etal-2025-amex",
+      "sources": [
+        "https://aclanthology.org/2025.findings-acl.110/",
+        "https://doi.org/10.18653/v1/2025.findings-acl.110"
+      ],
+      "verification": "Previously retrieved primary-source bibliographic record; publication type retained from that source"
+    },
+    "wei-etal-2026-anchor": {
+      "bib_key": "wei-etal-2026-anchor",
+      "sources": [
+        "https://aclanthology.org/2026.acl-long.774/",
+        "https://doi.org/10.18653/v1/2026.acl-long.774"
+      ],
+      "verification": "Previously retrieved primary-source bibliographic record; publication type retained from that source"
+    },
+    "cheng-etal-2024-seeclick": {
+      "bib_key": "cheng-etal-2024-seeclick",
+      "sources": [
+        "https://aclanthology.org/2024.acl-long.505/",
+        "https://doi.org/10.18653/v1/2024.acl-long.505"
+      ],
+      "verification": "Previously retrieved primary-source bibliographic record; publication type retained from that source"
+    },
+    "he-etal-2026-trace2ground": {
+      "bib_key": "he-etal-2026-trace2ground",
+      "sources": [
+        "https://aclanthology.org/2026.realm-1.100/",
+        "https://doi.org/10.18653/2026.realm-1.100"
+      ],
+      "verification": "Previously retrieved primary-source bibliographic record; publication type retained from that source"
+    },
+    "bai2025qwen25vltechnicalreport": {
+      "bib_key": "bai2025qwen25vltechnicalreport",
+      "sources": [
+        "https://arxiv.org/abs/2502.13923"
+      ],
+      "verification": "Previously retrieved primary-source bibliographic record; publication type retained from that source"
+    },
+    "wang2026guiperturbeddomainrandomizationreveals": {
+      "bib_key": "wang2026guiperturbeddomainrandomizationreveals",
+      "sources": [
+        "https://arxiv.org/abs/2604.14262"
+      ],
+      "verification": "Previously retrieved primary-source bibliographic record; publication type retained from that source"
+    },
+    "hu2022lora": {
+      "bib_key": "hu2022lora",
+      "sources": [
+        {
+          "url": "https://github.com/microsoft/LoRA",
+          "status": "retrieved",
+          "verifies": [
+            "authors",
+            "title",
+            "ICLR_2022_venue",
+            "citation_url"
+          ]
+        },
+        {
+          "url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+          "status": "browser_verification_blocked_not_bypassed"
+        }
+      ]
+    }
+  }
+}

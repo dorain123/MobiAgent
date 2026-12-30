@@ -1,0 +1,38 @@
+{
+  "status": "passed_working_artifact_not_submission_readiness",
+  "archive_sha256": "bc791706328caf61d82da8ab08a008889e4c2d5a405469510e390984e9fb14ae",
+  "files_checked": 462,
+  "no_git_metadata": true,
+  "tests": {
+    "collector": 159,
+    "comparison": 6,
+    "collect": 52
+  },
+  "controlled_state_pairs_replayed": 72,
+  "public_examples_recomputed": 2004,
+  "checks": {
+    "collector_tests": {
+      "exit_code": 0,
+      "tests": 159,
+      "source_log_sha256": "f9657ae8f47614227c1c3921514754969591a5df326960ea49f27e5caca412f2"
+    },
+    "comparison_tests": {
+      "exit_code": 0,
+      "tests": 6
+    },
+    "collect_tests": {
+      "exit_code": 0,
+      "tests": 52
+    },
+    "probe_replay": {
+      "exit_code": 0,
+      "tests": null
+    },
+    "public_point_recomputation": {
+      "exit_code": 0,
+      "tests": null
+    }
+  },
+  "prior_harness_failure": "Comparison module invocation hit namespace shadowing; corrected to unittest discovery in its source directory. Original failure log retained. Collector tests passed in the first run; original extracted source hashes reverified before remaining checks.",
+  "scope": "Existing development Python with OpenCV, CPU-only, extracted directory outside original checkout; not a fresh dependency installation"
+}

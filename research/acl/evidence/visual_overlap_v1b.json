@@ -1,0 +1,532 @@
+{
+  "study": "visual_overlap_v1",
+  "protocol_sha256": "02528d97ee3eb2481b1093ea9e4e510d955005656cc8b3612c57d8ee737398a9",
+  "script_sha256": "25cdaa9ede2d4288f015ed55563bf235d7edbcb611fa9ecebb62448f8cb6850e",
+  "sources": {
+    "train_target": {
+      "data_sha256": "ba60bee357acfad59bd45044b0fa692470da0ba0d6859a177223fc0d6c67153a",
+      "logical_cohort_sha256": "1f9c88cd4bab3b23d044481d0fe013d1b7959755652c3242c7cd566f3654d2df"
+    },
+    "train_osgenesis": {
+      "data_sha256": "11c9115939ec53e2c9d3e0536e247e70546fe3b69b5dc9c429b3738197cbea6d",
+      "logical_cohort_sha256": "7a836fc4727a1e093141183b1008014d16e3e10eeaa77403714439a306eec8b5"
+    },
+    "eval_internal": {
+      "data_sha256": "629f08f54914b67ff56b71d2dc9858492102c1e733a06c3e2823d7e1ed3aa2f0",
+      "logical_cohort_sha256": "fab483cdcb2be10e242a82bebc2e23dc87e2cb27c55c95c027a4fa541999657d"
+    },
+    "eval_mobile": {
+      "data_sha256": "a0b7edec1943869c633b270dfee2564967c66ce0d2bdf81b347b60a09d3f29e6",
+      "logical_cohort_sha256": "c217e39959fbef72d4740bc3f91be7bbf111a60fe987bd363fa38e88eae474bc"
+    },
+    "eval_desktop": {
+      "data_sha256": "c55e1fb9590b11c334528faae360864de2f69e06b1b1a1b07b4030c4d3536a20",
+      "logical_cohort_sha256": "7b57c075739d96388aeaaf15dbeadb4fb22e74b56f00c21edbbd45a8f5079e40"
+    },
+    "eval_web": {
+      "data_sha256": "ef3b537f81737608113eb9c6e2f8d3caf3aab482d6419a5df6a2206fc5b86107",
+      "logical_cohort_sha256": "370869147a4f869feb8bdf3ea43ddb42c317d907295b5f4920950a75ac5e5b52"
+    }
+  },
+  "decoder": {
+    "python": "3.10.18",
+    "pillow": "11.0.0",
+    "jpeg": "8.0",
+    "libjpeg_turbo": "3.0.4"
+  },
+  "limitations": [
+    "Perceptual hash similarity is a coarse layout diagnostic, not proof of semantic equivalence, leakage, or memorization.",
+    "Distinct images can have identical difference hashes, including uniformly colored screenshots.",
+    "Recorded application-name matching does not resolve aliases and is available only for local data.",
+    "This audit cannot determine base-model pretraining contamination."
+  ],
+  "comparisons": {
+    "target/internal": {
+      "training_examples": 512,
+      "training_unique_screenshots": 504,
+      "evaluation_examples": 64,
+      "evaluation_unique_screenshots": 64,
+      "exact_decoded_overlap_screenshots": 0,
+      "nearest_distance_screenshot_histogram": {
+        "0": 3,
+        "2": 1,
+        "6": 3,
+        "7": 2,
+        "9": 1,
+        "11": 3,
+        "13": 2,
+        "14": 4,
+        "15": 7,
+        "16": 4,
+        "17": 7,
+        "18": 9,
+        "19": 6,
+        "20": 2,
+        "21": 7,
+        "22": 3
+      },
+      "nearest_distance_instruction_histogram": {
+        "0": 3,
+        "2": 1,
+        "6": 3,
+        "7": 2,
+        "9": 1,
+        "11": 3,
+        "13": 2,
+        "14": 4,
+        "15": 7,
+        "16": 4,
+        "17": 7,
+        "18": 9,
+        "19": 6,
+        "20": 2,
+        "21": 7,
+        "22": 3
+      },
+      "nearest_distance_screenshot_median": 17.0,
+      "thresholds_inclusive": {
+        "0": {
+          "screenshots": 3,
+          "instructions": 3
+        },
+        "4": {
+          "screenshots": 4,
+          "instructions": 4
+        },
+        "8": {
+          "screenshots": 9,
+          "instructions": 9
+        }
+      },
+      "instructions_with_recorded_app_name_seen_in_training": 21
+    },
+    "target/mobile": {
+      "training_examples": 512,
+      "training_unique_screenshots": 504,
+      "evaluation_examples": 501,
+      "evaluation_unique_screenshots": 247,
+      "exact_decoded_overlap_screenshots": 0,
+      "nearest_distance_screenshot_histogram": {
+        "6": 1,
+        "8": 2,
+        "10": 1,
+        "11": 7,
+        "12": 6,
+        "13": 6,
+        "14": 19,
+        "15": 19,
+        "16": 34,
+        "17": 41,
+        "18": 23,
+        "19": 29,
+        "20": 24,
+        "21": 23,
+        "22": 5,
+        "23": 4,
+        "24": 3
+      },
+      "nearest_distance_instruction_histogram": {
+        "6": 1,
+        "8": 2,
+        "10": 1,
+        "11": 18,
+        "12": 13,
+        "13": 10,
+        "14": 42,
+        "15": 40,
+        "16": 74,
+        "17": 80,
+        "18": 46,
+        "19": 58,
+        "20": 36,
+        "21": 50,
+        "22": 17,
+        "23": 9,
+        "24": 4
+      },
+      "nearest_distance_screenshot_median": 17,
+      "thresholds_inclusive": {
+        "0": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "4": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "8": {
+          "screenshots": 3,
+          "instructions": 3
+        }
+      }
+    },
+    "target/desktop": {
+      "training_examples": 512,
+      "training_unique_screenshots": 504,
+      "evaluation_examples": 334,
+      "evaluation_unique_screenshots": 230,
+      "exact_decoded_overlap_screenshots": 0,
+      "nearest_distance_screenshot_histogram": {
+        "6": 2,
+        "7": 1,
+        "8": 1,
+        "9": 4,
+        "10": 4,
+        "11": 2,
+        "12": 8,
+        "13": 7,
+        "14": 11,
+        "15": 7,
+        "16": 17,
+        "17": 23,
+        "18": 25,
+        "19": 35,
+        "20": 36,
+        "21": 23,
+        "22": 12,
+        "23": 5,
+        "24": 5,
+        "25": 2
+      },
+      "nearest_distance_instruction_histogram": {
+        "6": 2,
+        "7": 1,
+        "8": 1,
+        "9": 5,
+        "10": 4,
+        "11": 3,
+        "12": 8,
+        "13": 12,
+        "14": 14,
+        "15": 9,
+        "16": 31,
+        "17": 33,
+        "18": 39,
+        "19": 51,
+        "20": 61,
+        "21": 28,
+        "22": 16,
+        "23": 5,
+        "24": 9,
+        "25": 2
+      },
+      "nearest_distance_screenshot_median": 19.0,
+      "thresholds_inclusive": {
+        "0": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "4": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "8": {
+          "screenshots": 4,
+          "instructions": 4
+        }
+      }
+    },
+    "target/web": {
+      "training_examples": 512,
+      "training_unique_screenshots": 504,
+      "evaluation_examples": 437,
+      "evaluation_unique_screenshots": 250,
+      "exact_decoded_overlap_screenshots": 0,
+      "nearest_distance_screenshot_histogram": {
+        "9": 2,
+        "10": 3,
+        "11": 3,
+        "12": 11,
+        "13": 13,
+        "14": 15,
+        "15": 11,
+        "16": 25,
+        "17": 32,
+        "18": 30,
+        "19": 42,
+        "20": 21,
+        "21": 24,
+        "22": 13,
+        "23": 4,
+        "24": 1
+      },
+      "nearest_distance_instruction_histogram": {
+        "9": 3,
+        "10": 5,
+        "11": 6,
+        "12": 22,
+        "13": 18,
+        "14": 23,
+        "15": 19,
+        "16": 53,
+        "17": 55,
+        "18": 46,
+        "19": 68,
+        "20": 36,
+        "21": 45,
+        "22": 22,
+        "23": 12,
+        "24": 4
+      },
+      "nearest_distance_screenshot_median": 18.0,
+      "thresholds_inclusive": {
+        "0": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "4": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "8": {
+          "screenshots": 0,
+          "instructions": 0
+        }
+      }
+    },
+    "osgenesis/internal": {
+      "training_examples": 512,
+      "training_unique_screenshots": 512,
+      "evaluation_examples": 64,
+      "evaluation_unique_screenshots": 64,
+      "exact_decoded_overlap_screenshots": 0,
+      "nearest_distance_screenshot_histogram": {
+        "11": 5,
+        "12": 2,
+        "13": 3,
+        "14": 3,
+        "15": 2,
+        "16": 3,
+        "17": 5,
+        "18": 9,
+        "19": 9,
+        "20": 9,
+        "21": 8,
+        "23": 3,
+        "24": 2,
+        "25": 1
+      },
+      "nearest_distance_instruction_histogram": {
+        "11": 5,
+        "12": 2,
+        "13": 3,
+        "14": 3,
+        "15": 2,
+        "16": 3,
+        "17": 5,
+        "18": 9,
+        "19": 9,
+        "20": 9,
+        "21": 8,
+        "23": 3,
+        "24": 2,
+        "25": 1
+      },
+      "nearest_distance_screenshot_median": 18.5,
+      "thresholds_inclusive": {
+        "0": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "4": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "8": {
+          "screenshots": 0,
+          "instructions": 0
+        }
+      }
+    },
+    "osgenesis/mobile": {
+      "training_examples": 512,
+      "training_unique_screenshots": 512,
+      "evaluation_examples": 501,
+      "evaluation_unique_screenshots": 247,
+      "exact_decoded_overlap_screenshots": 0,
+      "nearest_distance_screenshot_histogram": {
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "8": 3,
+        "9": 3,
+        "10": 4,
+        "11": 7,
+        "12": 10,
+        "13": 10,
+        "14": 14,
+        "15": 24,
+        "16": 34,
+        "17": 36,
+        "18": 29,
+        "19": 35,
+        "20": 19,
+        "21": 14,
+        "22": 1
+      },
+      "nearest_distance_instruction_histogram": {
+        "5": 2,
+        "6": 2,
+        "7": 4,
+        "8": 5,
+        "9": 6,
+        "10": 6,
+        "11": 18,
+        "12": 17,
+        "13": 23,
+        "14": 27,
+        "15": 50,
+        "16": 73,
+        "17": 70,
+        "18": 62,
+        "19": 70,
+        "20": 39,
+        "21": 25,
+        "22": 2
+      },
+      "nearest_distance_screenshot_median": 17,
+      "thresholds_inclusive": {
+        "0": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "4": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "8": {
+          "screenshots": 7,
+          "instructions": 13
+        }
+      }
+    },
+    "osgenesis/desktop": {
+      "training_examples": 512,
+      "training_unique_screenshots": 512,
+      "evaluation_examples": 334,
+      "evaluation_unique_screenshots": 230,
+      "exact_decoded_overlap_screenshots": 0,
+      "nearest_distance_screenshot_histogram": {
+        "6": 1,
+        "7": 2,
+        "8": 4,
+        "9": 4,
+        "10": 5,
+        "11": 4,
+        "12": 13,
+        "13": 11,
+        "14": 19,
+        "15": 7,
+        "16": 20,
+        "17": 25,
+        "18": 27,
+        "19": 25,
+        "20": 23,
+        "21": 26,
+        "22": 7,
+        "23": 4,
+        "24": 1,
+        "25": 2
+      },
+      "nearest_distance_instruction_histogram": {
+        "6": 1,
+        "7": 2,
+        "8": 4,
+        "9": 7,
+        "10": 8,
+        "11": 4,
+        "12": 17,
+        "13": 16,
+        "14": 26,
+        "15": 12,
+        "16": 28,
+        "17": 36,
+        "18": 39,
+        "19": 39,
+        "20": 34,
+        "21": 43,
+        "22": 8,
+        "23": 6,
+        "24": 1,
+        "25": 3
+      },
+      "nearest_distance_screenshot_median": 17.5,
+      "thresholds_inclusive": {
+        "0": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "4": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "8": {
+          "screenshots": 7,
+          "instructions": 7
+        }
+      }
+    },
+    "osgenesis/web": {
+      "training_examples": 512,
+      "training_unique_screenshots": 512,
+      "evaluation_examples": 437,
+      "evaluation_unique_screenshots": 250,
+      "exact_decoded_overlap_screenshots": 0,
+      "nearest_distance_screenshot_histogram": {
+        "7": 3,
+        "9": 2,
+        "10": 4,
+        "11": 5,
+        "12": 6,
+        "13": 12,
+        "14": 10,
+        "15": 18,
+        "16": 28,
+        "17": 38,
+        "18": 34,
+        "19": 37,
+        "20": 15,
+        "21": 15,
+        "22": 17,
+        "23": 4,
+        "24": 1,
+        "25": 1
+      },
+      "nearest_distance_instruction_histogram": {
+        "7": 7,
+        "9": 3,
+        "10": 10,
+        "11": 14,
+        "12": 8,
+        "13": 21,
+        "14": 17,
+        "15": 30,
+        "16": 50,
+        "17": 66,
+        "18": 65,
+        "19": 63,
+        "20": 25,
+        "21": 20,
+        "22": 28,
+        "23": 6,
+        "24": 1,
+        "25": 3
+      },
+      "nearest_distance_screenshot_median": 17.0,
+      "thresholds_inclusive": {
+        "0": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "4": {
+          "screenshots": 0,
+          "instructions": 0
+        },
+        "8": {
+          "screenshots": 3,
+          "instructions": 7
+        }
+      }
+    }
+  }
+}

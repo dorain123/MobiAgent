@@ -1,0 +1,18 @@
+{
+  "status": "working_draft_build_and_visual_check_passed_not_submission_ready",
+  "recorded_on": "2026-12-31",
+  "pdf_sha256": "465f7055d6d915515d43179b1c11e4419eb847a34cfb062b0ed42aec36d183ff",
+  "pdf_bytes": 198518,
+  "pages": 8,
+  "final_log_sha256": "8801cc1a80dbe84b59737521216c307b446163f5ebc049db1a21b0c2804c5daf",
+  "undefined_citations_or_references_in_final_log": false,
+  "overfull_boxes_in_final_log": false,
+  "pdf_metadata_author": "",
+  "page_size": "A4",
+  "visual_inspection": "All eight Poppler PNG renders at maximum dimension1200 inspected; no clipping, text overlap or unreadable table/figure identified",
+  "limitations": [
+    "Model-assisted visual inspection, not human editorial review",
+    "Intermediate TeX passes had undefined new citations that resolved after BibTeX and final passes",
+    "Scientific novelty, complete expanded experiment results, human judgments and final integrity review remain incomplete"
+  ]
+}

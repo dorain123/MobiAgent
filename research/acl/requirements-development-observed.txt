@@ -1,0 +1,14 @@
+# Observed existing Python 3.12 development/test environment, not a fresh solver lock.
+# Keep separate from the Python 3.10 training environment and its decoder.
+numpy==2.2.6
+Pillow==11.1.0
+opencv-python==4.12.0.88
+openai==2.45.0
+httpx==0.27.0
+python-dotenv==0.21.0
+requests==2.34.2
+tqdm==4.67.1
+matplotlib==3.10.0
+# Optional official TFRecord preparation used existing tensorflow==2.20.0.
+# Real phone collection additionally needs its Android/Harmony driver and ADB.
+# Tests mock those phone drivers; the controlled fixture uses raw ADB commands.

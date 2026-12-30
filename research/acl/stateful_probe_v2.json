@@ -1,0 +1,15 @@
+{
+  "registered_on": "2026-12-30",
+  "study_type": "post_diagnosis_engineering_regression_probe_not_confirmatory_research",
+  "conditions": ["exact", "dynamic", "wrong_check", "wrong_query", "hidden_filter"],
+  "positive_conditions": ["exact", "dynamic"],
+  "content_variants": [0, 1, 2, 3, 4, 5],
+  "oracle": "Equality of app-private state read from actual CheckBox/ EditText values and the hidden result filter",
+  "verifiers": ["before_control_guard", "after_control_guard"],
+  "stopping_rule": "Run all 30 fixed pairs, retain failures and both verifiers; no case selection",
+  "limitations": [
+    "Designed after diagnosing the control-state omissions; this is a regression check, not unseen distributional validation.",
+    "Neither acceptance rate nor improvement measures actual application task success.",
+    "The unchanged hidden-filter counterexample is retained; observable guards cannot solve identical-observation aliasing."
+  ]
+}

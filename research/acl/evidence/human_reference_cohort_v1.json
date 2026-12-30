@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "examples": 512,
+  "unique_images": 512,
+  "unique_source_episodes": 356,
+  "all_official_train_episode_ids": true,
+  "all_training_decoder_pixel_hashes_match": true,
+  "all_image_dimensions_match": true,
+  "decoder": {
+    "pillow": "11.0.0",
+    "jpeg": "8.0"
+  },
+  "preparation_manifest_sha256": "f04955e1dcd94f638999fcf2357c530df83cd2c742ea323dfa1d2d407308fb4d",
+  "train_sha256": "8f7ed38b4d22ff8ace4a4da595457288cefc78f51207c1f01c98a6af11fd8a7f",
+  "logical_cohort_sha256": "4919890cc148a1e17bcc60509925fcc70422f2653c909b172f7e66a2ac0e5f9a",
+  "source_shard_sha256": "f10735f88e6e4b607fef1b1748ca3fc9c1b8e223be5a22ec1c18d78b12ed343b",
+  "source_split_sha256": "aa0943b0b4eb354796f3daf4a6e36836918c71254db2d4060b45ae98213ad2b6",
+  "source_counts": {
+    "source_episodes": 784,
+    "train_episodes": 700,
+    "train_actions": 3835,
+    "non_click": 1501,
+    "eligible_unique_screenshots": 2329,
+    "excluded_non_train_episodes": 84,
+    "duplicate_eligible_screenshot": 5
+  },
+  "coordinate_ranges": {
+    "x": [
+      65,
+      1370
+    ],
+    "y": [
+      55,
+      2914
+    ]
+  },
+  "coordinate_hint_heuristic_count": 0,
+  "coordinate_hint_heuristic_scope": "Digit plus one of coordinate/bbox/point_2d or the Chinese coordinate marker; not semantic validation or an exhaustive leakage detector",
+  "limits": [
+    "The pool is a single fixed official shard, not a uniform draw from all human demonstrations.",
+    "A human instruction can cover multiple actions and may be repeated; source authorship does not guarantee a unique visible target.",
+    "Reference source, English language, application distribution, and unique-image exposure differ from AutoSearch; sample/update matching is not token/FLOP or collection-cost matching.",
+    "Human and synthetic release quality cannot be causally ranked by this cross-source study.",
+    "Existing endpoints were already inspected or registered; this is exploratory, not a new untouched confirmation set.",
+    "This is grounding adaptation, not full multi-step agent success."
+  ]
+}

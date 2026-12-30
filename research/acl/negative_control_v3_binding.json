@@ -1,0 +1,12 @@
+{
+  "source_train_sha256": "ba60bee357acfad59bd45044b0fa692470da0ba0d6859a177223fc0d6c67153a",
+  "permuted_train_sha256": "df459dd74122b52ab9645464a5d8a08bf029ae689ea437b0c76433ee950c7e56",
+  "logical_cohort_sha256": "b53b30fc183db97a8b8ab628264ca20b6af36055ad1c470da810394f0739f2c3",
+  "mapping_sha256": "0ecce06a3243a6cc4c5cd07e4e3e9c6874cf630f25846021f857e177d9380281",
+  "registration_sha256": "9e95da0865751e41c122c2988ead08d80b6053ec939556fda59ab7235fbc76a1",
+  "generator_sha256": "01afb222f2b5abab3b5a48970f6cf207237d921b59b91e0e03c7510cd5bfa2eb",
+  "rows": 512,
+  "original_order_preserved": true,
+  "all_instruction_strings_changed": true,
+  "within_recorded_app_label_multisets_preserved": true
+}

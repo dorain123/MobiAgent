@@ -1,0 +1,16 @@
+{
+  "study": "visual_overlap_v1",
+  "status": "exploratory_diagnostic_after_replication_v1",
+  "method": "64-bit grayscale horizontal difference hash, LANCZOS resize to 9 by 8; nearest training screenshot by Hamming distance",
+  "thresholds_inclusive": [0, 4, 8],
+  "training_conditions": ["target", "osgenesis"],
+  "evaluation_endpoints": ["internal", "mobile", "desktop", "web"],
+  "reporting_units": ["distinct decoded evaluation screenshots", "evaluation instructions"],
+  "decision": "Report all thresholds without changing training or evaluation cohorts, primary scoring, or model selection.",
+  "limitations": [
+    "Perceptual hash similarity is a coarse layout diagnostic, not proof of semantic equivalence, leakage, or memorization.",
+    "Distinct images can have identical difference hashes, including uniformly colored screenshots.",
+    "Recorded application-name matching does not resolve aliases and is available only for local data.",
+    "This audit cannot determine base-model pretraining contamination."
+  ]
+}

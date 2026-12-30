@@ -1,0 +1,16 @@
+{
+  "study": "instruction_contrast_paired_v1",
+  "status": "exploratory_extension_after_v1_outcomes_and_before_complete_v2_v3_v4",
+  "eligibility_protocol": "research/acl/instruction_contrast_v1.json",
+  "primary_metric": "Screenshot-equal mean fraction of strictly separated instruction pairs jointly correct",
+  "secondary_metric": "Pair-equal fraction jointly correct; a different estimand, not an alternative selected by significance",
+  "comparisons": "Every included condition against base and every unordered pair of included conditions; include all three registered optimization seeds 42,43,44 with equal weight",
+  "uncertainty": "10000 paired screenshot-cluster resamples, random seed 42; average each fixed condition's three model outputs before resampling. Percentile endpoints use sorted draws at indices 250 and 9750. For the pair-equal estimand, recompute the numerator/denominator ratio in every resample.",
+  "limitations": [
+    "Intervals are conditional on these fixed trained models, not uncertainty over a training-seed population.",
+    "All intervals are descriptive and unadjusted for the multiple exploratory comparisons; no confirmatory significance claims.",
+    "Annotation eligibility does not independently validate instruction semantics.",
+    "Different dataset sources have unmatched language, applications and episode exposure.",
+    "No checkpoint, pair, screenshot or condition is selected using prediction success."
+  ]
+}

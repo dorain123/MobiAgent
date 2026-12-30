@@ -1,0 +1,36 @@
+{
+  "scope": "Versioned supplement to bibliography_sources_v1; model-assisted source verification, not external human review",
+  "recorded_on": "2026-12-31",
+  "previous_audit_sha256": "b82dd883a6fe2cdff17f601ab177cb6e8d01413f1cbca04bf2efff0f3725b6e0",
+  "bib_sha256": {
+    "references.bib": "e99cb8b6683381a9ffc6f78b8a8f2eae9046f16ac1a477d4dbd48d8c89db25aa",
+    "additional_references.bib": "2227391d4125007ec99aa769c3c77c0d092cace452d4bf3935baaa36ff71f566"
+  },
+  "entries": {
+    "li2024androidcontrol": {
+      "publication_status": "formal_verified",
+      "sources": [
+        {
+          "url": "https://papers.neurips.cc/paper_files/paper/2024/hash/a79f3ef3b445fd4659f44648f7ea8ffd-Abstract-Datasets_and_Benchmarks_Track.html",
+          "verifies": [
+            "title",
+            "author_order",
+            "NeurIPS_2024_Datasets_and_Benchmarks",
+            "volume37",
+            "doi"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google-research/google-research/master/android_control/README.md",
+          "verifies": [
+            "human_demonstration_source",
+            "pre_action_screenshot_alignment",
+            "step_instruction_may_repeat_across_actions"
+          ],
+          "limitation": "Live README accessed on recorded date; dataset bytes and split pinned independently by GCS generation. README citation uses an older title; the bibliography uses the official proceedings title."
+        }
+      ],
+      "bibtex_download_status": "Official Bibtex link not accessible through browser; fields transcribed from official proceedings abstract, without unverified page fields."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "passed_working_artifact_not_submission_readiness",
+  "archive_sha256": "c4a90b953496149b7d42147eb42c89174d8ac1613333ea3b3d059d028917a0fe",
+  "files_checked": 485,
+  "no_git_metadata": true,
+  "tests": {
+    "collector": 159,
+    "comparison": 6,
+    "collect": 68
+  },
+  "controlled_state_pairs_replayed": 72,
+  "public_examples_recomputed": 2004,
+  "instruction_contrast_screenshots": 143,
+  "instruction_contrast_pairs": 385,
+  "checks": {
+    "collector_tests": {
+      "exit_code": 0,
+      "tests": 159
+    },
+    "comparison_tests": {
+      "exit_code": 0,
+      "tests": 6
+    },
+    "collect_tests": {
+      "exit_code": 0,
+      "tests": 68
+    },
+    "probe_replay": {
+      "exit_code": 0,
+      "tests": null
+    },
+    "public_points": {
+      "exit_code": 0,
+      "tests": null
+    },
+    "instruction_contrasts": {
+      "exit_code": 0,
+      "tests": null
+    }
+  },
+  "scope": "CPU-only existing development Python outside the original checkout; every fixed diagnostic field matches; not a fresh dependency installation"
+}

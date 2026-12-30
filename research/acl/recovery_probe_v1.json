@@ -1,0 +1,19 @@
+{
+  "registered_on": "2026-12-30",
+  "study_type": "controlled_android_observation_equivalence_stress_probe",
+  "conditions": ["exact", "dynamic", "wrong_tab", "wrong_quantity", "wrong_title", "hidden_filter", "modal"],
+  "content_variants": [0, 1, 2, 3, 4, 5],
+  "positive_conditions": ["exact", "dynamic"],
+  "oracle": "Equality of app-private task-state JSON: selected tab, quantity, filter, title and modal. The changing update banner is irrelevant to the task.",
+  "verifiers": ["current_simple", "current_relaxed"],
+  "inputs_to_verifier": "ADB uiautomator hierarchy and screenshot only; no oracle JSON or condition identifier",
+  "metrics": ["false_accepts among oracle-different states", "false_rejects among oracle-equal states", "per-condition acceptance"],
+  "stopping_rule": "Run all 42 fixed pairs; preserve errors. Do not change fixture or thresholds after seeing acceptance results within v1.",
+  "limitations": [
+    "This is a purpose-built stress probe, not AndroidWorld, a real-app distribution, or an end-to-end recovery-policy benchmark.",
+    "Candidate states are deliberately instantiated, not produced by natural recovery failures.",
+    "Content variants are deterministic fixtures, not independent application-level samples.",
+    "Hidden state aliasing is an observability limit; no screenshot/hierarchy method can always distinguish identical observations.",
+    "No new recovery algorithm or real-world task-success improvement is established by this probe."
+  ]
+}
