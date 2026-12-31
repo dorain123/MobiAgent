@@ -1,0 +1,139 @@
+{
+  "study": "negative_control_v3",
+  "permutation_seed": 42,
+  "permutation_repetitions": 1,
+  "endpoints": {
+    "mobile": {
+      "n": 501,
+      "paired_seed_results": {
+        "42": {
+          "n": 501,
+          "base_accuracy": 0.8483033932135728,
+          "adapter_accuracy": 0.23353293413173654,
+          "delta": -0.6147704590818364,
+          "paired_bootstrap_95_percent_ci": [
+            -0.6573705179282868,
+            -0.5720164609053497
+          ],
+          "improved_examples": 2,
+          "regressed_examples": 310,
+          "bootstrap_unit": "screenshot",
+          "screenshot_clusters": 247
+        },
+        "43": {
+          "n": 501,
+          "base_accuracy": 0.846307385229541,
+          "adapter_accuracy": 0.20758483033932135,
+          "delta": -0.6387225548902196,
+          "paired_bootstrap_95_percent_ci": [
+            -0.6821862348178138,
+            -0.5949367088607594
+          ],
+          "improved_examples": 2,
+          "regressed_examples": 322,
+          "bootstrap_unit": "screenshot",
+          "screenshot_clusters": 247
+        },
+        "44": {
+          "n": 501,
+          "base_accuracy": 0.8263473053892215,
+          "adapter_accuracy": 0.21756487025948104,
+          "delta": -0.6087824351297405,
+          "paired_bootstrap_95_percent_ci": [
+            -0.6532567049808429,
+            -0.5650319829424307
+          ],
+          "improved_examples": 3,
+          "regressed_examples": 308,
+          "bootstrap_unit": "screenshot",
+          "screenshot_clusters": 247
+        }
+      },
+      "mean_permuted_minus_aligned": -0.6207584830339321,
+      "sample_sd_of_paired_seed_deltas": 0.015842822221943654
+    },
+    "internal": {
+      "n": 64,
+      "paired_seed_results": {
+        "42": {
+          "n": 64,
+          "base_accuracy": 0.84375,
+          "adapter_accuracy": 0.09375,
+          "delta": -0.75,
+          "paired_bootstrap_95_percent_ci": [
+            -0.859375,
+            -0.640625
+          ],
+          "improved_examples": 0,
+          "regressed_examples": 48,
+          "bootstrap_unit": "screenshot",
+          "screenshot_clusters": 64
+        },
+        "43": {
+          "n": 64,
+          "base_accuracy": 0.796875,
+          "adapter_accuracy": 0.046875,
+          "delta": -0.75,
+          "paired_bootstrap_95_percent_ci": [
+            -0.859375,
+            -0.640625
+          ],
+          "improved_examples": 0,
+          "regressed_examples": 48,
+          "bootstrap_unit": "screenshot",
+          "screenshot_clusters": 64
+        },
+        "44": {
+          "n": 64,
+          "base_accuracy": 0.796875,
+          "adapter_accuracy": 0.0625,
+          "delta": -0.734375,
+          "paired_bootstrap_95_percent_ci": [
+            -0.84375,
+            -0.625
+          ],
+          "improved_examples": 0,
+          "regressed_examples": 47,
+          "bootstrap_unit": "screenshot",
+          "screenshot_clusters": 64
+        }
+      },
+      "mean_permuted_minus_aligned": -0.7447916666666666,
+      "sample_sd_of_paired_seed_deltas": 0.009021097956087902
+    }
+  },
+  "sources": {
+    "mobile/seed_42": {
+      "aligned_predictions_sha256": "fe2529d170aa32dca6e60d7584fa7ad99f3176d777a5ac3a32682f185e916d9e",
+      "permuted_predictions_sha256": "8c4ebe4953dc561e750b256c62bc2b21cf6e63c3419be536d168ee5c053c1278"
+    },
+    "mobile/seed_43": {
+      "aligned_predictions_sha256": "a90950d1e1bc157912198efba42ccbc2aa5a0cdaa274720c712b43787b5188c0",
+      "permuted_predictions_sha256": "8b3473c22c1ff3a91cb67a121c9382ef7f3d66534d2af85bf8cae1a3ed5083a2"
+    },
+    "mobile/seed_44": {
+      "aligned_predictions_sha256": "d727499a6435de4b6eee0483c2ed36fea88bdf048ff9c3939a275ea78713665a",
+      "permuted_predictions_sha256": "1b2d546c371fa608b32410fc8ed8c0da9396eb2ba0b206335619f72d3d7a43ba"
+    },
+    "internal/seed_42": {
+      "aligned_predictions_sha256": "76703e2ba9c9d6d20ee632ba9ed06fc9b417cfaf3604ebf4713d6c3cee69f2e9",
+      "permuted_predictions_sha256": "cc689002f48f0239971b9d1d8aa39632146dc9df3c0f00e1efa0f7a1410ce094"
+    },
+    "internal/seed_43": {
+      "aligned_predictions_sha256": "63a51d42d921d585715f937bb69b5f7442a64350712a375422a460094571542a",
+      "permuted_predictions_sha256": "8e5f5bc87ca047e84f0487add2986e8ac61b80dbb90b3b6ce8a12c1ad63dca62"
+    },
+    "internal/seed_44": {
+      "aligned_predictions_sha256": "da982a3098ad1b3be52b39aa5c4155ba4b4f8e13b2a4f5a5b9c421fea99e5a34",
+      "permuted_predictions_sha256": "fb13476df0dea6f5c86c6632b28efaabafee88d4708d57105047b628d3ba12e9"
+    }
+  },
+  "interpretation_limits": [
+    "Different strings do not prove semantic incorrectness; synonyms and generic descriptions can remain applicable.",
+    "A small difference cannot prove that language is irrelevant.",
+    "A large aligned advantage can include harm from incorrect supervision; it is not a pure estimate of correct-language benefit.",
+    "One fixed permutation and three optimization seeds do not estimate the population of permutations.",
+    "All endpoints had already been used or specified in earlier exploratory studies; no untouched-test claim.",
+    "This control does not compare collection methods or establish multi-step task success."
+  ]
+}

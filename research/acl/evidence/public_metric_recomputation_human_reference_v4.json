@@ -1,0 +1,34 @@
+{
+  "scope": "Point-in-box recomputation for every released public example; only available raw coordinate responses permit parser replay",
+  "release_manifest_sha256": "096bdaafd27d0bafb2c949c113ce080439e0311ea9ac3335b6ae5d9740c3b2a1",
+  "scorer_sha256": "895eca6eb069f648c4abc7710bcb521ae4c6b81d586fdf95602b544f81aa690b",
+  "cells": {
+    "human_seed42_mobile": {
+      "n": 501,
+      "correct": 414,
+      "accuracy": 0.8263473053892215,
+      "invalid_points": 0,
+      "raw_parser_replayed": 501,
+      "raw_parser_unavailable": 0,
+      "release_sha256": "fe65503652bb7f89982051ed685cb540ffd116bb289d48482831a93da053e61b"
+    },
+    "human_seed43_mobile": {
+      "n": 501,
+      "correct": 416,
+      "accuracy": 0.8303393213572854,
+      "invalid_points": 0,
+      "raw_parser_replayed": 501,
+      "raw_parser_unavailable": 0,
+      "release_sha256": "888d928d80330b497a5c40f16dbcbadb7c5ad7fc896b3beb98698eb9a0326110"
+    },
+    "human_seed44_mobile": {
+      "n": 501,
+      "correct": 415,
+      "accuracy": 0.8283433133732535,
+      "invalid_points": 0,
+      "raw_parser_replayed": 501,
+      "raw_parser_unavailable": 0,
+      "release_sha256": "2f2a993edf0033c3ba039307e327fd11ab1c11c2dd6d7d7d2dec8159797b834d"
+    }
+  }
+}

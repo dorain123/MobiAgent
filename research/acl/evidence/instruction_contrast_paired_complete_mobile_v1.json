@@ -1,0 +1,313 @@
+{
+  "study": "instruction_contrast_paired_v1",
+  "status": "exploratory_extension_after_v1_outcomes_and_before_complete_v2_v3_v4",
+  "split": "mobile",
+  "protocol_sha256": "71783247eeaba7813b17dc892c3c28809da0d143229ce14ded9fa9cca44fef8b",
+  "script_sha256": "fdc38c176333cbd238b7e0f3167d996cd6bd60d7ef2df0bdc620791776abd653",
+  "source_manifest_sha256": [
+    "faaaabb4c4d531e44d5f4f06adf3837ae5513e80957b21d6ea963d8ecff2ba50",
+    "016a9d88546630be79646c5781917fd7460084eb4201b432a25895c92fd7facb",
+    "096bdaafd27d0bafb2c949c113ce080439e0311ea9ac3335b6ae5d9740c3b2a1"
+  ],
+  "prediction_sha256": {
+    "base": "c00e0ad251f313c038fa85bcee8c35cd70887743c14382671a766f4d41e8568e",
+    "target/42": "8f056d284153c1db73bfc7b2543155e0dd50afda190cb44e43d011f9a303ed4b",
+    "intent/42": "072d0929eb9020c5204eb60ba120914d447ee1b9e180cd62a746852ca354eb37",
+    "template/42": "97395e21164e911719e39cf0b75589528edcbf850d31e0dc37fd2a196f7868e5",
+    "osgenesis/42": "4418f3b28073e38c779f565cd25edc4a373786a4c0f62ba21e3f20be41e8a3c9",
+    "target/43": "e40522c8c5c2ba7dbeefd84aaae3390411454f7aeb151483043b723099940e88",
+    "intent/43": "9efe6c4ddaf5ffc1cd52d6784ea499c5a86a0c4ac08d07b843cd808bb4c153b0",
+    "template/43": "679c43187f1fc9388624d150150f43508e88dcab76b18bbff3d3396efb626b09",
+    "osgenesis/43": "5dee60c7fffcf43e57afec05af9e26382eedfcd05b4ce08b0134fc85f8a88681",
+    "target/44": "4a2b1db1c017e1ae608ee964d17f0654e6c3e71a1279adcd6b0a56c4f1274652",
+    "intent/44": "f3500887992f8ff6694692a3f6c128b3e43d65e0672219221e77c67e22463391",
+    "template/44": "6bfda80b9655579118618cecd1f833c6bc2a1e753e1d39f7a4f9ebb830cb5464",
+    "osgenesis/44": "a0ac92ed7bfc30c9a2344e8bd8bb0e5e17b2ab7a95eff958d7a2c7f9a6b6ca98",
+    "shuffled/42": "846702cf5c1a04afe8f3cfa04ce230c3d53bbc392bfb781d8212d0c0f72d5438",
+    "shuffled/43": "ed93e8f28d011ee0d8c74806e2c9c82701f19bf2cd407c2417ee4e6345992a61",
+    "shuffled/44": "bc3a6d9ea25ad88e23e827f739d72452551039242c5f5add1f5214993081eb19",
+    "human/42": "fe65503652bb7f89982051ed685cb540ffd116bb289d48482831a93da053e61b",
+    "human/43": "888d928d80330b497a5c40f16dbcbadb7c5ad7fc896b3beb98698eb9a0326110",
+    "human/44": "2f2a993edf0033c3ba039307e327fd11ab1c11c2dd6d7d7d2dec8159797b834d"
+  },
+  "limitations": [
+    "Intervals are conditional on these fixed trained models, not uncertainty over a training-seed population.",
+    "All intervals are descriptive and unadjusted for the multiple exploratory comparisons; no confirmatory significance claims.",
+    "Annotation eligibility does not independently validate instruction semantics.",
+    "Different dataset sources have unmatched language, applications and episode exposure.",
+    "No checkpoint, pair, screenshot or condition is selected using prediction success."
+  ],
+  "eligible_screenshots": 143,
+  "eligible_unordered_pairs": 385,
+  "screenshots_by_eligible_pair_count": {
+    "1": 58,
+    "2": 4,
+    "3": 62,
+    "5": 1,
+    "6": 13,
+    "10": 5
+  },
+  "conditional_fixed_models_per_condition": {
+    "base": 1,
+    "target": 3,
+    "intent": 3,
+    "template": 3,
+    "osgenesis": 3,
+    "shuffled": 3,
+    "human": 3
+  },
+  "comparisons": {
+    "target_minus_base": {
+      "macro_screenshot_difference": -0.0028749028749028758,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.042035742035742035,
+        0.037296037296037296
+      ],
+      "micro_pair_difference": 0.023376623376623377,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.013071895424836603,
+        0.062162162162162166
+      ]
+    },
+    "intent_minus_base": {
+      "macro_screenshot_difference": -0.003651903651903654,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.0418026418026418,
+        0.03628593628593628
+      ],
+      "micro_pair_difference": 0.010389610389610388,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.036303630363036306,
+        0.058400718778077274
+      ]
+    },
+    "template_minus_base": {
+      "macro_screenshot_difference": -0.0015540015540015542,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.03768453768453769,
+        0.035897435897435895
+      ],
+      "micro_pair_difference": 0.012987012987012988,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.03094606542882405,
+        0.05776736924277908
+      ]
+    },
+    "osgenesis_minus_base": {
+      "macro_screenshot_difference": -0.02004662004662005,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.06441336441336443,
+        0.021678321678321677
+      ],
+      "micro_pair_difference": 0.02683982683982684,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.023391812865497078,
+        0.07603890362511052
+      ]
+    },
+    "shuffled_minus_base": {
+      "macro_screenshot_difference": -0.6994560994560994,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.7644133644133645,
+        -0.633954933954934
+      ],
+      "micro_pair_difference": -0.6995670995670995,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.7617905675459632,
+        -0.6369183829138062
+      ]
+    },
+    "human_minus_base": {
+      "macro_screenshot_difference": -0.0418026418026418,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.08756798756798757,
+        0.0023310023310023284
+      ],
+      "micro_pair_difference": -0.01731601731601732,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.06217616580310881,
+        0.027077497665732964
+      ]
+    },
+    "intent_minus_target": {
+      "macro_screenshot_difference": -0.000777000777000778,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.023076923076923078,
+        0.02183372183372183
+      ],
+      "micro_pair_difference": -0.012987012987012988,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.039401103230890466,
+        0.014604810996563574
+      ]
+    },
+    "template_minus_target": {
+      "macro_screenshot_difference": 0.0013209013209013213,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.022066822066822065,
+        0.02634032634032634
+      ],
+      "micro_pair_difference": -0.010389610389610395,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.038011695906432746,
+        0.016542597187758478
+      ]
+    },
+    "osgenesis_minus_target": {
+      "macro_screenshot_difference": -0.01717171717171717,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.055633255633255635,
+        0.020512820512820513
+      ],
+      "micro_pair_difference": 0.0034632034632034623,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.03225806451612904,
+        0.04065040650406505
+      ]
+    },
+    "shuffled_minus_target": {
+      "macro_screenshot_difference": -0.6965811965811965,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.7603729603729604,
+        -0.6310800310800311
+      ],
+      "micro_pair_difference": -0.722943722943723,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.7833333333333334,
+        -0.6582491582491582
+      ]
+    },
+    "human_minus_target": {
+      "macro_screenshot_difference": -0.038927738927738924,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.07878787878787878,
+        0.0011655011655011677
+      ],
+      "micro_pair_difference": -0.04069264069264069,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.07280701754385964,
+        -0.009282700421940928
+      ]
+    },
+    "template_minus_intent": {
+      "macro_screenshot_difference": 0.0020979020979020988,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.01911421911421911,
+        0.022144522144522144
+      ],
+      "micro_pair_difference": 0.002597402597402598,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.022038567493112945,
+        0.026339691189827426
+      ]
+    },
+    "osgenesis_minus_intent": {
+      "macro_screenshot_difference": -0.016394716394716395,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.057187257187257194,
+        0.02167832167832168
+      ],
+      "micro_pair_difference": 0.01645021645021645,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.023746701846965704,
+        0.0557006092254134
+      ]
+    },
+    "shuffled_minus_intent": {
+      "macro_screenshot_difference": -0.6958041958041958,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.7585858585858586,
+        -0.6320901320901321
+      ],
+      "micro_pair_difference": -0.7099567099567099,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.7710843373493976,
+        -0.6469622331691296
+      ]
+    },
+    "human_minus_intent": {
+      "macro_screenshot_difference": -0.03815073815073815,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.08018648018648018,
+        0.0019425019425019453
+      ],
+      "micro_pair_difference": -0.027705627705627706,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.06776556776556777,
+        0.010582010582010587
+      ]
+    },
+    "osgenesis_minus_template": {
+      "macro_screenshot_difference": -0.018492618492618493,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.05586635586635587,
+        0.016083916083916083
+      ],
+      "micro_pair_difference": 0.013852813852813853,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.023255813953488372,
+        0.05381944444444445
+      ]
+    },
+    "shuffled_minus_template": {
+      "macro_screenshot_difference": -0.6979020979020979,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.761072261072261,
+        -0.6341103341103341
+      ],
+      "micro_pair_difference": -0.7125541125541125,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.7736318407960198,
+        -0.6486254295532646
+      ]
+    },
+    "human_minus_template": {
+      "macro_screenshot_difference": -0.04024864024864025,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.08174048174048174,
+        -0.0017871017871017878
+      ],
+      "micro_pair_difference": -0.0303030303030303,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.07367475292003593,
+        0.011637572734829597
+      ]
+    },
+    "shuffled_minus_osgenesis": {
+      "macro_screenshot_difference": -0.6794094794094794,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.7431235431235431,
+        -0.6140637140637141
+      ],
+      "micro_pair_difference": -0.7264069264069265,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.7853751187084521,
+        -0.6636546184738955
+      ]
+    },
+    "human_minus_osgenesis": {
+      "macro_screenshot_difference": -0.021756021756021756,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.06013986013986014,
+        0.017016317016317017
+      ],
+      "micro_pair_difference": -0.04415584415584415,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.08602150537634408,
+        -0.0026881720430107516
+      ]
+    },
+    "human_minus_shuffled": {
+      "macro_screenshot_difference": 0.6576534576534576,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        0.5910644910644911,
+        0.7245532245532246
+      ],
+      "micro_pair_difference": 0.6822510822510821,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        0.6149732620320856,
+        0.7483498349834983
+      ]
+    }
+  }
+}

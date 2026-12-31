@@ -1,0 +1,408 @@
+{
+  "status": "working_v9_package_checks_passed_not_submission_ready",
+  "python_version": "3.12.7",
+  "archives": {
+    "software": {
+      "filename": "autosearch_acl_working_v9_software.zip",
+      "sha256": "79ab150ba5db927645af45268ef1c8a7bb34823a5472a3898e3180e1e3e9bfdf",
+      "bytes": 976063,
+      "members": 297
+    },
+    "data": {
+      "filename": "autosearch_acl_working_v9_data.zip",
+      "sha256": "4fa824aec28b67062a864e6371d14a8ca13a5ec3757ff4c5a83110fcf7d08b0c",
+      "bytes": 6081365,
+      "members": 317
+    }
+  },
+  "v9_actual_tests_and_build": {
+    "scope": "v9 actual tests/replay/build plus inherited v7 analyses on identical scientific inputs",
+    "tests_passed": 263,
+    "state_pairs_replayed": 72,
+    "all13_rebuilt_page_images_identical_to_verified_v16": true,
+    "component_payload_files_unchanged": 612,
+    "external_style_sha256": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
+    "compile_log_sha256": "47cf9e99c81db05284d8a0faf6597b7fabb527ef72c815875b96fc0c9c59401a",
+    "test_log_sha256": {
+      "collect_tests.log": "1b7966e8c66157a0a0c4cb21b1653df87f418820f397d155d3f058014ef57d46",
+      "collector_tests.log": "1ad8311d0cbc96f35d3aac5dc4812880c4ae1ebdd9ffae1c6ca6bd3e7d8f0acf",
+      "comparison_tests.log": "b45d36e71dcdfd99a4d4801849424a579ca445366a95cfd903fb05b2d66161bf"
+    },
+    "limitations": [
+      "Official acl.sty obtained from authorized pinned local cache only for verification, absent from distributed ZIP.",
+      "Existing dependency environment, not a fresh installation or new model inference.",
+      "All14 public-analysis CLI executions belong to v7; v9 retains identical inputs/analysis code and does not claim to have rerun them."
+    ]
+  },
+  "v7_full_public_analysis_executions": {
+    "report_sha256": "dba682c7e669357dae05e4f6a8c997f10220fa3fe6bb0491c00882c9a215e2ee",
+    "driver_sha256": "8ff9f2499e9e4e237f32cf27da3c8f88c97fcc64037368b875bd5da8e69b0cf4",
+    "log_sha256": "6cf714eed4bd17ef87988fbe2da256088433caeaa1e99da807f43f9f8d6c78f5",
+    "commands": [
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.score_released_points",
+          "--release",
+          "public_predictions/replication_v1",
+          "--output",
+          "work/cold_score_replication_v1.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.audit_public_instruction_contrasts",
+          "--release",
+          "public_predictions/replication_v1",
+          "--output",
+          "work/cold_single_replication_v1.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.score_released_points",
+          "--release",
+          "public_predictions/matrix_v2",
+          "--output",
+          "work/cold_score_matrix_v2.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.audit_public_instruction_contrasts",
+          "--release",
+          "public_predictions/matrix_v2",
+          "--output",
+          "work/cold_single_matrix_v2.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.score_released_points",
+          "--release",
+          "public_predictions/negative_control_v3",
+          "--output",
+          "work/cold_score_negative_control_v3.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.audit_public_instruction_contrasts",
+          "--release",
+          "public_predictions/negative_control_v3",
+          "--output",
+          "work/cold_single_negative_control_v3.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.score_released_points",
+          "--release",
+          "public_predictions/human_reference_v4",
+          "--output",
+          "work/cold_score_human_reference_v4.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.audit_public_instruction_contrasts",
+          "--release",
+          "public_predictions/human_reference_v4",
+          "--output",
+          "work/cold_single_human_reference_v4.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.compare_instruction_contrasts",
+          "--release",
+          "public_predictions/matrix_v2",
+          "--release",
+          "public_predictions/negative_control_v3",
+          "--release",
+          "public_predictions/human_reference_v4",
+          "--conditions",
+          "target",
+          "intent",
+          "template",
+          "osgenesis",
+          "shuffled",
+          "human",
+          "--split",
+          "mobile",
+          "--output",
+          "work/cold_paired_mobile.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.analyze_grounding_subgroups",
+          "--release",
+          "public_predictions/matrix_v2",
+          "--release",
+          "public_predictions/negative_control_v3",
+          "--release",
+          "public_predictions/human_reference_v4",
+          "--conditions",
+          "target",
+          "intent",
+          "template",
+          "osgenesis",
+          "shuffled",
+          "human",
+          "--split",
+          "mobile",
+          "--output",
+          "work/cold_subgroups_mobile.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.compare_instruction_contrasts",
+          "--release",
+          "public_predictions/matrix_v2",
+          "--conditions",
+          "target",
+          "intent",
+          "template",
+          "osgenesis",
+          "--split",
+          "desktop",
+          "--output",
+          "work/cold_paired_desktop.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.analyze_grounding_subgroups",
+          "--release",
+          "public_predictions/matrix_v2",
+          "--conditions",
+          "target",
+          "intent",
+          "template",
+          "osgenesis",
+          "--split",
+          "desktop",
+          "--output",
+          "work/cold_subgroups_desktop.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.compare_instruction_contrasts",
+          "--release",
+          "public_predictions/matrix_v2",
+          "--conditions",
+          "target",
+          "intent",
+          "template",
+          "osgenesis",
+          "--split",
+          "web",
+          "--output",
+          "work/cold_paired_web.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "collect.analyze_grounding_subgroups",
+          "--release",
+          "public_predictions/matrix_v2",
+          "--conditions",
+          "target",
+          "intent",
+          "template",
+          "osgenesis",
+          "--split",
+          "web",
+          "--output",
+          "work/cold_subgroups_web.json"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "comparisons": {
+      "score_replication_v1": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "single_replication_v1": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "score_matrix_v2": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "single_matrix_v2": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "score_negative_control_v3": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "single_negative_control_v3": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "score_human_reference_v4": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "single_human_reference_v4": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "paired_mobile": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "subgroups_mobile": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "paired_desktop": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "subgroups_desktop": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "paired_web": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      },
+      "subgroups_web": {
+        "byte_identical": true,
+        "numeric_tail_differences": 0,
+        "maximum_absolute_difference": 0
+      }
+    }
+  },
+  "v7_v8_equivalence": {
+    "scope": "v8 documentation correction and exact v7-v8 payload equivalence, not a new execution of v7 analyses",
+    "changed_parent_members": [
+      "README.md",
+      "artifact_manifest.json",
+      "auto_explore/README.md",
+      "auto_explore/eval/README.md",
+      "docs/auto-search.md"
+    ],
+    "parent_members": 612,
+    "joint_members": 614,
+    "unchanged_parent_members": 607,
+    "code_data_paper_and_scientific_evidence_bytes_identical": true,
+    "all_component_hashes_and_joint_path_checks_passed": true,
+    "components": {
+      "software": {
+        "members": 297,
+        "bytes": 977924,
+        "sha256": "f332f2dec5398698f874c43e448090f1937a7187b1222f4263127827754ee958"
+      },
+      "data": {
+        "members": 317,
+        "bytes": 6081315,
+        "sha256": "f157c8574b1d79a55c53b4608397e8dad720ed680277c006e598dfb84ab9dfbf"
+      }
+    }
+  },
+  "v8_v9_equivalence": {
+    "scope": "v8-v9 dependency-packaging correction; analysis entrypoints, datasets, evidence, manuscript and PDF unchanged",
+    "added": [
+      "paper/acl/THIRD_PARTY_NOTICES.md"
+    ],
+    "omitted": [
+      "paper/acl/acl.sty"
+    ],
+    "changed": [
+      "README.md",
+      "artifact_manifest.json",
+      "auto_explore/README.md",
+      "auto_explore/eval/README.md",
+      "collect/package_acl_artifact.py",
+      "docs/auto-search.md",
+      "paper/acl/README.md"
+    ],
+    "joint_archive_members": 614,
+    "all_component_hashes_passed": true
+  },
+  "all614_original_archive_members_unchanged_after_v9_execution": true,
+  "canonical_public": {
+    "cells": 45,
+    "output_records": 19542,
+    "raw_parser_replayed": 18438,
+    "raw_parser_unavailable": 1104
+  },
+  "older_replication_export": {
+    "cells": 4,
+    "output_records": 2004,
+    "duplicates_existing_matrix_model_cells": true
+  },
+  "public_matrix_recomputation_from_v7_byte_identical": true,
+  "pdf_sha256": "af96a41b2db82c68764e92948ef28040d6f6c95603741b471a0a68f95892c16a",
+  "pdf_pages": 13,
+  "main_content_last_page": 8,
+  "submission_ready": false,
+  "limitations": [
+    "Actual263tests/72state replay and isolated LaTeX build ran on v9; fourteen analysis CLI executions ran on v7 and transfer only through exact unchanged analysis inputs/entrypoints.",
+    "v7 documentation inconsistencies remain preserved; v8 corrects them; v9 omits acl.sty distribution and documents the external pinned dependency.",
+    "Existing environment only, no fresh installation, GPU inference or full private-cohort retraining.",
+    "No new genuine human ratings, scientific-novelty approval, complete author facts or final submission certification is implied."
+  ]
+}

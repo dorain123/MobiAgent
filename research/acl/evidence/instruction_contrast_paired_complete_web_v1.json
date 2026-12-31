@@ -1,0 +1,170 @@
+{
+  "study": "instruction_contrast_paired_v1",
+  "status": "exploratory_extension_after_v1_outcomes_and_before_complete_v2_v3_v4",
+  "split": "web",
+  "protocol_sha256": "71783247eeaba7813b17dc892c3c28809da0d143229ce14ded9fa9cca44fef8b",
+  "script_sha256": "fdc38c176333cbd238b7e0f3167d996cd6bd60d7ef2df0bdc620791776abd653",
+  "source_manifest_sha256": [
+    "faaaabb4c4d531e44d5f4f06adf3837ae5513e80957b21d6ea963d8ecff2ba50"
+  ],
+  "prediction_sha256": {
+    "base": "772e9d8b50641dab14ad0bdd9e9d2c8c2ef71ad5e7c8dde6e1b0a1d6992c0e5c",
+    "target/42": "b4ee162b36fd81197a1a37a599f6c1242af63eae78ed58539dcc018b86838b70",
+    "intent/42": "a0d4755e419068dad4378d5777c6b795b1bc937e7a83ed9cb1fc4364813969ef",
+    "template/42": "d53f0a5d19191e9013b215bcb8843231fff8ab643c2f878c8ab4c058ef178175",
+    "osgenesis/42": "b8946f4938fced222e4310be2ee6d733aacdb013b08886547f6f9dc05b285152",
+    "target/43": "5586f645d144815a76479cbbe90eab00d2f3cd198b0087493abcbd5075d5e29b",
+    "intent/43": "001ce0aaec9668b279b990cfafe33b1a2af2d793f2ff1f666a4732555aa71b66",
+    "template/43": "863fe4466fbcd3903eeadec49b6ae99be2bbdeb055eb27821dc74fbc49d25033",
+    "osgenesis/43": "59f3538a3ee7dc4caa37bfb2384bd46b34177b0c60f98454587c5771ab7ba4e6",
+    "target/44": "2c6e88201da2117aba9104a3f0651d0f9d2381958f65dc00f97b2202b88aa6d7",
+    "intent/44": "3cd34458a2cbc3ee596c9d7f4a08af3ac99f234c1031292ace0f55d19fad2c87",
+    "template/44": "2091396c345dfe3726fc0311574b0658eabf70df6bc6efc899255cbb1102117f",
+    "osgenesis/44": "bb690764ae169db52eb98d330b6826567ec97fa5bde78d43c50b920ffbe595a8"
+  },
+  "limitations": [
+    "Intervals are conditional on these fixed trained models, not uncertainty over a training-seed population.",
+    "All intervals are descriptive and unadjusted for the multiple exploratory comparisons; no confirmatory significance claims.",
+    "Annotation eligibility does not independently validate instruction semantics.",
+    "Different dataset sources have unmatched language, applications and episode exposure.",
+    "No checkpoint, pair, screenshot or condition is selected using prediction success."
+  ],
+  "eligible_screenshots": 137,
+  "eligible_unordered_pairs": 252,
+  "screenshots_by_eligible_pair_count": {
+    "1": 100,
+    "3": 29,
+    "6": 5,
+    "10": 2,
+    "15": 1
+  },
+  "conditional_fixed_models_per_condition": {
+    "base": 1,
+    "target": 3,
+    "intent": 3,
+    "template": 3,
+    "osgenesis": 3
+  },
+  "comparisons": {
+    "target_minus_base": {
+      "macro_screenshot_difference": 0.0009732360097323574,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.05060827250608273,
+        0.05125709651257097
+      ],
+      "micro_pair_difference": 0.0026455026455026423,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.03398692810457517,
+        0.039051603905160395
+      ]
+    },
+    "intent_minus_base": {
+      "macro_screenshot_difference": 0.009732360097323598,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.04460665044606651,
+        0.0632603406326034
+      ],
+      "micro_pair_difference": 0.013227513227513227,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.026388888888888892,
+        0.05327868852459016
+      ]
+    },
+    "template_minus_base": {
+      "macro_screenshot_difference": 0.0186536901865369,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.0340632603406326,
+        0.072992700729927
+      ],
+      "micro_pair_difference": 0.0119047619047619,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.029661016949152543,
+        0.05398110661268556
+      ]
+    },
+    "osgenesis_minus_base": {
+      "macro_screenshot_difference": 0.016220600162206,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.03325223033252231,
+        0.06569343065693431
+      ],
+      "micro_pair_difference": -1.76225876924628e-18,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.04,
+        0.03773584905660377
+      ]
+    },
+    "intent_minus_target": {
+      "macro_screenshot_difference": 0.00875912408759124,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.01881589618815896,
+        0.03600973236009732
+      ],
+      "micro_pair_difference": 0.010582010582010583,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.009950248756218907,
+        0.03030303030303031
+      ]
+    },
+    "template_minus_target": {
+      "macro_screenshot_difference": 0.01768045417680454,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.010543390105433901,
+        0.05012165450121655
+      ],
+      "micro_pair_difference": 0.009259259259259262,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.017543859649122806,
+        0.03431372549019608
+      ]
+    },
+    "osgenesis_minus_target": {
+      "macro_screenshot_difference": 0.015247364152473642,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.029197080291970802,
+        0.06082725060827251
+      ],
+      "micro_pair_difference": -0.002645502645502643,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.04519774011299436,
+        0.03769140164899883
+      ]
+    },
+    "template_minus_intent": {
+      "macro_screenshot_difference": 0.008921330089213302,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.014598540145985401,
+        0.035685320356853206
+      ],
+      "micro_pair_difference": -0.0013227513227513231,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.01929260450160772,
+        0.01673101673101673
+      ]
+    },
+    "osgenesis_minus_intent": {
+      "macro_screenshot_difference": 0.006488240064882401,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.040551500405515,
+        0.054339010543390104
+      ],
+      "micro_pair_difference": -0.013227513227513227,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.056708160442600276,
+        0.029569892473118278
+      ]
+    },
+    "osgenesis_minus_template": {
+      "macro_screenshot_difference": -0.0024330900243309,
+      "macro_conditional_paired_bootstrap_95_ci": [
+        -0.05190592051905921,
+        0.0454176804541768
+      ],
+      "micro_pair_difference": -0.011904761904761904,
+      "micro_conditional_paired_bootstrap_95_ci": [
+        -0.05802968960863697,
+        0.0329531051964512
+      ]
+    }
+  }
+}

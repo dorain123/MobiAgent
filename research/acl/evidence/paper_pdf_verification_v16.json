@@ -1,0 +1,56 @@
+{
+  "status": "working_draft_build_and_visual_check_passed_not_submission_ready",
+  "recorded_on": "2026-12-31",
+  "pdf_sha256": "af96a41b2db82c68764e92948ef28040d6f6c95603741b471a0a68f95892c16a",
+  "pdf_bytes": 253633,
+  "pages": 13,
+  "main_content_last_page": 8,
+  "limitations_first_page": 8,
+  "source_tex_sha256": "6e5a67da73ef02403c28de7aadb31019c1c6753c3687e1ef84281cf5a7050803",
+  "final_log_sha256": "1ce4b61f96cd1171e45a392c8ba4dcd76dbe37079a2d171fb3e1327c68d70b31",
+  "build_log_sha256": "21c329ff35675f2e7bdb1bf12dbc50a21b14f9c1d9a2ee591bdaee8f05cee9a4",
+  "undefined_citations_or_references_in_final_log": false,
+  "overfull_boxes_in_final_log": false,
+  "pdf_metadata_author": "",
+  "page_size": "A4",
+  "new_tables_checked_against_canonical_JSON_HALF_UP": {
+    "human_reference_rows": 2,
+    "instruction_contrast_rows": 14
+  },
+  "table_sha256": {
+    "human_reference_v4.tex": "ca3955412cd2fe3ceab9fbcd5d1729df365c1685dad22d659950d69e659327c2",
+    "instruction_contrasts_complete_v1.tex": "47ebf7b80fcbd6e624f30aeab038bbea5cb08936ac98dca2754b114d19b98a35",
+    "matrix_v2.tex": "b3c2c0d357dc9058dc9f95df14978ac2c5b262eceed06d74049ee1a7e4e4dcb8",
+    "matrix_v2_seeds.tex": "8819d43a53b656bfd666dbf8c7f95743c1f4fb015bbd9f50490cdd0731f60f3b",
+    "negative_control_v3.tex": "80f4ce4a02cfe1b576bf5cf478ce06fde677124a25c72939cf54a28ec38affbc",
+    "registered_matrix_contrasts.tex": "bb6245a63480c7375f5ec17e413cff3dc8f404707feff5683d39671b848d0911",
+    "replication_v1.tex": "7cb02b74ebcdc9924fcaeec2e654d3f735d1f5c11b08ffbbc854db1c7a4d9eb0"
+  },
+  "page_render_sha256": {
+    "page-01.png": "2e02097caed639310590ce312de36b6c2bac014e7c90ad8ae388873de9d59519",
+    "page-02.png": "72360a7ca3650f4aa87805b1bdc7fd6b39024f205f0b2f8339f8d328def125ff",
+    "page-03.png": "088e82ec9b027e6b20b8c412e2f12f8e551a34996a74040969dccb5a956396c7",
+    "page-04.png": "1a0123a960376652ff73d7a64275cce50be8f4822c698f36cbcac2225d54163c",
+    "page-05.png": "9060ec999f7e597dfa83743d3f1fa4cac995eae6080ec7311e25d9133026cc6c",
+    "page-06.png": "df8159fe0f922cc9407b7cea296101723190819c41a113e5414207054d8e30fc",
+    "page-07.png": "8245e9b6a2553860fcdc70eed0d341e02d32a01c40e1536c589d0bd5bf00ba0f",
+    "page-08.png": "6797a99c07bb2534bd1886427520f84ef89746aae5eb78adb5daff3b31003ba3",
+    "page-09.png": "21f185a7e8a52f5ffebd2829dcf53a59f7879825e2b4afc3f199735d6fb01017",
+    "page-10.png": "33b726a5974e97e38f9bb9eb8642ad4f713003651545d59a7404a1cf86c4e219",
+    "page-11.png": "8b84f211184ee4e90c81062b207ac8f6619ea8b0d7096e5ddf3a9056fb1e03ac",
+    "page-12.png": "0e3f4353e10d88a2d335c2b44cc384853644d64afa19190e74a260bd053a611b",
+    "page-13.png": "9ad904d2b66ee3c016643a221db14da47b53bbf51a33b2952aa285984e031a69"
+  },
+  "visual_inspection": "All13 current pages verified: pages1-2 byte-identical to individually inspected v16c renders; final pages3-13 individually viewed. No clipping/overlap or unreadable table/figure found. Shortened one decoder sentence to remove a split-word-only continuation at page4 start.",
+  "updates": [
+    "Complete human-reference results and full14 condition-vs-base instruction diagnostics integrated",
+    "No-benefit wording corrected to does-not-establish after independent field review",
+    "Earlier1807-image decoder scope distinguished from separate human-source checks",
+    "All automatic studies/diagnostics and recorded-compute inventory integrated while genuine language ratings remain absent"
+  ],
+  "limitations": [
+    "Independent internal model-assisted review is not external human peer review.",
+    "Actual semantic ratings, final contribution assessment, complete final archive review and author declarations remain incomplete.",
+    "Working/not-for-submission banner remains."
+  ]
+}

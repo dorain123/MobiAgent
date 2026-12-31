@@ -1,0 +1,1732 @@
+{
+  "study": "instruction_contrast_v1",
+  "scope": "Public benchmark within-screenshot language-conditioned localization diagnostic; not a new untouched benchmark or independent model generation",
+  "status": "exploratory_analysis_of_existing_predictions_after_v1_outcomes",
+  "protocol_sha256": "f38413de796987a55806aadfc10e3143cfe24f201795e7dd87b9c57962e3b8f2",
+  "script_sha256": "e9264e428b97d9ab36648d276c2e7568b84bbec4f710ed4ba9a2ec0bf025c60c",
+  "source_manifest_sha256": "faaaabb4c4d531e44d5f4f06adf3837ae5513e80957b21d6ea963d8ecff2ba50",
+  "cells": {
+    "base/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7456876456876457,
+          "micro_pair_mean": 0.7428571428571429,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6815850815850816,
+            0.8083916083916084
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8501165501165501,
+          "micro_pair_mean": 0.8480519480519481,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.808974358974359,
+            0.8895104895104895
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.01515151515151515,
+          "micro_pair_mean": 0.015584415584415584,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.002331002331002331,
+            0.03263403263403263
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "c00e0ad251f313c038fa85bcee8c35cd70887743c14382671a766f4d41e8568e"
+    },
+    "base/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.4530701754385965,
+          "micro_pair_mean": 0.475177304964539,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.35175438596491226,
+            0.5565789473684211
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6245614035087719,
+          "micro_pair_mean": 0.648936170212766,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5383771929824561,
+            0.7072368421052632
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "01e0928038837faff1f4cd00b5a6dbfe2231e65934557c2b0d5d294c6b66786c"
+    },
+    "base/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.39854014598540144,
+          "micro_pair_mean": 0.42063492063492064,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3218978102189781,
+            0.4759124087591241
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.61338199513382,
+          "micro_pair_mean": 0.6130952380952381,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5552311435523114,
+            0.6711678832116789
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.009732360097323601,
+          "micro_pair_mean": 0.007936507936507936,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0267639902676399
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0024330900243309003,
+          "micro_pair_mean": 0.003968253968253968,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0072992700729927005
+          ]
+        }
+      },
+      "predictions_sha256": "772e9d8b50641dab14ad0bdd9e9d2c8c2ef71ad5e7c8dde6e1b0a1d6992c0e5c"
+    },
+    "target/seed_42/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7438228438228438,
+          "micro_pair_mean": 0.7636363636363637,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6783216783216783,
+            0.8086247086247086
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.836013986013986,
+          "micro_pair_mean": 0.8493506493506493,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7893939393939394,
+            0.8803030303030303
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.022144522144522144,
+          "micro_pair_mean": 0.01818181818181818,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.004662004662004662,
+            0.04662004662004662
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "8f056d284153c1db73bfc7b2543155e0dd50afda190cb44e43d011f9a303ed4b"
+    },
+    "target/seed_42/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.47368421052631576,
+          "micro_pair_mean": 0.48226950354609927,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.37280701754385964,
+            0.5767543859649122
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6403508771929824,
+          "micro_pair_mean": 0.6631205673758865,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.555921052631579,
+            0.7214912280701754
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "fa4dbfa65b6779a1d6e0a198485546583c95d562ce2770029e64b2cb905cbef2"
+    },
+    "target/seed_42/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.39854014598540144,
+          "micro_pair_mean": 0.42857142857142855,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.324330900243309,
+            0.4759124087591241
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6200729927007299,
+          "micro_pair_mean": 0.626984126984127,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.563625304136253,
+            0.6762773722627737
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0072992700729927005,
+          "micro_pair_mean": 0.003968253968253968,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.021897810218978103
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "b4ee162b36fd81197a1a37a599f6c1242af63eae78ed58539dcc018b86838b70"
+    },
+    "intent/seed_42/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7263403263403263,
+          "micro_pair_mean": 0.7272727272727273,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.65990675990676,
+            0.7913752913752914
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8173659673659673,
+          "micro_pair_mean": 0.825974025974026,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7675990675990676,
+            0.8645687645687645
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.017482517482517484,
+          "micro_pair_mean": 0.01038961038961039,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0011655011655011655,
+            0.039627039627039624
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "072d0929eb9020c5204eb60ba120914d447ee1b9e180cd62a746852ca354eb37"
+    },
+    "intent/seed_42/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.43201754385964913,
+          "micro_pair_mean": 0.4397163120567376,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.32894736842105265,
+            0.5350877192982456
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6074561403508771,
+          "micro_pair_mean": 0.624113475177305,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5175438596491228,
+            0.6918859649122807
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "46ba513c385e4e17b084dfebd51f509db598c3e97023fc4e2b261a2101a3e84c"
+    },
+    "intent/seed_42/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.4131386861313869,
+          "micro_pair_mean": 0.4365079365079365,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.33771289537712895,
+            0.4905109489051095
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6249391727493917,
+          "micro_pair_mean": 0.6309523809523809,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5669099756690997,
+            0.6827250608272506
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.014598540145985401,
+          "micro_pair_mean": 0.007936507936507936,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0364963503649635
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "a0d4755e419068dad4378d5777c6b795b1bc937e7a83ed9cb1fc4364813969ef"
+    },
+    "template/seed_42/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7454545454545455,
+          "micro_pair_mean": 0.7584415584415585,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6825174825174826,
+            0.8090909090909091
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.84009324009324,
+          "micro_pair_mean": 0.8493506493506493,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.794988344988345,
+            0.8832167832167832
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.022144522144522144,
+          "micro_pair_mean": 0.01038961038961039,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0011655011655011655,
+            0.04895104895104895
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "97395e21164e911719e39cf0b75589528edcbf850d31e0dc37fd2a196f7868e5"
+    },
+    "template/seed_42/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.4473684210526316,
+          "micro_pair_mean": 0.45390070921985815,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.34210526315789475,
+            0.5504385964912281
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6271929824561403,
+          "micro_pair_mean": 0.6524822695035462,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5405701754385965,
+            0.7083333333333334
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.013157894736842105,
+          "micro_pair_mean": 0.0070921985815602835,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.039473684210526314
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "8529aa3ad40c2953f6376613917fddd47e9dffab12d88589d6060367b75a75f6"
+    },
+    "template/seed_42/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.42043795620437957,
+          "micro_pair_mean": 0.43253968253968256,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3442822384428224,
+            0.49878345498783455
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6152068126520681,
+          "micro_pair_mean": 0.621031746031746,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5537712895377129,
+            0.6751824817518248
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0072992700729927005,
+          "micro_pair_mean": 0.003968253968253968,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.021897810218978103
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "d53f0a5d19191e9013b215bcb8843231fff8ab643c2f878c8ab4c058ef178175"
+    },
+    "osgenesis/seed_42/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7291375291375292,
+          "micro_pair_mean": 0.7766233766233767,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6622377622377622,
+            0.7955710955710956
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8319347319347319,
+          "micro_pair_mean": 0.8597402597402597,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7861305361305361,
+            0.8747086247086248
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.015151515151515152,
+          "micro_pair_mean": 0.012987012987012988,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.037296037296037296
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "4418f3b28073e38c779f565cd25edc4a373786a4c0f62ba21e3f20be41e8a3c9"
+    },
+    "osgenesis/seed_42/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.4552631578947368,
+          "micro_pair_mean": 0.46808510638297873,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3513157894736842,
+            0.5596491228070175
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6300438596491228,
+          "micro_pair_mean": 0.6453900709219859,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5473684210526316,
+            0.7105263157894737
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.013157894736842105,
+          "micro_pair_mean": 0.0070921985815602835,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.039473684210526314
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "7c878a11798c719b5b7512f6a1411dcfe924166d5eba13f04026516e4233b4b1"
+    },
+    "osgenesis/seed_42/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.4082725060827251,
+          "micro_pair_mean": 0.4166666666666667,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3316301703163017,
+            0.48613138686131385
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6298053527980535,
+          "micro_pair_mean": 0.625,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5738442822384429,
+            0.6857664233576642
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.01824817518248175,
+          "micro_pair_mean": 0.015873015873015872,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0012165450121654502,
+            0.0413625304136253
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "b8946f4938fced222e4310be2ee6d733aacdb013b08886547f6f9dc05b285152"
+    },
+    "target/seed_43/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7524475524475525,
+          "micro_pair_mean": 0.7844155844155845,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6876456876456877,
+            0.817016317016317
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8412587412587412,
+          "micro_pair_mean": 0.8623376623376623,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7948717948717948,
+            0.8857808857808858
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.015151515151515152,
+          "micro_pair_mean": 0.007792207792207792,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.03613053613053613
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "e40522c8c5c2ba7dbeefd84aaae3390411454f7aeb151483043b723099940e88"
+    },
+    "target/seed_43/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.46271929824561403,
+          "micro_pair_mean": 0.49645390070921985,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3618421052631579,
+            0.5614035087719298
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6271929824561403,
+          "micro_pair_mean": 0.6808510638297872,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5372807017543859,
+            0.7105263157894737
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.013157894736842105,
+          "micro_pair_mean": 0.0070921985815602835,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.039473684210526314
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "7d87b6e97414ba5268280662d61eb5688a97730e99bfec05949f06d6da52958f"
+    },
+    "target/seed_43/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.39659367396593675,
+          "micro_pair_mean": 0.4126984126984127,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.32116788321167883,
+            0.47396593673965937
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6115571776155718,
+          "micro_pair_mean": 0.6130952380952381,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5524330900243309,
+            0.6697080291970803
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0072992700729927005,
+          "micro_pair_mean": 0.003968253968253968,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.021897810218978103
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "5586f645d144815a76479cbbe90eab00d2f3cd198b0087493abcbd5075d5e29b"
+    },
+    "intent/seed_43/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7582750582750583,
+          "micro_pair_mean": 0.7818181818181819,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6934731934731935,
+            0.8212121212121212
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8453379953379954,
+          "micro_pair_mean": 0.8623376623376623,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7991841491841492,
+            0.8884615384615384
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.024475524475524476,
+          "micro_pair_mean": 0.01818181818181818,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0034965034965034965,
+            0.05128205128205128
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "9efe6c4ddaf5ffc1cd52d6784ea499c5a86a0c4ac08d07b843cd808bb4c153b0"
+    },
+    "intent/seed_43/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.4342105263157895,
+          "micro_pair_mean": 0.46808510638297873,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3333333333333333,
+            0.5394736842105263
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6151315789473684,
+          "micro_pair_mean": 0.6595744680851063,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5263157894736842,
+            0.6995614035087719
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "784e6635a42cc156c677648a837905e3b0df5974ec73c9bcc676fddd9acbbc61"
+    },
+    "intent/seed_43/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.42043795620437957,
+          "micro_pair_mean": 0.44841269841269843,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3445255474452555,
+            0.49878345498783455
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6316301703163018,
+          "micro_pair_mean": 0.6428571428571429,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5738442822384429,
+            0.6888077858880779
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0072992700729927005,
+          "micro_pair_mean": 0.003968253968253968,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.021897810218978103
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "001ce0aaec9668b279b990cfafe33b1a2af2d793f2ff1f666a4732555aa71b66"
+    },
+    "template/seed_43/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7559440559440559,
+          "micro_pair_mean": 0.7688311688311689,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.693006993006993,
+            0.8188811188811189
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.845920745920746,
+          "micro_pair_mean": 0.8545454545454545,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.8004662004662004,
+            0.8881118881118881
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.024475524475524476,
+          "micro_pair_mean": 0.02077922077922078,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0034965034965034965,
+            0.05244755244755245
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "679c43187f1fc9388624d150150f43508e88dcab76b18bbff3d3396efb626b09"
+    },
+    "template/seed_43/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.44298245614035087,
+          "micro_pair_mean": 0.46808510638297873,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3399122807017544,
+            0.543859649122807
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6151315789473684,
+          "micro_pair_mean": 0.6595744680851063,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5241228070175439,
+            0.6995614035087719
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.02631578947368421,
+          "micro_pair_mean": 0.014184397163120567,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.06578947368421052
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "4a26991498e3c8cc374c87d9c7d8deb22da5c6cfa26322d3d325f973af0e005e"
+    },
+    "template/seed_43/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.43260340632603406,
+          "micro_pair_mean": 0.4444444444444444,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3559610705596107,
+            0.5121654501216545
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6316301703163018,
+          "micro_pair_mean": 0.625,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5723844282238443,
+            0.6905109489051094
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.01338199513381995,
+          "micro_pair_mean": 0.015873015873015872,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0012165450121654502,
+            0.0316301703163017
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "863fe4466fbcd3903eeadec49b6ae99be2bbdeb055eb27821dc74fbc49d25033"
+    },
+    "osgenesis/seed_43/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7233100233100233,
+          "micro_pair_mean": 0.7636363636363637,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.655011655011655,
+            0.7902097902097902
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.829020979020979,
+          "micro_pair_mean": 0.8493506493506493,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7824009324009324,
+            0.8730769230769231
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.018648018648018648,
+          "micro_pair_mean": 0.012987012987012988,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.002331002331002331,
+            0.04195804195804196
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "5dee60c7fffcf43e57afec05af9e26382eedfcd05b4ce08b0134fc85f8a88681"
+    },
+    "osgenesis/seed_43/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.42894736842105263,
+          "micro_pair_mean": 0.48936170212765956,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3267543859649123,
+            0.5328947368421053
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6135964912280701,
+          "micro_pair_mean": 0.6773049645390071,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5271929824561403,
+            0.6962719298245614
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "3d76b4e34c4f8e6388d36870a2c0c70edcceb2b59fa486bb960c1fe7ae9e37d4"
+    },
+    "osgenesis/seed_43/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.4082725060827251,
+          "micro_pair_mean": 0.42063492063492064,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3333333333333333,
+            0.48613138686131385
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6212895377128954,
+          "micro_pair_mean": 0.621031746031746,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5626520681265207,
+            0.6798053527980535
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.015815085158150853,
+          "micro_pair_mean": 0.011904761904761904,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.037712895377128956
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "59f3538a3ee7dc4caa37bfb2384bd46b34177b0c60f98454587c5771ab7ba4e6"
+    },
+    "target/seed_44/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7321678321678322,
+          "micro_pair_mean": 0.7506493506493507,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6650349650349651,
+            0.7979020979020979
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8231934731934731,
+          "micro_pair_mean": 0.8376623376623377,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7733100233100233,
+            0.8703962703962704
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.024475524475524476,
+          "micro_pair_mean": 0.015584415584415584,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0034965034965034965,
+            0.05244755244755245
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "4a2b1db1c017e1ae608ee964d17f0654e6c3e71a1279adcd6b0a56c4f1274652"
+    },
+    "target/seed_44/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.47149122807017546,
+          "micro_pair_mean": 0.49645390070921985,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3684210526315789,
+            0.5767543859649122
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6403508771929824,
+          "micro_pair_mean": 0.6737588652482269,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5537280701754386,
+            0.7214912280701754
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.013157894736842105,
+          "micro_pair_mean": 0.0070921985815602835,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.039473684210526314
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "ae1748118faa89d3d03513aedbbee5bc90dda44f8d25f951848792786a20bedb"
+    },
+    "target/seed_44/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.40340632603406323,
+          "micro_pair_mean": 0.42857142857142855,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.32725060827250607,
+            0.48150851581508514
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.61338199513382,
+          "micro_pair_mean": 0.625,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5541362530413625,
+            0.672992700729927
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.009732360097323601,
+          "micro_pair_mean": 0.007936507936507936,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0267639902676399
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "2c6e88201da2117aba9104a3f0651d0f9d2381958f65dc00f97b2202b88aa6d7"
+    },
+    "intent/seed_44/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7414918414918414,
+          "micro_pair_mean": 0.7506493506493507,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6773892773892773,
+            0.8041958041958042
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.838927738927739,
+          "micro_pair_mean": 0.8454545454545455,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7941724941724941,
+            0.8805361305361306
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.022144522144522144,
+          "micro_pair_mean": 0.015584415584415584,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.004662004662004662,
+            0.045454545454545456
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "f3500887992f8ff6694692a3f6c128b3e43d65e0672219221e77c67e22463391"
+    },
+    "intent/seed_44/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.45614035087719296,
+          "micro_pair_mean": 0.48226950354609927,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3530701754385965,
+            0.5592105263157895
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6239035087719298,
+          "micro_pair_mean": 0.6595744680851063,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5328947368421053,
+            0.7083333333333334
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "b9ac0b48ae6f1a44d9df8363689676a25c93cf77f5059a060f6a16b9c48d6661"
+    },
+    "intent/seed_44/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.39124087591240875,
+          "micro_pair_mean": 0.4166666666666667,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3170316301703163,
+            0.46909975669099757
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.621897810218978,
+          "micro_pair_mean": 0.626984126984127,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5673965936739659,
+            0.677007299270073
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.01824817518248175,
+          "micro_pair_mean": 0.015873015873015872,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0012165450121654502,
+            0.0413625304136253
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "3cd34458a2cbc3ee596c9d7f4a08af3ac99f234c1031292ace0f55d19fad2c87"
+    },
+    "template/seed_44/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.731002331002331,
+          "micro_pair_mean": 0.7402597402597403,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6662004662004662,
+            0.7948717948717948
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8301864801864802,
+          "micro_pair_mean": 0.8389610389610389,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7837995337995338,
+            0.8736596736596737
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.017482517482517484,
+          "micro_pair_mean": 0.01038961038961039,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0011655011655011655,
+            0.039627039627039624
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "6bfda80b9655579118618cecd1f833c6bc2a1e753e1d39f7a4f9ebb830cb5464"
+    },
+    "template/seed_44/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.44956140350877194,
+          "micro_pair_mean": 0.46099290780141844,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.34649122807017546,
+            0.5526315789473685
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6206140350877193,
+          "micro_pair_mean": 0.648936170212766,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5307017543859649,
+            0.7039473684210527
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.013157894736842105,
+          "micro_pair_mean": 0.0070921985815602835,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.039473684210526314
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "8d765596adca469dedece19969a34f0ec0c750c3a8add0b06cde6e8ac89d4fb9"
+    },
+    "template/seed_44/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.39854014598540144,
+          "micro_pair_mean": 0.42063492063492064,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.3238442822384428,
+            0.47639902676399026
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6139902676399027,
+          "micro_pair_mean": 0.6170634920634921,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5545012165450122,
+            0.672992700729927
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.010948905109489052,
+          "micro_pair_mean": 0.011904761904761904,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.027980535279805353
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "2091396c345dfe3726fc0311574b0658eabf70df6bc6efc899255cbb1102117f"
+    },
+    "osgenesis/seed_44/mobile": {
+      "evaluation_instructions": 501,
+      "all_screenshots": 247,
+      "eligible_screenshots": 143,
+      "eligible_unordered_pairs": 385,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 7
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.7244755244755244,
+          "micro_pair_mean": 0.7688311688311689,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.6568764568764569,
+            0.7909090909090909
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.8237762237762237,
+          "micro_pair_mean": 0.8519480519480519,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.7751748251748252,
+            0.8688811188811189
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.02564102564102564,
+          "micro_pair_mean": 0.02077922077922078,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.004662004662004662,
+            0.05244755244755245
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "a0ac92ed7bfc30c9a2344e8bd8bb0e5e17b2ab7a95eff958d7a2c7f9a6b6ca98"
+    },
+    "osgenesis/seed_44/desktop": {
+      "evaluation_instructions": 334,
+      "all_screenshots": 230,
+      "eligible_screenshots": 76,
+      "eligible_unordered_pairs": 141,
+      "excluded_unordered_pairs": {
+        "overlapping_or_touching_boxes": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.41578947368421054,
+          "micro_pair_mean": 0.4397163120567376,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.31491228070175437,
+            0.5197368421052632
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6092105263157894,
+          "micro_pair_mean": 0.6418439716312057,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5274122807017544,
+            0.6881578947368421
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.013157894736842105,
+          "micro_pair_mean": 0.0070921985815602835,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.039473684210526314
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "9c4e63cff7a2c2e3bc54fc0c8a7c096bf2af88738600c24813577895231c6ab6"
+    },
+    "osgenesis/seed_44/web": {
+      "evaluation_instructions": 437,
+      "all_screenshots": 250,
+      "eligible_screenshots": 137,
+      "eligible_unordered_pairs": 252,
+      "excluded_unordered_pairs": {
+        "identical_instruction_hash": 1
+      },
+      "metrics": {
+        "joint_correct": {
+          "macro_screenshot_mean": 0.42773722627737226,
+          "micro_pair_mean": 0.4246031746031746,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.35060827250608273,
+            0.505596107055961
+          ]
+        },
+        "aligned_minus_crossed": {
+          "macro_screenshot_mean": 0.6328467153284671,
+          "micro_pair_mean": 0.621031746031746,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.5759124087591241,
+            0.6909975669099757
+          ]
+        },
+        "same_valid_point": {
+          "macro_screenshot_mean": 0.01824817518248175,
+          "micro_pair_mean": 0.015873015873015872,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0012165450121654502,
+            0.0413625304136253
+          ]
+        },
+        "both_invalid": {
+          "macro_screenshot_mean": 0.0,
+          "micro_pair_mean": 0.0,
+          "conditional_screenshot_bootstrap_95_percent_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predictions_sha256": "bb690764ae169db52eb98d330b6826567ec97fa5bde78d43c50b920ffbe595a8"
+    }
+  },
+  "limitations": [
+    "Different instruction strings and disjoint source boxes do not independently validate instruction semantics or remove annotation ambiguity.",
+    "Cross-target hits are an alignment diagnostic, not standard benchmark accuracy.",
+    "This reuses existing outputs and cannot be presented as a newly blinded confirmatory evaluation.",
+    "Input sensitivity does not itself establish robust intent understanding or explain the causal effect of training language."
+  ]
+}

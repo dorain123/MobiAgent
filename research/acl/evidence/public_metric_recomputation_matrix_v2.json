@@ -1,0 +1,358 @@
+{
+  "scope": "Point-in-box recomputation for every released public example; only available raw coordinate responses permit parser replay",
+  "release_manifest_sha256": "faaaabb4c4d531e44d5f4f06adf3837ae5513e80957b21d6ea963d8ecff2ba50",
+  "scorer_sha256": "895eca6eb069f648c4abc7710bcb521ae4c6b81d586fdf95602b544f81aa690b",
+  "cells": {
+    "base/mobile": {
+      "n": 501,
+      "correct": 425,
+      "accuracy": 0.8483033932135728,
+      "invalid_points": 8,
+      "raw_parser_replayed": 70,
+      "raw_parser_unavailable": 431,
+      "release_sha256": "c00e0ad251f313c038fa85bcee8c35cd70887743c14382671a766f4d41e8568e"
+    },
+    "base/desktop": {
+      "n": 334,
+      "correct": 205,
+      "accuracy": 0.6137724550898204,
+      "invalid_points": 13,
+      "raw_parser_replayed": 42,
+      "raw_parser_unavailable": 292,
+      "release_sha256": "01e0928038837faff1f4cd00b5a6dbfe2231e65934557c2b0d5d294c6b66786c"
+    },
+    "base/web": {
+      "n": 437,
+      "correct": 264,
+      "accuracy": 0.6041189931350115,
+      "invalid_points": 23,
+      "raw_parser_replayed": 140,
+      "raw_parser_unavailable": 297,
+      "release_sha256": "772e9d8b50641dab14ad0bdd9e9d2c8c2ef71ad5e7c8dde6e1b0a1d6992c0e5c"
+    },
+    "target/seed_42/mobile": {
+      "n": 501,
+      "correct": 425,
+      "accuracy": 0.8483033932135728,
+      "invalid_points": 0,
+      "raw_parser_replayed": 501,
+      "raw_parser_unavailable": 0,
+      "release_sha256": "8f056d284153c1db73bfc7b2543155e0dd50afda190cb44e43d011f9a303ed4b"
+    },
+    "target/seed_42/desktop": {
+      "n": 334,
+      "correct": 214,
+      "accuracy": 0.6407185628742516,
+      "invalid_points": 1,
+      "raw_parser_replayed": 332,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "fa4dbfa65b6779a1d6e0a198485546583c95d562ce2770029e64b2cb905cbef2"
+    },
+    "target/seed_42/web": {
+      "n": 437,
+      "correct": 269,
+      "accuracy": 0.6155606407322655,
+      "invalid_points": 1,
+      "raw_parser_replayed": 436,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "b4ee162b36fd81197a1a37a599f6c1242af63eae78ed58539dcc018b86838b70"
+    },
+    "intent/seed_42/mobile": {
+      "n": 501,
+      "correct": 417,
+      "accuracy": 0.8323353293413174,
+      "invalid_points": 1,
+      "raw_parser_replayed": 500,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "072d0929eb9020c5204eb60ba120914d447ee1b9e180cd62a746852ca354eb37"
+    },
+    "intent/seed_42/desktop": {
+      "n": 334,
+      "correct": 208,
+      "accuracy": 0.6227544910179641,
+      "invalid_points": 2,
+      "raw_parser_replayed": 330,
+      "raw_parser_unavailable": 4,
+      "release_sha256": "46ba513c385e4e17b084dfebd51f509db598c3e97023fc4e2b261a2101a3e84c"
+    },
+    "intent/seed_42/web": {
+      "n": 437,
+      "correct": 263,
+      "accuracy": 0.6018306636155606,
+      "invalid_points": 1,
+      "raw_parser_replayed": 436,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "a0d4755e419068dad4378d5777c6b795b1bc937e7a83ed9cb1fc4364813969ef"
+    },
+    "template/seed_42/mobile": {
+      "n": 501,
+      "correct": 423,
+      "accuracy": 0.844311377245509,
+      "invalid_points": 0,
+      "raw_parser_replayed": 501,
+      "raw_parser_unavailable": 0,
+      "release_sha256": "97395e21164e911719e39cf0b75589528edcbf850d31e0dc37fd2a196f7868e5"
+    },
+    "template/seed_42/desktop": {
+      "n": 334,
+      "correct": 211,
+      "accuracy": 0.6317365269461078,
+      "invalid_points": 2,
+      "raw_parser_replayed": 331,
+      "raw_parser_unavailable": 3,
+      "release_sha256": "8529aa3ad40c2953f6376613917fddd47e9dffab12d88589d6060367b75a75f6"
+    },
+    "template/seed_42/web": {
+      "n": 437,
+      "correct": 267,
+      "accuracy": 0.6109839816933639,
+      "invalid_points": 1,
+      "raw_parser_replayed": 435,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "d53f0a5d19191e9013b215bcb8843231fff8ab643c2f878c8ab4c058ef178175"
+    },
+    "osgenesis/seed_42/mobile": {
+      "n": 501,
+      "correct": 424,
+      "accuracy": 0.846307385229541,
+      "invalid_points": 1,
+      "raw_parser_replayed": 500,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "4418f3b28073e38c779f565cd25edc4a373786a4c0f62ba21e3f20be41e8a3c9"
+    },
+    "osgenesis/seed_42/desktop": {
+      "n": 334,
+      "correct": 214,
+      "accuracy": 0.6407185628742516,
+      "invalid_points": 3,
+      "raw_parser_replayed": 331,
+      "raw_parser_unavailable": 3,
+      "release_sha256": "7c878a11798c719b5b7512f6a1411dcfe924166d5eba13f04026516e4233b4b1"
+    },
+    "osgenesis/seed_42/web": {
+      "n": 437,
+      "correct": 276,
+      "accuracy": 0.631578947368421,
+      "invalid_points": 9,
+      "raw_parser_replayed": 428,
+      "raw_parser_unavailable": 9,
+      "release_sha256": "b8946f4938fced222e4310be2ee6d733aacdb013b08886547f6f9dc05b285152"
+    },
+    "target/seed_43/mobile": {
+      "n": 501,
+      "correct": 424,
+      "accuracy": 0.846307385229541,
+      "invalid_points": 0,
+      "raw_parser_replayed": 501,
+      "raw_parser_unavailable": 0,
+      "release_sha256": "e40522c8c5c2ba7dbeefd84aaae3390411454f7aeb151483043b723099940e88"
+    },
+    "target/seed_43/desktop": {
+      "n": 334,
+      "correct": 215,
+      "accuracy": 0.6437125748502994,
+      "invalid_points": 2,
+      "raw_parser_replayed": 332,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "7d87b6e97414ba5268280662d61eb5688a97730e99bfec05949f06d6da52958f"
+    },
+    "target/seed_43/web": {
+      "n": 437,
+      "correct": 267,
+      "accuracy": 0.6109839816933639,
+      "invalid_points": 3,
+      "raw_parser_replayed": 434,
+      "raw_parser_unavailable": 3,
+      "release_sha256": "5586f645d144815a76479cbbe90eab00d2f3cd198b0087493abcbd5075d5e29b"
+    },
+    "intent/seed_43/mobile": {
+      "n": 501,
+      "correct": 424,
+      "accuracy": 0.846307385229541,
+      "invalid_points": 2,
+      "raw_parser_replayed": 499,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "9efe6c4ddaf5ffc1cd52d6784ea499c5a86a0c4ac08d07b843cd808bb4c153b0"
+    },
+    "intent/seed_43/desktop": {
+      "n": 334,
+      "correct": 212,
+      "accuracy": 0.6347305389221557,
+      "invalid_points": 2,
+      "raw_parser_replayed": 331,
+      "raw_parser_unavailable": 3,
+      "release_sha256": "784e6635a42cc156c677648a837905e3b0df5974ec73c9bcc676fddd9acbbc61"
+    },
+    "intent/seed_43/web": {
+      "n": 437,
+      "correct": 271,
+      "accuracy": 0.620137299771167,
+      "invalid_points": 4,
+      "raw_parser_replayed": 433,
+      "raw_parser_unavailable": 4,
+      "release_sha256": "001ce0aaec9668b279b990cfafe33b1a2af2d793f2ff1f666a4732555aa71b66"
+    },
+    "template/seed_43/mobile": {
+      "n": 501,
+      "correct": 423,
+      "accuracy": 0.844311377245509,
+      "invalid_points": 1,
+      "raw_parser_replayed": 500,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "679c43187f1fc9388624d150150f43508e88dcab76b18bbff3d3396efb626b09"
+    },
+    "template/seed_43/desktop": {
+      "n": 334,
+      "correct": 211,
+      "accuracy": 0.6317365269461078,
+      "invalid_points": 3,
+      "raw_parser_replayed": 331,
+      "raw_parser_unavailable": 3,
+      "release_sha256": "4a26991498e3c8cc374c87d9c7d8deb22da5c6cfa26322d3d325f973af0e005e"
+    },
+    "template/seed_43/web": {
+      "n": 437,
+      "correct": 270,
+      "accuracy": 0.6178489702517163,
+      "invalid_points": 3,
+      "raw_parser_replayed": 434,
+      "raw_parser_unavailable": 3,
+      "release_sha256": "863fe4466fbcd3903eeadec49b6ae99be2bbdeb055eb27821dc74fbc49d25033"
+    },
+    "osgenesis/seed_43/mobile": {
+      "n": 501,
+      "correct": 422,
+      "accuracy": 0.8423153692614771,
+      "invalid_points": 1,
+      "raw_parser_replayed": 500,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "5dee60c7fffcf43e57afec05af9e26382eedfcd05b4ce08b0134fc85f8a88681"
+    },
+    "osgenesis/seed_43/desktop": {
+      "n": 334,
+      "correct": 210,
+      "accuracy": 0.6287425149700598,
+      "invalid_points": 2,
+      "raw_parser_replayed": 332,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "3d76b4e34c4f8e6388d36870a2c0c70edcceb2b59fa486bb960c1fe7ae9e37d4"
+    },
+    "osgenesis/seed_43/web": {
+      "n": 437,
+      "correct": 269,
+      "accuracy": 0.6155606407322655,
+      "invalid_points": 6,
+      "raw_parser_replayed": 431,
+      "raw_parser_unavailable": 6,
+      "release_sha256": "59f3538a3ee7dc4caa37bfb2384bd46b34177b0c60f98454587c5771ab7ba4e6"
+    },
+    "target/seed_44/mobile": {
+      "n": 501,
+      "correct": 414,
+      "accuracy": 0.8263473053892215,
+      "invalid_points": 1,
+      "raw_parser_replayed": 500,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "4a2b1db1c017e1ae608ee964d17f0654e6c3e71a1279adcd6b0a56c4f1274652"
+    },
+    "target/seed_44/desktop": {
+      "n": 334,
+      "correct": 216,
+      "accuracy": 0.6467065868263473,
+      "invalid_points": 1,
+      "raw_parser_replayed": 333,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "ae1748118faa89d3d03513aedbbee5bc90dda44f8d25f951848792786a20bedb"
+    },
+    "target/seed_44/web": {
+      "n": 437,
+      "correct": 266,
+      "accuracy": 0.6086956521739131,
+      "invalid_points": 3,
+      "raw_parser_replayed": 434,
+      "raw_parser_unavailable": 3,
+      "release_sha256": "2c6e88201da2117aba9104a3f0651d0f9d2381958f65dc00f97b2202b88aa6d7"
+    },
+    "intent/seed_44/mobile": {
+      "n": 501,
+      "correct": 416,
+      "accuracy": 0.8303393213572854,
+      "invalid_points": 1,
+      "raw_parser_replayed": 500,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "f3500887992f8ff6694692a3f6c128b3e43d65e0672219221e77c67e22463391"
+    },
+    "intent/seed_44/desktop": {
+      "n": 334,
+      "correct": 211,
+      "accuracy": 0.6317365269461078,
+      "invalid_points": 1,
+      "raw_parser_replayed": 333,
+      "raw_parser_unavailable": 1,
+      "release_sha256": "b9ac0b48ae6f1a44d9df8363689676a25c93cf77f5059a060f6a16b9c48d6661"
+    },
+    "intent/seed_44/web": {
+      "n": 437,
+      "correct": 265,
+      "accuracy": 0.6064073226544623,
+      "invalid_points": 2,
+      "raw_parser_replayed": 435,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "3cd34458a2cbc3ee596c9d7f4a08af3ac99f234c1031292ace0f55d19fad2c87"
+    },
+    "template/seed_44/mobile": {
+      "n": 501,
+      "correct": 419,
+      "accuracy": 0.8363273453093812,
+      "invalid_points": 1,
+      "raw_parser_replayed": 499,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "6bfda80b9655579118618cecd1f833c6bc2a1e753e1d39f7a4f9ebb830cb5464"
+    },
+    "template/seed_44/desktop": {
+      "n": 334,
+      "correct": 211,
+      "accuracy": 0.6317365269461078,
+      "invalid_points": 1,
+      "raw_parser_replayed": 332,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "8d765596adca469dedece19969a34f0ec0c750c3a8add0b06cde6e8ac89d4fb9"
+    },
+    "template/seed_44/web": {
+      "n": 437,
+      "correct": 266,
+      "accuracy": 0.6086956521739131,
+      "invalid_points": 2,
+      "raw_parser_replayed": 435,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "2091396c345dfe3726fc0311574b0658eabf70df6bc6efc899255cbb1102117f"
+    },
+    "osgenesis/seed_44/mobile": {
+      "n": 501,
+      "correct": 422,
+      "accuracy": 0.8423153692614771,
+      "invalid_points": 2,
+      "raw_parser_replayed": 499,
+      "raw_parser_unavailable": 2,
+      "release_sha256": "a0ac92ed7bfc30c9a2344e8bd8bb0e5e17b2ab7a95eff958d7a2c7f9a6b6ca98"
+    },
+    "osgenesis/seed_44/desktop": {
+      "n": 334,
+      "correct": 207,
+      "accuracy": 0.6197604790419161,
+      "invalid_points": 3,
+      "raw_parser_replayed": 331,
+      "raw_parser_unavailable": 3,
+      "release_sha256": "9c4e63cff7a2c2e3bc54fc0c8a7c096bf2af88738600c24813577895231c6ab6"
+    },
+    "osgenesis/seed_44/web": {
+      "n": 437,
+      "correct": 276,
+      "accuracy": 0.631578947368421,
+      "invalid_points": 7,
+      "raw_parser_replayed": 430,
+      "raw_parser_unavailable": 7,
+      "release_sha256": "bb690764ae169db52eb98d330b6826567ec97fa5bde78d43c50b920ffbe595a8"
+    }
+  }
+}

@@ -1,8 +1,19 @@
 # ACL working manuscript
 
-This directory contains the anonymous working manuscript. The original `essay/` is retained separately in the development checkout and is not included in publication snapshots. Official ACL style identities are pinned in `template_provenance.json`; the full working archive includes them, while the code-only GitHub checkpoint requires obtaining them from the official source.
+This directory contains the anonymous working manuscript. The original `essay/` is retained separately in the development checkout and is not included in publication snapshots. Official ACL style identities are pinned in `template_provenance.json`. Published software archives omit `acl.sty`; obtain that exact official dependency before compiling. The bibliography style is included unchanged with its LPPL headers; code-only snapshots may omit it too. See `THIRD_PARTY_NOTICES.md`.
 
-**Status: working draft, not submission ready.** The full four-condition matrix and fixed label-pairing diagnostic are complete. The original human-demonstration follow-up, actual independent language ratings, contribution assessment, final artifact review and author declarations remain incomplete. A successful LaTeX build is only a format check.
+**Status: working draft, not submission ready.** The full four-condition matrix, fixed label-pairing diagnostic, original human-demonstration reference and automatic public diagnostics are complete. Actual independent language ratings, contribution assessment, final artifact review and author declarations remain incomplete. A successful LaTeX build is only a format check.
+
+From this directory, obtain the missing dependency without overwriting an existing copy and verify its pinned hash:
+
+```powershell
+if (-not (Test-Path -LiteralPath acl.sty)) {
+    Invoke-WebRequest -Uri https://raw.githubusercontent.com/acl-org/acl-style-files/d5adc823ff0f80f98c80405ca0ab66c68e684409/acl.sty -OutFile acl.sty
+}
+if ((Get-FileHash -LiteralPath acl.sty -Algorithm SHA256).Hash.ToLowerInvariant() -ne '19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de') {
+    throw 'Official ACL dependency differs from the pinned version'
+}
+```
 
 Build with a TeX Live installation containing `latexmk`, or run:
 

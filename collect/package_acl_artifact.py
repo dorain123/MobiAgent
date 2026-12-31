@@ -63,6 +63,8 @@ def source_files():
     for name in ["README.md", "auto_explore/README.md", "auto_explore/eval/README.md", "docs/auto-search.md"]:
         files[name] = guide
     for path in (REPOSITORY / "paper/acl").glob("*"):
+        if path.name == "acl.sty":
+            continue
         if path.is_file() and path.suffix in {".tex", ".bib", ".sty", ".bst", ".json", ".md"}:
             files[path.relative_to(REPOSITORY).as_posix()] = path.read_bytes()
     for path in (REPOSITORY / "paper/acl/tables").glob("*.tex"):
@@ -79,7 +81,7 @@ def source_files():
                     "instruction_contrasts_*.json", "instruction_contrast_paired_*.json", "grounding_subgroups_*.json",
                     "bibliography_sources_v2.json", "bibliography_sources_v3.json", "bibliography_sources_v4.json", "artifact_terms_sources_v1.json", "compute_inventory_*.json", "matrix_response_validity_v1.json", "paper_pdf_verification_*.json",
                     "language_benchmark_feasibility_sources_v1.json", "gui_perturbed_source_audit_v1.json", "registered_matrix_contrasts_v1.json",
-                    "matrix_v2_completed_v1.json", "negative_control_v3_completed_v1.json", "training_health_negative_control_v1.json"]:
+                    "matrix_v2_completed_v1.json", "negative_control_v3_completed_v1.json", "training_health_negative_control_v1.json", "canonical_report_consistency_*.json", "complete_cohort_overlap_v1.json"]:
         for path in evidence.glob(pattern):
             files[path.relative_to(REPOSITORY).as_posix()] = path.read_bytes()
     for folder in ["replication_v1", "matrix_v2", "negative_control_v3", "human_reference_v4"]:
@@ -185,7 +187,7 @@ def main():
         raise SystemExit(1)
     manifest = {"status": "submission_candidate" if args.submission_candidate else "working_draft_incomplete_research",
         "source_scope": "Allowlisted collector/study source, paper, completed aggregate evidence, owned synthetic Android observations and public benchmark points",
-        "excluded": ["Git history", "private legacy screenshots", "private internal predictions", "human rating files", "credentials", "logs", "SDK binaries", "signing keys", "model weights", "confidential peer-review reports"],
+        "excluded": ["Git history", "private legacy screenshots", "private internal predictions", "human rating files", "credentials", "logs", "SDK binaries", "signing keys", "model weights", "confidential peer-review reports", "acl.sty source; obtain the pinned official dependency separately"],
         "documentation_replacements": ["README.md", "auto_explore/README.md", "auto_explore/eval/README.md", "docs/auto-search.md"],
         "test_fixture_transformation": test_transformation,
         "automatic_checks": "Credential, development-owner, local-home and literal-address scans; does not replace manual scientific/privacy review",

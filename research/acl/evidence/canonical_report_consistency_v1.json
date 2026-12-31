@@ -1,0 +1,200 @@
+{
+  "study": "canonical_report_consistency_v1",
+  "matrix": {
+    "canonical_sha256": "4bb4bab0d9022ddd16ee386909d502263d4b8b4a97c65ac2842eea1fde7b819a",
+    "review_sha256": "e4245f3ebbec1846b4eb078c38f0381720411a045cde6693abf08d117db567c8",
+    "identical_types_keys_and_nonnumeric_fields": true,
+    "differing_numeric_leaves": [
+      {
+        "field": "/conditions/target/mobile/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/1",
+        "canonical": 0.011605415860735007,
+        "review": 0.011605415860735008,
+        "absolute_difference": 1.734723475976807e-18
+      },
+      {
+        "field": "/conditions/target/desktop/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/0",
+        "canonical": -0.003875968992248061,
+        "review": -0.0038759689922480637,
+        "absolute_difference": 2.6020852139652106e-18
+      },
+      {
+        "field": "/conditions/target/web/sample_standard_deviation",
+        "canonical": 0.003495481079295061,
+        "review": 0.0034954810792950613,
+        "absolute_difference": 4.336808689942018e-19
+      },
+      {
+        "field": "/conditions/target/web/mean_seed_vs_base/delta",
+        "canonical": 0.007627765064836001,
+        "review": 0.007627765064836,
+        "absolute_difference": 8.673617379884035e-19
+      },
+      {
+        "field": "/conditions/target/web/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/0",
+        "canonical": -0.019047619047619042,
+        "review": -0.019047619047619046,
+        "absolute_difference": 3.469446951953614e-18
+      },
+      {
+        "field": "/conditions/target/web/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/1",
+        "canonical": 0.03393665158371041,
+        "review": 0.033936651583710405,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "field": "/conditions/intent/mobile/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/0",
+        "canonical": -0.034013605442176874,
+        "review": -0.03401360544217688,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "field": "/conditions/intent/mobile/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/1",
+        "canonical": 0.008736559139784944,
+        "review": 0.008736559139784942,
+        "absolute_difference": 1.734723475976807e-18
+      },
+      {
+        "field": "/conditions/intent/internal/mean_seed_vs_base/delta",
+        "canonical": 0.12499999999999999,
+        "review": 0.125,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "field": "/conditions/intent/internal/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/0",
+        "canonical": 0.046875,
+        "review": 0.04687499999999999,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "field": "/conditions/intent/internal/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/1",
+        "canonical": 0.20833333333333337,
+        "review": 0.20833333333333334,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "field": "/conditions/intent/desktop/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/1",
+        "canonical": 0.04790419161676645,
+        "review": 0.04790419161676647,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "field": "/conditions/intent/web/sample_standard_deviation",
+        "canonical": 0.009527075512430828,
+        "review": 0.009527075512430826,
+        "absolute_difference": 1.734723475976807e-18
+      },
+      {
+        "field": "/conditions/intent/web/mean_seed_vs_base/delta",
+        "canonical": 0.005339435545385196,
+        "review": 0.005339435545385199,
+        "absolute_difference": 2.6020852139652106e-18
+      },
+      {
+        "field": "/conditions/intent/web/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/0",
+        "canonical": -0.023125996810207335,
+        "review": -0.023125996810207338,
+        "absolute_difference": 3.469446951953614e-18
+      },
+      {
+        "field": "/conditions/template/mobile/sample_standard_deviation",
+        "canonical": 0.004609582987541916,
+        "review": 0.0046095829875419155,
+        "absolute_difference": 8.673617379884035e-19
+      },
+      {
+        "field": "/conditions/template/mobile/mean_seed_vs_base/delta",
+        "canonical": -0.0066533599467731176,
+        "review": -0.00665335994677312,
+        "absolute_difference": 2.6020852139652106e-18
+      },
+      {
+        "field": "/conditions/template/mobile/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/0",
+        "canonical": -0.028495692511597098,
+        "review": -0.028495692511597087,
+        "absolute_difference": 1.0408340855860843e-17
+      },
+      {
+        "field": "/conditions/template/web/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/0",
+        "canonical": -0.021021021021021023,
+        "review": -0.021021021021021026,
+        "absolute_difference": 3.469446951953614e-18
+      },
+      {
+        "field": "/conditions/template/web/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/1",
+        "canonical": 0.03756994404476419,
+        "review": 0.037569944044764186,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "field": "/conditions/osgenesis/mobile/sample_standard_deviation",
+        "canonical": 0.002304791493770958,
+        "review": 0.0023047914937709578,
+        "absolute_difference": 4.336808689942018e-19
+      },
+      {
+        "field": "/conditions/osgenesis/mobile/mean_seed_vs_base/delta",
+        "canonical": -0.0046573519627411885,
+        "review": -0.004657351962741187,
+        "absolute_difference": 1.734723475976807e-18
+      },
+      {
+        "field": "/conditions/osgenesis/mobile/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/1",
+        "canonical": 0.015904572564612324,
+        "review": 0.01590457256461232,
+        "absolute_difference": 3.469446951953614e-18
+      },
+      {
+        "field": "/conditions/osgenesis/desktop/mean_seed_vs_base/delta",
+        "canonical": 0.01596806387225548,
+        "review": 0.015968063872255484,
+        "absolute_difference": 3.469446951953614e-18
+      },
+      {
+        "field": "/conditions/osgenesis/desktop/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/0",
+        "canonical": -0.014141414141414147,
+        "review": -0.014141414141414146,
+        "absolute_difference": 1.734723475976807e-18
+      },
+      {
+        "field": "/conditions/osgenesis/desktop/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/1",
+        "canonical": 0.04658385093167702,
+        "review": 0.046583850931677016,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "field": "/conditions/osgenesis/web/mean_seed_vs_base/delta",
+        "canonical": 0.022120518688024414,
+        "review": 0.022120518688024407,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "field": "/conditions/osgenesis/web/mean_seed_vs_base/conditional_screenshot_bootstrap_95_percent_ci/0",
+        "canonical": -0.006216006216006219,
+        "review": -0.0062160062160062195,
+        "absolute_difference": 8.673617379884035e-19
+      }
+    ],
+    "maximum_absolute_difference": 2.7755575615628914e-17,
+    "comparison_tolerance": 1e-12
+  },
+  "negative_control_canonical_review_byte_identical": true,
+  "public_matrix_canonical_export_recomputation_byte_identical_to_review": true,
+  "public_matrix_recomputation_sha256": "74589bc1a2648f558aa9ea67fcbb10d2f7e407edfc05e6e563278a7cb3d4b679",
+  "complete_canonical_public_point_recomputation": {
+    "cells": 45,
+    "rows": 19542,
+    "raw_parser_replayed": 18438,
+    "raw_parser_unavailable": 1104
+  },
+  "source_score_report_sha256": {
+    "matrix_v2": "0d7132855fad171cc4f38343ac214f52c9813edaa9ed4de791d9cf28561dd199",
+    "negative_control_v3": "314f93fc2d04cf43973c3486f03d4ae23fa4340199c3dc2c229fecdae04b20d3",
+    "human_reference_v4": "0c73c08bfa30474a88e77dce06c7fcd3c951bb95c3e3ab390c28fdc7bd7b5452"
+  },
+  "limitations": [
+    "Floating-point tails are retained in both originals; no file was edited to force equality.",
+    "No runtime-version cause is inferred solely from numerical differences; exact original summary-interpreter metadata is absent.",
+    "Rows are model-output records on fixed endpoints, not19542 independent test instructions. The old replication export is excluded from these totals.",
+    "Point recomputation does not regenerate predictions, validate language semantics or replay1104 withheld raw texts."
+  ]
+}
