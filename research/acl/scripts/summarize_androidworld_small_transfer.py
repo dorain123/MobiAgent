@@ -5,7 +5,7 @@ from pathlib import Path
 
 from collect.grounding_dataset import file_hash, write_json
 from collect.grounding_experiment import paired_statistics
-from collect.summarize_grounding_study import summarize_endpoint, verified_predictions
+from collect.summarize_grounding_study import paired_seed_cluster_interval, summarize_endpoint, verified_predictions
 from research.acl.scripts.run_androidworld_small_transfer import inputs, read
 
 
@@ -54,6 +54,9 @@ def summarize(root, public, runs):
                 paired[seed] = paired_statistics(by_mode["script"][seed], by_mode["model"][seed])
         result[split] = {mode: summarize_endpoint(base, rows) for mode, rows in by_mode.items()}
         result[split]["paired_model_minus_script"] = paired
+        if len(modes) == 2:
+            result[split]["mean_model_minus_script"] = paired_seed_cluster_interval(
+                by_mode["script"], by_mode["model"])
     return result
 
 

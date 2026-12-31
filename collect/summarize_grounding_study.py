@@ -69,16 +69,45 @@ def mean_seed_cluster_interval(before, after_by_seed, seed=42, repetitions=10000
     for row in before:
         delta = statistics.mean(int(rows[row["id"]]["correct"]) for rows in by_seed) - int(row["correct"])
         clusters[row["image_sha256"]].append(delta)
+    return _screenshot_interval(clusters, len(after_by_seed), seed, repetitions)
+
+
+def paired_seed_cluster_interval(before_by_seed, after_by_seed, seed=42, repetitions=10000):
+    """Compare two fitted arms, averaging paired changes before resampling screens."""
+    if not before_by_seed or before_by_seed.keys() != after_by_seed.keys():
+        raise ValueError("Both arms must contain the same training seeds")
+    reference = next(iter(before_by_seed.values()))
+    fields = ("image_sha256", "instruction_sha256", "bbox", "coordinate_space", "input_size")
+    evidence = {row["id"]: [row.get(k) for k in fields] for row in reference}
+    if not reference or len(evidence) != len(reference):
+        raise ValueError("Expected distinct nonempty evaluation rows")
+    totals = dict.fromkeys(evidence, 0)
+    for training_seed in before_by_seed:
+        for arm, sign in ((before_by_seed, -1), (after_by_seed, 1)):
+            rows = arm[training_seed]
+            if (len(rows) != len(evidence)
+                    or {r["id"]: [r.get(k) for k in fields] for r in rows} != evidence):
+                raise ValueError("Evaluation evidence differs between trained arms")
+            for row in rows:
+                totals[row["id"]] += sign * int(row["correct"])
+    clusters = defaultdict(list)
+    for row in reference:
+        clusters[row["image_sha256"]].append(totals[row["id"]] / len(before_by_seed))
+    return _screenshot_interval(clusters, len(before_by_seed), seed, repetitions)
+
+
+def _screenshot_interval(clusters, fixed_seeds, seed, repetitions):
     groups = list(clusters.values())
+    size = sum(map(len, groups))
     rng = random.Random(seed)
     samples = []
     for _ in range(repetitions):
         selected = rng.choices(groups, k=len(groups))
         samples.append(sum(map(sum, selected)) / sum(map(len, selected)))
     samples.sort()
-    return {"delta": sum(map(sum, groups)) / len(before),
+    return {"delta": sum(map(sum, groups)) / size,
         "conditional_screenshot_bootstrap_95_percent_ci": [samples[int(0.025 * repetitions)], samples[int(0.975 * repetitions)]],
-        "screenshots": len(groups), "test_examples": len(before), "fixed_training_seeds": len(after_by_seed),
+        "screenshots": len(groups), "test_examples": size, "fixed_training_seeds": fixed_seeds,
         "scope": "Test-screenshot sampling conditional on these trained models; not a training-seed population interval"}
 
 
