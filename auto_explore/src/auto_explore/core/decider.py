@@ -756,6 +756,8 @@ def _extract_click_target_text(task_text: str) -> Optional[str]:
         r"[\"\u201c\u201d\u300c\u300d]([^\"\u201c\u201d\u300c\u300d]+)[\"\u201c\u201d\u300c\u300d]",
         task_text,
     )
+    if match is None:
+        match = re.search(r"(?<![A-Za-z0-9])'([^'\r\n]+)'(?![A-Za-z0-9])", task_text)
     if match:
         before = task_text[: match.start()]
         if "\u8f93\u5165" in before and any(keyword in before.lower() for keyword in _SEARCH_KEYWORDS):

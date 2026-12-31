@@ -1,0 +1,253 @@
+"""Run a frozen, bounded AutoSearch exploration pilot in AndroidWorld."""
+
+import argparse
+import hashlib
+import json
+import logging
+from pathlib import Path
+import random
+import subprocess
+from types import SimpleNamespace
+import time
+
+
+LOG = logging.getLogger(__name__)
+
+
+def pilot_decider_prompt():
+    from auto_explore.core.decider import _DECIDER_ALLOWED_ACTIONS
+
+    allowed = ", ".join(sorted(_DECIDER_ALLOWED_ACTIONS))
+    return (
+        "Execute one screenshot-grounded Android UI step. Return only one compact JSON object.\n"
+        f"Allowed action names: {allowed}.\n"
+        "Required keys: reasoning (one brief sentence), action, parameters.\n"
+        "For click and click_input, bbox MUST be FOUR integers [left, top, right, bottom], "
+        "with 0 <= left < right <= 1000 and 0 <= top < bottom <= 1000. "
+        "These are normalized screenshot coordinates, not native pixels. A two-number point is INVALID as bbox.\n"
+        "Include target_element for a click. click_input also requires text. input requires text. "
+        "For swipe, use direction UP/DOWN/LEFT/RIGHT, optionally two-number start_coords and end_coords. "
+        "Use wait if no supported visible action can be determined. Never invent invisible controls.\n"
+        'Valid click example: {"reasoning":"Select the visible target.","action":"click",'
+        '"parameters":{"target_element":"Add","bbox":[100,200,300,400]}}'
+    )
+
+
+def write_json(path, data):
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def file_hash(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def task_types():
+    from android_world.task_evals.single import clock, contacts, markor
+
+    return {item.__name__: item for item in [clock.ClockStopWatchRunning, contacts.ContactsAddContact, markor.MarkorCreateNote]}
+
+
+def prepare(path):
+    if path.exists():
+        raise FileExistsError("Frozen episode manifest already exists")
+    names = ["ClockStopWatchRunning"] * 4 + ["ContactsAddContact"] * 8 + ["MarkorCreateNote"] * 8
+    random.Random(20261231).shuffle(names)
+    registry = task_types()
+    episodes = []
+    for index, name in enumerate(names, 1):
+        seed = 20261231 + index
+        random.seed(seed)
+        parameters = registry[name].generate_random_params()
+        parameters["seed"] = seed
+        episodes.append({"episode_id": f"episode_{index:03d}", "task": name, "seed": seed,
+                         "parameters": parameters, "app": registry[name].app_names[0],
+                         "hidden_task_goal": registry[name](dict(parameters)).goal})
+    write_json(path, {"status": "frozen_technical_pilot_not_final_evaluation", "androidworld_revision": "2482603679e6e0f021b71885a39cd22fb4676550",
+                     "mode": "A_free_exploration_task_goal_not_given_to_collector", "episodes": episodes,
+                     "budget": {"depth": 2, "breadth": 2, "seconds": 240, "model_calls": 16, "physical_actions": 16},
+                     "model": "autosearch-local-qwen3b", "decider_coordinate_contract": "normalized_bbox4_explicit_example_and_actual_validator_action_whitelist",
+                     "limits": ["Four repetitions of the same unparameterized clock goal are collection repeats, not four distinct task goals.",
+                                "Oracle success is incidental for free exploration, not task-conditioned agent performance.",
+                                "Pilot observations must not enter future final evaluation splits."]})
+
+
+def budgeted_client(client, budget, folder, role):
+    def create(**kwargs):
+        budget.take_model_call()
+        if role == "decider":
+            kwargs["messages"] = [dict(item) for item in kwargs["messages"]]
+            kwargs["messages"][0]["content"] = pilot_decider_prompt()
+        kwargs["max_tokens"] = min(kwargs.get("max_tokens", 1024), 1024)
+        record = {"call_index": budget.model_calls, "role": role, "status": "pending", "requested_max_tokens": kwargs["max_tokens"],
+                  "started_unix_ns": time.time_ns()}
+        path = folder / f"model_call_{budget.model_calls:03d}.json"
+        write_json(path, record)
+        started = time.perf_counter()
+        try:
+            response = client.chat.completions.create(**kwargs)
+            record.update(status="completed", server_request_id=response.id,
+                          finish_reason=response.choices[0].finish_reason)
+            return response
+        except Exception as error:
+            record.update(status="failed", error_type=type(error).__name__)
+            raise
+        finally:
+            record["finished_unix_ns"] = time.time_ns()
+            record["elapsed_seconds"] = time.perf_counter() - started
+            write_json(path, record)
+    return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+
+
+def collect_episode(env, episode, folder, client, sdk, configuration):
+    from android_world.env import adb_utils
+    from collect.androidworld_compat import launch_pilot_app
+    from auto_explore.adapters.androidworld import AndroidWorldDevice, PilotBudget, PilotBudgetExceeded
+    from auto_explore.core.artifacts import artifact_session
+    from auto_explore.core.dfs import explore_dfs
+    from auto_explore.core.runtime import FeatureFlags, MetricsCollector, RuntimeContext
+    from utils.screen_capture import capture_session
+
+    folder.mkdir()
+    record = {**episode, "status": "initializing", "mode": configuration["mode"], "oracle_success": None}
+    record_path = folder / "episode.json"
+    write_json(record_path, record)
+    task = task_types()[episode["task"]](dict(episode["parameters"]))
+    initialized = False
+    started = time.perf_counter()
+    try:
+        random.seed(episode["seed"])
+        task.initialize_task(env)
+        initialized = True
+        launch_pilot_app(episode["app"], env.controller)
+        adb_utils.issue_generic_request("shell settings put system pointer_location 0", env.controller)
+        adb_utils.issue_generic_request("shell settings put system show_touches 0", env.controller)
+        initial_oracle = task.is_successful(env)
+        record["initial_oracle"] = initial_oracle
+        if initial_oracle != 0:
+            raise RuntimeError("Initial task is already successful; reset is invalid")
+        for name in ["steps", "paths", "partial_paths", "ui_pages", "calls"]:
+            (folder / name).mkdir()
+        limits = configuration["budget"]
+        budget = PilotBudget(seconds=limits["seconds"], model_calls=limits["model_calls"], actions=limits["physical_actions"])
+        device = AndroidWorldDevice(env, adb_path=sdk / "platform-tools/adb.exe", output=folder / "observed_actions",
+                                    app_name=episode["app"], budget=budget)
+        device.wait_for_interactive_state()
+        initial = folder / "initial"
+        initial.mkdir()
+        record["initial_observation"] = device._observe(initial, "initial")
+        metrics = MetricsCollector()
+        features = FeatureFlags()
+        runtime = RuntimeContext(features=features, metrics=metrics)
+        step_counter, path_counter, partial_counter = [0], [0], [0]
+        record["status"] = "collecting"
+        write_json(record_path, record)
+        try:
+            with capture_session(folder), artifact_session():
+                explore_dfs(
+                    app_name=episode["app"], depth_limit=limits["depth"], breadth=limits["breadth"], current_depth=0,
+                    decider_client=budgeted_client(client, budget, folder / "calls", "decider"), decider_model=configuration["model"],
+                    explorer_client=budgeted_client(client, budget, folder / "calls", "explorer"), explorer_model=configuration["model"],
+                    device=device, device_type="Android", use_qwen3=True, allow_hierarchy_text_decider=True,
+                    data_dir=str(folder), actions=[], reacts=[], step_counter=step_counter, path_counter=path_counter,
+                    partial_path_counter=partial_counter, page_counter=[1], steps_dir=str(folder / "steps"),
+                    paths_dir=str(folder / "paths"), partial_paths_dir=str(folder / "partial_paths"),
+                    enable_ui_semantic_collect=False, ui_pages_dir=str(folder / "ui_pages"), page_registry={},
+                    collect_queue=None, queue_lock=None, index_lock=None, index_path=None, ui_collect_async=False,
+                    ui_collect_queue_size=1, runtime=runtime, collect_number=0,
+                )
+            record["status"] = "collector_returned"
+        except PilotBudgetExceeded as error:
+            record.update(status="budget_exhausted", termination_reason=str(error))
+        except Exception as error:
+            LOG.exception("Collector failed in %s", episode["episode_id"])
+            record.update(status="collector_error", error_type=type(error).__name__, error=str(error))
+        finally:
+            write_json(folder / "metrics.json", metrics.snapshot())
+            record.update(model_calls=budget.model_calls, physical_action_attempts=budget.actions,
+                          observed_action_records=device.action_count, complete_paths=path_counter[0], partial_paths=partial_counter[0])
+        try:
+            record["oracle_success"] = float(task.is_successful(env))
+        except Exception as error:
+            record["oracle_error"] = type(error).__name__
+    except Exception as error:
+        LOG.exception("Task lifecycle failed in %s", episode["episode_id"])
+        record.update(status="initialization_error", error_type=type(error).__name__, error=str(error))
+    finally:
+        if initialized:
+            try:
+                task.tear_down(env)
+                record["teardown"] = "completed"
+            except Exception as error:
+                record["teardown"] = "failed"
+                record["teardown_error"] = type(error).__name__
+        record["elapsed_seconds"] = time.perf_counter() - started
+        write_json(record_path, record)
+    return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--prepare", action="store_true")
+    parser.add_argument("--sdk", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--smoke-proof", type=Path)
+    parser.add_argument("--warmup", action="store_true")
+    args = parser.parse_args()
+    from collect.androidworld_compat import load_pilot_env, prepare_local_androidworld
+
+    prepare_local_androidworld()
+    if args.prepare:
+        prepare(args.manifest)
+        print("Frozen twenty-episode pilot manifest created")
+        return
+    if not args.sdk or not args.output or not args.smoke_proof:
+        parser.error("Execution requires sdk, output and smoke-proof")
+    proof = json.loads(args.smoke_proof.read_text(encoding="utf-8"))
+    repeated = proof.get("continuous_reset_readiness_checks", [])
+    if (proof["status"] != "all_three_task_oracle_and_reset_checks_passed"
+            or proof.get("observation_backend") != "upstream_UIAUTOMATOR_with_uiautomator2_fresh_xml"
+            or len(repeated) != 6 or any(item.get("initial_oracle") != 0 for item in repeated)):
+        raise RuntimeError("Required real environment smoke checks have not passed")
+    if args.output.exists():
+        raise FileExistsError("Preserve original collection attempts")
+    args.output.mkdir(parents=True)
+    configuration = json.loads(args.manifest.read_text(encoding="utf-8"))
+    repository = Path(__file__).resolve().parents[1]
+    source_files = sorted({*repository.joinpath("auto_explore/src").rglob("*.py"),
+                           *repository.joinpath("utils").rglob("*.py"),
+                           *repository.joinpath("collect").glob("*androidworld*.py"),
+                           repository / "collect/serve_local_teacher.py"})
+    write_json(args.output / "input_binding.json", {"manifest_sha256": file_hash(args.manifest), "smoke_proof_sha256": file_hash(args.smoke_proof),
+                                                   "runner_sha256": file_hash(__file__), "warmup": args.warmup,
+                                                   "source_sha256": {str(path.relative_to(repository)).replace("\\", "/"): file_hash(path)
+                                                                     for path in source_files}})
+    from android_world.env import env_launcher
+    from openai import DefaultHttpxClient, OpenAI
+
+    upstream = Path(env_launcher.__file__).resolve().parents[2]
+    revision = subprocess.check_output(["git", "-C", str(upstream), "rev-parse", "HEAD"], text=True).strip()
+    if revision != configuration["androidworld_revision"]:
+        raise RuntimeError("AndroidWorld source revision differs from frozen manifest")
+    env = load_pilot_env(args.sdk / "platform-tools/adb.exe")
+    client = OpenAI(base_url="http://127.0.0.1:8126/v1", api_key="local", max_retries=0, timeout=180,
+                    http_client=DefaultHttpxClient(trust_env=False))
+    episodes = configuration["episodes"]
+    if args.warmup:
+        episodes = [{"episode_id": "warmup_clock", "task": "ClockStopWatchRunning", "parameters": {}, "app": "clock", "seed": 7}]
+    records = []
+    for episode in episodes:
+        LOG.info("Starting %s task=%s", episode["episode_id"], episode["task"])
+        records.append(collect_episode(env, episode, args.output / episode["episode_id"], client, args.sdk, configuration))
+        write_json(args.output / "progress.json", {"attempted": len(records), "planned": len(episodes), "records": records})
+        print(json.dumps({"episode_id": episode["episode_id"], "status": records[-1]["status"],
+                          "oracle_success": records[-1]["oracle_success"], "actions": records[-1].get("observed_action_records", 0)}), flush=True)
+        if records[-1].get("teardown") == "failed":
+            raise RuntimeError("Task teardown failed; stop before contaminating the next episode")
+    write_json(args.output / "completed.json", {"status": "all_planned_attempts_terminal", "attempts": len(records), "warmup": args.warmup,
+                                               "note": "Not all attempts necessarily produced useful data or achieved the hidden task goal."})
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    main()

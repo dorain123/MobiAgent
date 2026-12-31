@@ -278,6 +278,8 @@ def _extract_candidate_target_key(task: str) -> str:
     if not task_text:
         return ""
     quote_match = re.search(r"[\"\u201c\u201d\u300c\u300d]([^\"\u201c\u201d\u300c\u300d]+)[\"\u201c\u201d\u300c\u300d]", task_text)
+    if quote_match is None:
+        quote_match = re.search(r"(?<![A-Za-z0-9])'([^'\r\n]+)'(?![A-Za-z0-9])", task_text)
     if quote_match:
         return _normalize_candidate_target(quote_match.group(1))
     target_patterns = (
