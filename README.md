@@ -6,6 +6,8 @@ The four-condition matrix, fixed label-permutation diagnostic and official human
 
 ## Run the code
 
+The AndroidWorld local pilot is complete: 20 baseline attempts and three six-instance diagnostics. It uses the original Qwen2.5-VL-3B-Instruct model for exploration, decisions and grounding, with no new training. See the [pilot results and limitations](research/acl/ANDROIDWORLD_PILOT_RESULTS_v1.md) and [Windows runbook](research/acl/ANDROIDWORLD_PILOT_RUNBOOK.md). Free exploration produced limited candidates and no final task-oracle successes; these are not task-conditioned benchmark scores or evidence of transfer gains. Raw pilot data and local environment files are excluded.
+
 Use Python3.10+ and a separate environment for the pinned GPU experiment stack. The observed training versions are in `research/acl/requirements-experiments.txt` and `research/acl/evidence/runtime_versions.json`. CPU development dependencies are recorded separately in `research/acl/requirements-development-observed.txt`; that inventory describes an existing environment, not a freshly rebuilt lockfile. Do not mix its Pillow/NumPy versions into the training environment. Real device collection additionally needs the relevant Android/Harmony driver and configured ADB connection.
 
 From this branch's root in PowerShell:

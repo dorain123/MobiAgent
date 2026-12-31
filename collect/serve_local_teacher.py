@@ -38,11 +38,15 @@ def main():
         args.model, revision=args.revision, local_files_only=True, torch_dtype=torch.bfloat16,
         attn_implementation="sdpa", low_cpu_mem_usage=True,
     ).to("cuda").eval()
+    from collect.grounding_dataset import file_hash
+    from collect import grounding_experiment
     lock = threading.Lock()
     counter = 0
     configuration = {"model_id": "autosearch-local-qwen3b", "source_model": "Qwen/Qwen2.5-VL-3B-Instruct",
                      "revision": args.revision, "seed": 42, "precision": "bfloat16", "max_pixels": 301056,
-                     "maximum_output_tokens": args.max_new_tokens, "paid_provider": False}
+                     "maximum_output_tokens": args.max_new_tokens, "paid_provider": False,
+                     "native_grounding_supported": True,
+                     "grounding_recipe_sha256": file_hash(grounding_experiment.__file__)}
     (args.output / "configuration.json").write_text(json.dumps(configuration, indent=2) + "\n", encoding="utf-8")
 
     class Handler(BaseHTTPRequestHandler):
@@ -103,8 +107,19 @@ def main():
                     prefix = args.output / f"request_{counter:06d}"
                     prefix.with_suffix(".json").write_text(json.dumps(request, ensure_ascii=False) + "\n", encoding="utf-8")
                     started = time.perf_counter()
-                    text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-                    inputs = processor(text=[text], images=images or None, return_tensors="pt").to("cuda")
+                    grounding = None
+                    if request.get("grounding") is not None:
+                        from collect.androidworld_native_grounder import prepare_native_grounding_inputs
+
+                        if len(images) != 1 or not isinstance(request["grounding"], dict):
+                            raise ValueError("native_grounding_requires_one_image")
+                        inputs, grounding = prepare_native_grounding_inputs(
+                            processor, images[0], request["grounding"].get("instruction"), prefix.with_suffix(".grounding_source.png"))
+                        prefix.with_suffix(".prepared.json").write_text(json.dumps(grounding, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                        inputs = inputs.to("cuda")
+                    else:
+                        text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+                        inputs = processor(text=[text], images=images or None, return_tensors="pt").to("cuda")
                     cap = min(int(request.get("max_tokens") or args.max_new_tokens), args.max_new_tokens)
                     temperature = float(request.get("temperature", 0))
                     options = {"max_new_tokens": cap, "do_sample": temperature > 0}
@@ -120,6 +135,8 @@ def main():
                               "finish_reason": "length" if len(answer_tokens) >= cap else "stop"}],
                               "usage": {"prompt_tokens": inputs["input_ids"].shape[1], "completion_tokens": len(answer_tokens),
                                         "total_tokens": tokens.shape[1]}}
+                    if grounding is not None:
+                        result["grounding"] = grounding
                     prefix.with_suffix(".response.json").write_text(json.dumps({"response": result, "elapsed_seconds": time.perf_counter() - started,
                                                                                "actual_max_new_tokens": cap}, ensure_ascii=False) + "\n", encoding="utf-8")
                     self.send(200, result)

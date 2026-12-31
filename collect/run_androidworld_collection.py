@@ -1,6 +1,7 @@
 """Run a frozen, bounded AutoSearch exploration pilot in AndroidWorld."""
 
 import argparse
+import base64
 import hashlib
 import json
 import logging
@@ -17,7 +18,13 @@ LOG = logging.getLogger(__name__)
 BBOX_CONTRACT = "normalized_bbox4_explicit_example_and_actual_validator_action_whitelist"
 
 
-def pilot_decider_prompt(coordinate_contract=None):
+def pilot_decider_prompt(coordinate_contract=None, native_grounder=False):
+    if native_grounder:
+        from collect.androidworld_native_grounder import semantic_decider_prompt
+
+        if coordinate_contract != POINT_CONTRACT:
+            raise ValueError("Native Grounder requires the observed-UI point interface")
+        return semantic_decider_prompt()
     if coordinate_contract == POINT_CONTRACT:
         return point_decider_prompt()
     if coordinate_contract not in {None, BBOX_CONTRACT}:
@@ -54,9 +61,10 @@ def task_types():
     return {item.__name__: item for item in [clock.ClockStopWatchRunning, contacts.ContactsAddContact, markor.MarkorCreateNote]}
 
 
-def prepare(path, profile_dir=None, point_interface=False):
+def prepare(path, profile_dir=None, point_interface=False, native_grounder=False):
     if path.exists():
         raise FileExistsError("Frozen episode manifest already exists")
+    point_interface = point_interface or native_grounder
     names = ["ClockStopWatchRunning"] * 4 + ["ContactsAddContact"] * 8 + ["MarkorCreateNote"] * 8
     random.Random(20261231).shuffle(names)
     registry = task_types()
@@ -75,7 +83,9 @@ def prepare(path, profile_dir=None, point_interface=False):
                          "hidden_task_goal": registry[name](dict(parameters)).goal})
     write_json(path, {"status": "frozen_technical_pilot_not_final_evaluation", "androidworld_revision": "2482603679e6e0f021b71885a39cd22fb4676550",
                      "mode": "A_free_exploration_task_goal_not_given_to_collector", "episodes": episodes,
-                     "protocol_revision": 4 if point_interface else (3 if profiles else 2), "app_profiles": profiles,
+                     "protocol_revision": 5 if native_grounder else (4 if point_interface else (3 if profiles else 2)), "app_profiles": profiles,
+                     "native_grounder": native_grounder,
+                     "grounding_recipe_sha256": file_hash(Path(__file__).parent / "grounding_experiment.py") if native_grounder else None,
                      "observation_backend": "upstream_UIAUTOMATOR_with_uiautomator2_fresh_xml",
                      "budget": {"depth": 2, "breadth": 2, "seconds": 240, "model_calls": 16, "physical_actions": 16},
                      "model": "autosearch-local-qwen3b", "decider_coordinate_contract": POINT_CONTRACT if point_interface else BBOX_CONTRACT,
@@ -84,22 +94,28 @@ def prepare(path, profile_dir=None, point_interface=False):
                                 "Pilot observations must not enter future final evaluation splits."]})
 
 
-def budgeted_client(client, budget, folder, role, *, coordinate_contract=None, device=None):
+def budgeted_client(client, budget, folder, role, *, coordinate_contract=None, device=None, native_grounder=False, parent_call_index=None):
+    from auto_explore.adapters.androidworld import PilotBudgetExceeded
+
     def create(**kwargs):
         budget.take_model_call()
+        call_index = budget.model_calls
         if role == "decider":
             kwargs["messages"] = [dict(item) for item in kwargs["messages"]]
-            kwargs["messages"][0]["content"] = pilot_decider_prompt(coordinate_contract)
+            kwargs["messages"][0]["content"] = pilot_decider_prompt(coordinate_contract, native_grounder)
         kwargs["max_tokens"] = min(kwargs.get("max_tokens", 1024), 1024)
-        record = {"call_index": budget.model_calls, "role": role, "status": "pending", "requested_max_tokens": kwargs["max_tokens"],
-                  "started_unix_ns": time.time_ns(), "coordinate_contract": coordinate_contract}
-        path = folder / f"model_call_{budget.model_calls:03d}.json"
+        record = {"call_index": call_index, "role": role, "status": "pending", "requested_max_tokens": kwargs["max_tokens"],
+                  "started_unix_ns": time.time_ns(), "coordinate_contract": coordinate_contract,
+                  "native_grounder": native_grounder, "parent_call_index": parent_call_index}
+        path = folder / f"model_call_{call_index:03d}.json"
         write_json(path, record)
         started = time.perf_counter()
         try:
             response = client.chat.completions.create(**kwargs)
             record.update(status="completed", server_request_id=response.id,
                           finish_reason=response.choices[0].finish_reason, model_response_received=True)
+            if role == "grounder":
+                record["grounding"] = getattr(response, "grounding", None)
             if role == "decider" and coordinate_contract == POINT_CONTRACT:
                 from auto_explore.adapters.device import robust_json_loads
                 from collect.androidworld_point_adapter import canonicalize_point_action
@@ -108,12 +124,44 @@ def budgeted_client(client, budget, folder, role, *, coordinate_contract=None, d
                 if device is None:
                     raise ValueError("Point interface requires an observed device")
                 body = robust_json_loads(response.choices[0].message.content)
+                if native_grounder and isinstance(body, dict) and body.get("action") in {"click", "click_input"}:
+                    from collect.androidworld_native_grounder import native_grounder_point, semantic_click_target
+
+                    target = semantic_click_target(body)
+                    frames = folder / "grounder_frames"
+                    frames.mkdir(exist_ok=True)
+                    frame = frames / f"model_call_{call_index:03d}.png"
+                    record["grounder_capture_started_unix_ns"] = time.time_ns()
+                    device.screenshot(str(frame))
+                    record["grounder_capture_finished_unix_ns"] = time.time_ns()
+                    record["grounder_frame_sha256"] = file_hash(frame)
+                    record["grounder_frame_file"] = str(frame.relative_to(folder)).replace("\\", "/")
+                    child_index = budget.model_calls + 1
+                    record["requested_grounder_call_index"] = child_index
+                    grounder = budgeted_client(client, budget, folder, "grounder", parent_call_index=call_index)
+                    grounded = grounder.chat.completions.create(
+                        model=kwargs["model"], temperature=0, max_tokens=96,
+                        messages=[{"role": "user", "content": [
+                            {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(frame.read_bytes()).decode("ascii")}},
+                            {"type": "text", "text": target}]}],
+                        extra_body={"grounding": {"instruction": target}})
+                    record.update(grounder_call_index=child_index, grounder_server_request_id=grounded.id,
+                                  elapsed_includes_nested_grounder=True)
+                    point, native_evidence = native_grounder_point(grounded)
+                    record["native_grounder_evidence"] = native_evidence
+                    parameters = dict(body["parameters"])
+                    ignored = [key for key in ["point", "coordinate", "bbox", "bbox_2d"] if key in parameters]
+                    for key in ignored:
+                        parameters.pop(key)
+                    parameters["point"] = point
+                    body = {**body, "parameters": parameters}
+                    record.update(coordinate_origin="native_grounder", decider_coordinate_fields_ignored=ignored)
                 hierarchy = ""
                 if isinstance(body, dict) and body.get("action") in {"click", "click_input"}:
                     hierarchy = device.dump_hierarchy()
                     evidence_dir = folder / "point_evidence"
                     evidence_dir.mkdir(exist_ok=True)
-                    hierarchy_path = evidence_dir / f"model_call_{budget.model_calls:03d}.xml"
+                    hierarchy_path = evidence_dir / f"model_call_{call_index:03d}.xml"
                     hierarchy_path.write_bytes(hierarchy.encode("utf-8"))
                     record["point_hierarchy_file"] = str(hierarchy_path.relative_to(folder)).replace("\\", "/")
                     record["point_hierarchy_sha256"] = file_hash(hierarchy_path)
@@ -128,6 +176,9 @@ def budgeted_client(client, budget, folder, role, *, coordinate_contract=None, d
                               normalized_response_sha256=file_hash(normalized_path))
                 response.choices[0].message.content = json.dumps(normalized, ensure_ascii=False)
             return response
+        except PilotBudgetExceeded:
+            record.update(status="budget_exhausted", point_adapter_status="budget_exhausted")
+            raise
         except Exception as error:
             record.update(status="failed", error_type=type(error).__name__)
             if record.get("point_adapter_status") == "started":
@@ -192,7 +243,8 @@ def collect_episode(env, episode, folder, client, sdk, configuration):
                 explore_dfs(
                     app_name=episode["app"], depth_limit=limits["depth"], breadth=limits["breadth"], current_depth=0,
                     decider_client=budgeted_client(client, budget, folder / "calls", "decider",
-                                                  coordinate_contract=configuration.get("decider_coordinate_contract"), device=device), decider_model=configuration["model"],
+                                                  coordinate_contract=configuration.get("decider_coordinate_contract"), device=device,
+                                                  native_grounder=configuration.get("native_grounder", False)), decider_model=configuration["model"],
                     explorer_client=budgeted_client(client, budget, folder / "calls", "explorer"), explorer_model=configuration["model"],
                     device=device, device_type="Android", use_qwen3=True, allow_hierarchy_text_decider=True,
                     data_dir=str(folder), actions=[], reacts=[], step_counter=step_counter, path_counter=path_counter,
@@ -239,18 +291,19 @@ def main():
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--profile-dir", type=Path, help="Embed generic app profiles when preparing a new manifest")
     parser.add_argument("--point-interface", action="store_true", help="Prepare the explicit point/UI-bounds coordinate contract")
+    parser.add_argument("--native-grounder", action="store_true", help="Use a separate local native-pixel Grounder for semantic clicks")
     parser.add_argument("--sdk", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--smoke-proof", type=Path)
     parser.add_argument("--warmup", action="store_true")
     args = parser.parse_args()
-    if (args.profile_dir or args.point_interface) and not args.prepare:
+    if (args.profile_dir or args.point_interface or args.native_grounder) and not args.prepare:
         parser.error("Profile and coordinate options are only valid with --prepare; execution uses the frozen manifest")
     from collect.androidworld_compat import load_pilot_env, prepare_local_androidworld
 
     prepare_local_androidworld()
     if args.prepare:
-        prepare(args.manifest, profile_dir=args.profile_dir, point_interface=args.point_interface)
+        prepare(args.manifest, profile_dir=args.profile_dir, point_interface=args.point_interface, native_grounder=args.native_grounder)
         print("Frozen twenty-episode pilot manifest created")
         return
     if not args.sdk or not args.output or not args.smoke_proof:
@@ -267,11 +320,16 @@ def main():
     configuration = json.loads(args.manifest.read_text(encoding="utf-8"))
     if configuration.get("decider_coordinate_contract") not in {None, BBOX_CONTRACT, POINT_CONTRACT}:
         raise RuntimeError("Unsupported frozen decider coordinate contract")
+    if not isinstance(configuration.get("native_grounder", False), bool):
+        raise RuntimeError("native_grounder must be a boolean")
     repository = Path(__file__).resolve().parents[1]
     source_files = sorted({*repository.joinpath("auto_explore/src").rglob("*.py"),
                            *repository.joinpath("utils").rglob("*.py"),
+                           *repository.joinpath("prompts").rglob("*.py"),
+                           *repository.joinpath("auto_explore/prompts").rglob("*.md"),
                            *repository.joinpath("collect").glob("*androidworld*.py"),
-                           repository / "collect/serve_local_teacher.py"})
+                           repository / "collect/serve_local_teacher.py", repository / "collect/grounding_experiment.py",
+                           repository / "collect/grounding_dataset.py"})
     write_json(args.output / "input_binding.json", {"manifest_sha256": file_hash(args.manifest), "smoke_proof_sha256": file_hash(args.smoke_proof),
                                                    "runner_sha256": file_hash(__file__), "warmup": args.warmup,
                                                    "source_sha256": {str(path.relative_to(repository)).replace("\\", "/"): file_hash(path)
@@ -284,8 +342,15 @@ def main():
     if revision != configuration["androidworld_revision"]:
         raise RuntimeError("AndroidWorld source revision differs from frozen manifest")
     env = load_pilot_env(args.sdk / "platform-tools/adb.exe")
-    client = OpenAI(base_url="http://127.0.0.1:8126/v1", api_key="local", max_retries=0, timeout=180,
-                    http_client=DefaultHttpxClient(trust_env=False))
+    transport = DefaultHttpxClient(trust_env=False)
+    client = OpenAI(base_url="http://127.0.0.1:8126/v1", api_key="local", max_retries=0, timeout=180, http_client=transport)
+    if configuration.get("native_grounder"):
+        health = transport.get("http://127.0.0.1:8126/health", timeout=10)
+        health.raise_for_status()
+        capabilities = health.json()
+        if (not capabilities.get("native_grounding_supported")
+                or capabilities.get("grounding_recipe_sha256") != configuration.get("grounding_recipe_sha256")):
+            raise RuntimeError("Local teacher lacks the required frozen native grounding recipe")
     episodes = configuration["episodes"]
     if args.warmup:
         episodes = [{"episode_id": "warmup_clock", "task": "ClockStopWatchRunning", "parameters": {}, "app": "clock", "seed": 7}]

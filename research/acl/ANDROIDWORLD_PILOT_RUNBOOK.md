@@ -1,13 +1,13 @@
 # AndroidWorld 本机技术 pilot
 
-20次基线已完成，见[实际结果](ANDROIDWORLD_PILOT_BASELINE_v1.md)；额外诊断另行记录。此pilot不训练模型，不进入以后最终测试集。模式A复用AutoSearch自由探索，隐藏任务goal不提供给collector，因此task oracle只能报告偶然达成率，不能当成任务条件策略成功率。
+20次基线与18次固定子集诊断已完成，见[完整结果](ANDROIDWORLD_PILOT_RESULTS_v1.md)及[历史基线](ANDROIDWORLD_PILOT_BASELINE_v1.md)。此pilot不训练模型，不进入以后最终测试集。模式A复用AutoSearch自由探索，隐藏任务goal不提供给collector，因此task oracle只能报告偶然达成率，不能当成任务条件策略成功率。
 
 ## 已建立的隔离范围
 
 - 外部工作目录：`D:/cdl/aw_pilot_v1/`，源码固定到`2482603679e6e0f021b71885a39cd22fb4676550`。
 - 独立Python：`D:/cdl/aw_pilot_v1/env/python.exe`，3.11.18。安装上游requirements和editable源码；没有改现有finetun环境。实际依赖清单在该目录`requirements_observed_001.txt`。
 - 专用AVD：`AutoSearchAndroidWorldAPI33`，serial `emulator-5584`，console5584/gRPC8556，1080×2400；脚本拒绝其他AVD。
-- 本地teacher：Qwen2.5-VL-3B固定revision，BF16/301056 pixels，监听`127.0.0.1:8126`。两份权重已重新核SHA；OpenAI兼容文本和图像请求都实际返回。所有请求/响应在`teacher_002/`，不调用付费provider。
+- 本地teacher：Qwen/Qwen2.5-VL-3B-Instruct，revision `66285546d2b821cf421d4f5eb2576359d3770cd3`，BF16/301056 pixels，监听`127.0.0.1:8126`。两份权重已重新核SHA；各版本请求/响应分别在teacher_004至teacher_008等目录保留，不调用付费provider。最后一轮使用teacher_008，同一基础模型承担三个角色，没有加载LoRA。
 - 临时进程级防休眠不请求显示器常亮、不改电源计划；任务结束创建本工作目录的`stop_power_lease`并核实helper退出/receipt released。
 
 ## 当前已定位并修正的问题
@@ -100,4 +100,52 @@ conda run --no-capture-output -n finetun python -m collect.serve_local_teacher `
 
 ## 已执行的检查
 
-独立环境中的现有collector159测试通过。新增窄测试当前21项通过，覆盖临时APK跨进程可读与清理、环境转储遮蔽、设备归属/坐标、方向/预算、失败留证、目标应用就绪及超时留证、重复prefix/controller done、失败路径中单步证据保留、英文单引号目标、显式activity、onboarding失败不存快照/通知拒绝策略、官方UIAUTOMATOR后端、动画页面不读旧XML及镜像类型保护。原训练/统计冻结文件未修改。这些测试不替代真实AndroidWorld连接、采集或语义人评。
+独立环境中的现有collector159测试通过。最终新增窄测试43项通过，覆盖临时APK跨进程读取、环境日志遮蔽、设备归属/预算、失败留证、App就绪/重置、失败路径单步保留、目标引号、Contacts准备、实时UI树、镜像保护、profile不泄露goal、严格点坐标/UI框、原生像素尺寸、冲突坐标拒绝、嵌套Grounder共享预算和溯源。原训练/统计冻结文件未修改。这些测试不替代真实AndroidWorld连接、采集或语义人评。
+
+## 最新独立Grounder入口
+
+前文命令保留四坐标基线入口。最新接口需要在准备新manifest时显式开启，profile内容与接口版本会冻结进manifest；不要修改已经运行的清单或复用输出目录。下面生成完整20实例清单，实际本轮最新诊断只运行固定6实例子集；再次运行完整20次属于下一轮实验。
+
+```powershell
+# 在collector终端执行，teacher必须先在另一个终端以前文runtime设置启动。
+$env:PYTHONPATH = "$PWD/auto_explore/src;$PWD"
+& $pilotPython -m collect.run_androidworld_collection `
+  --manifest "$pilotRoot/native_new_manifest.json" --prepare `
+  --profile-dir "$PWD/auto_explore/profiles/androidworld" --native-grounder
+& $pilotPython -m collect.run_androidworld_collection `
+  --manifest "$pilotRoot/native_new_manifest.json" --sdk $sdkRoot `
+  --smoke-proof "$pilotRoot/smoke_new_attempt/report.json" `
+  --output "$pilotRoot/native_new_attempt"
+& $pilotPython -m collect.androidworld_grounding `
+  --manifest "$pilotRoot/native_new_manifest.json" `
+  --episodes "$pilotRoot/native_new_attempt" --output "$pilotRoot/native_new_quality"
+python -m unittest discover -s research/acl/tests -p 'test_androidworld*.py'
+```
+
+teacher的health须声明native_grounding_supported，recipe SHA须与冻结grounding_experiment.py一致。语义Decider只描述目标，Grounder使用同一3B原始权重和既有make_inputs的原生像素协议。请求显式记录模型输入尺寸，再转为设备坐标；缺目标、越界或冲突坐标直接拒绝，不能猜比例或补字段。独立Grounder也占共享16次调用预算，所以各版调用分配不同。
+
+Windows依赖锁在androidworld_pilot_windows_requirements.txt，仅覆盖本轮AndroidWorld采集环境，源码editable安装需另做。它不是GPU teacher环境锁。teacher依赖本机既有finetun与runtime overlay；未验证从空机器重建完整GPU环境，权重、SDK及本机runtime不随源码分发。
+
+## 保留AVD的再次启动
+
+boot_androidworld_pilot.py仅创建全新AVD，遇到既有profile会拒绝覆盖。已保留的本机AVD可用以下命令启动；先确认5584/8556没有其他进程，且adb devices没有占用emulator-5584。不要杀全局ADB服务或操作个人设备。以下是保留配置的启动方式，不是另一次完整复现实验的证明。
+
+```powershell
+$avdHome = "$pilotRoot/emulator_google_001/android-home"
+$env:ANDROID_AVD_HOME = "$avdHome/avd"
+$env:ANDROID_EMULATOR_HOME = $avdHome
+$env:ANDROID_USER_HOME = $avdHome
+$env:ANDROID_HOME = $sdkRoot
+$env:ANDROID_SDK_ROOT = $sdkRoot
+$env:TEMP = "$avdHome/tmp"
+$env:TMP = $env:TEMP
+Start-Process -FilePath "$sdkRoot/emulator/emulator.exe" -WindowStyle Hidden `
+  -ArgumentList @('-avd','AutoSearchAndroidWorldAPI33','-port','5584','-grpc','8556',
+    '-no-window','-no-audio','-no-snapshot','-no-boot-anim','-no-metrics','-gpu','swiftshader')
+& "$sdkRoot/platform-tools/adb.exe" -s emulator-5584 emu avd name
+& "$sdkRoot/platform-tools/adb.exe" -s emulator-5584 shell getprop sys.boot_completed
+```
+
+仅当AVD名称完全匹配且boot_completed为1时继续；重新跑不带--setup的smoke取得新的证明，沿用既有Contacts准备状态。重新建AVD才使用--setup及--repair-contacts-setup。工作结束可在核实身份后停止本轮teacher和专用AVD，保留磁盘数据，并释放临时防休眠请求。
+
+本轮交付时已核身份后停止teacher_008和专用AVD，8126不再监听，临时防休眠receipt为released；磁盘数据保留。teacher由操作者在采集完成后显式终止，外层服务wrapper因此返回非零退出，不是episode或模型请求失败。没有改持久电源配置。下一次采集需分别启动保留的AVD、teacher并重新取得smoke证明。
