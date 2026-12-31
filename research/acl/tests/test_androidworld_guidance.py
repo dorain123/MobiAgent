@@ -17,6 +17,19 @@ TEMPLATE = 'GUIDANCE_ONLY\n' + '\n'.join('{' + field + '}' for field in FIELDS)
 
 
 class GuidanceTests(unittest.TestCase):
+    def test_frontier_evidence_is_opt_in_without_changing_the_policy(self):
+        from collect.run_androidworld_collection import frozen_explorer_template
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            prepare(root / 'old.json')
+            prepare(root / 'new.json', record_frontiers=True)
+            old = json.loads((root / 'old.json').read_bytes())
+            new = json.loads((root / 'new.json').read_bytes())
+        self.assertIs(new.pop('record_frontiers'), True)
+        self.assertEqual(old, new)
+        with self.assertRaises(ValueError):
+            frozen_explorer_template({**old, 'record_frontiers': "false"})
+
     def render(self):
         return prompting.build_explorer_prompt(1, 2, '', [{'source_task': 'Open form', 'type': 'click'}])
 

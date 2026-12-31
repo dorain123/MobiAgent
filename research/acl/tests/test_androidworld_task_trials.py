@@ -1,0 +1,54 @@
+"""Separate task trials from free exploration and keep all attempted goals."""
+
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from collect.run_androidworld_task_trials import build_design, check_calibration, summarize
+
+
+class TaskTrialTests(unittest.TestCase):
+    def test_two_clock_policies_get_identical_goals_without_calibration_leakage(self):
+        design = build_design([])
+        pairs = design["transfer"]
+        self.assertEqual(len(pairs), 12)
+        for offset in range(0, len(pairs), 2):
+            first, second = pairs[offset:offset+2]
+            self.assertEqual(first["goal"], second["goal"])
+            self.assertEqual(first["params"], second["params"])
+            self.assertEqual({first["mode"], second["mode"]}, {"script", "model"})
+            self.assertNotEqual(first["goal"], design["calibration"][0]["goal"])
+        self.assertEqual(len({item["goal"] for item in pairs}), 6)
+        self.assertNotEqual(pairs[0]["mode"], pairs[2]["mode"])
+
+    def test_discovery_counts_unsupported_sources_as_errors_not_silent_drops(self):
+        with self.assertRaises(ValueError):
+            build_design([{"app": "clock", "label": "Reset"}])
+        with self.assertRaises(ValueError):
+            build_design([{"app": "markor", "label": "Files"}] * 2)
+
+    def test_absent_positive_or_missing_reset_blocks_transfer(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "calibration.json"
+            row = {"mode": "script", "initial": 0, "final": 1, "reset": 0,
+                   "status": "returned", "teardown": "completed"}
+            path.write_text(json.dumps([row]), encoding="utf-8")
+            check_calibration(path)
+            for key, value in [("final", 0), ("reset", None), ("initial", 1), ("teardown", "failed")]:
+                path.write_text(json.dumps([{**row, key: value}]), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    check_calibration(path)
+
+    def test_missing_attempts_and_missing_outcomes_differ_from_observed_failures(self):
+        planned = [{"mode": "model", "task": "ClockTimerEntry"}] * 4
+        records = [{**planned[0], "status": "returned", "final": 1},
+                   {**planned[0], "status": "planner_rejected", "final": 0},
+                   {**planned[0], "status": "technical_error", "final": None}]
+        result = summarize(planned, records)["ClockTimerEntry/model"]
+        self.assertEqual((result["planned"], result["attempted"], result["observed"], result["positive"]),
+                         (4, 3, 2, 1))
+
+
+if __name__ == "__main__":
+    unittest.main()

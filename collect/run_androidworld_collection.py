@@ -65,6 +65,8 @@ def task_types():
 def frozen_explorer_template(configuration):
     from auto_explore.core.prompting import validate_explorer_prompt_template
 
+    if not isinstance(configuration.get("record_frontiers", False), bool):
+        raise ValueError("record_frontiers must be a boolean")
     template = configuration.get("explorer_prompt_template")
     if configuration.get("protocol_revision") == 7:
         required = configuration.get("explorer_prompt_required")
@@ -91,7 +93,7 @@ def frozen_explorer_template(configuration):
 
 
 def prepare(path, profile_dir=None, point_interface=False, native_grounder=False, explorer_prompt=None,
-            seed_start=20261231, collection_examples=None, ui_rules=False):
+            seed_start=20261231, collection_examples=None, ui_rules=False, record_frontiers=False):
     if path.exists():
         raise FileExistsError("Frozen episode manifest already exists")
     if type(seed_start) is not int or not 0 <= seed_start <= 2**32 - 21:
@@ -100,6 +102,8 @@ def prepare(path, profile_dir=None, point_interface=False, native_grounder=False
         raise ValueError("Collection examples require an explicit Explorer template")
     if not isinstance(ui_rules, bool):
         raise ValueError("ui_rules must be a boolean")
+    if not isinstance(record_frontiers, bool):
+        raise ValueError("record_frontiers must be a boolean")
     point_interface = point_interface or native_grounder
     names = ["ClockStopWatchRunning"] * 4 + ["ContactsAddContact"] * 8 + ["MarkorCreateNote"] * 8
     random.Random(20261231).shuffle(names)
@@ -134,6 +138,7 @@ def prepare(path, profile_dir=None, point_interface=False, native_grounder=False
                      "mode": "A_free_exploration_task_goal_not_given_to_collector", "episodes": episodes, "seed_start": seed_start,
                      "protocol_revision": 7 if ui_rules else (6 if guidance else (5 if native_grounder else (4 if point_interface else (3 if profiles else 2)))), "app_profiles": profiles,
                      **({"ui_rules": True, "explorer_prompt_required": bool(guidance)} if ui_rules else {}),
+                     **({"record_frontiers": True} if record_frontiers else {}),
                      **guidance,
                      "native_grounder": native_grounder,
                      "grounding_recipe_sha256": file_hash(Path(__file__).parent / "grounding_experiment.py") if native_grounder else None,
@@ -261,6 +266,7 @@ def collect_episode(env, episode, folder, client, sdk, configuration):
     record["app_profile_sha256"] = hashlib.sha256(profile.encode("utf-8")).hexdigest() if profile else None
     record["explorer_prompt_sha256"] = configuration.get("explorer_prompt_sha256")
     record["ui_rules_enabled"] = configuration.get("ui_rules", False)
+    record["record_frontiers"] = configuration.get("record_frontiers", False)
     record_path = folder / "episode.json"
     write_json(record_path, record)
     task = task_types()[episode["task"]](dict(episode["parameters"]))
@@ -283,6 +289,10 @@ def collect_episode(env, episode, folder, client, sdk, configuration):
         budget = PilotBudget(seconds=limits["seconds"], model_calls=limits["model_calls"], actions=limits["physical_actions"])
         device = AndroidWorldDevice(env, adb_path=sdk / "platform-tools/adb.exe", output=folder / "observed_actions",
                                     app_name=episode["app"], budget=budget, ui_rules=configuration.get("ui_rules", False))
+        if configuration.get("record_frontiers") is True:
+            from collect.androidworld_frontier import FrontierRecorder
+
+            device.frontier_recorder = FrontierRecorder(device.output)
         device.wait_for_interactive_state()
         initial = folder / "initial"
         initial.mkdir()
@@ -351,13 +361,14 @@ def main():
     parser.add_argument("--collection-examples", type=Path, help="Append literal development examples to the frozen Explorer template")
     parser.add_argument("--seed-start", type=int, help="Explicit new task-parameter seed offset for manifest preparation")
     parser.add_argument("--ui-rules", action="store_true", help="Freeze the optional pre-execution UI rule policy")
+    parser.add_argument("--record-frontiers", action="store_true", help="Freeze logging of eligible post-filter candidates")
     parser.add_argument("--sdk", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--smoke-proof", type=Path)
     parser.add_argument("--warmup", action="store_true")
     args = parser.parse_args()
     if (args.profile_dir or args.point_interface or args.native_grounder or args.explorer_prompt
-            or args.collection_examples or args.seed_start is not None or args.ui_rules) and not args.prepare:
+            or args.collection_examples or args.seed_start is not None or args.ui_rules or args.record_frontiers) and not args.prepare:
         parser.error("Profile and coordinate options are only valid with --prepare; execution uses the frozen manifest")
     from collect.androidworld_compat import load_pilot_env, prepare_local_androidworld
 
@@ -365,7 +376,8 @@ def main():
     if args.prepare:
         prepare(args.manifest, profile_dir=args.profile_dir, point_interface=args.point_interface, native_grounder=args.native_grounder,
                 explorer_prompt=args.explorer_prompt, collection_examples=args.collection_examples,
-                seed_start=20261231 if args.seed_start is None else args.seed_start, ui_rules=args.ui_rules)
+                seed_start=20261231 if args.seed_start is None else args.seed_start, ui_rules=args.ui_rules,
+                record_frontiers=args.record_frontiers)
         print("Frozen twenty-episode pilot manifest created")
         return
     if not args.sdk or not args.output or not args.smoke_proof:

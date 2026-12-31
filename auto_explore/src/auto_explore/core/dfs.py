@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 import difflib
 import json
 import logging
@@ -973,6 +974,14 @@ def _refill_candidates_to_breadth(
     return filtered
 
 
+def _record_frontier(device, candidates, **context):
+    # Only explicitly instrumented instances opt in. Never trust model-supplied references.
+    recorder = getattr(device, "__dict__", {}).get("frontier_recorder")
+    if recorder is not None:
+        return recorder.record(candidates, **context)
+    return None
+
+
 def _current_screenshot_path(device_type: str) -> str:
     return get_current_screenshot_path(device_type)
 
@@ -1511,6 +1520,10 @@ def explore_dfs(
         path_level_repeat_history=path_level_repeat_history,
         stage="initial",
     )
+    frontier_refs = _record_frontier(
+        device, candidates, app=app_name, stage="initial", depth=current_depth, offset=0,
+        screenshot_b64=screenshot_b64, hierarchy=hierarchy_text, history=action_history,
+    )
     if not candidates:
         _save_partial_trace(
             reason="candidate_not_visible",
@@ -1663,6 +1676,11 @@ def explore_dfs(
                     executed_tasks_by_page=executed_tasks_by_page,
                     path_level_repeat_history=path_level_repeat_history,
                     stage="regenerate",
+                )
+                frontier_refs = _record_frontier(
+                    device, new_candidates, app=app_name, stage="regenerate", depth=current_depth,
+                    offset=cand_idx, screenshot_b64=screenshot_b64, hierarchy=base_hierarchy_text,
+                    history=action_history,
                 )
                 if not new_candidates:
                     _save_partial_trace(
@@ -1828,21 +1846,25 @@ def explore_dfs(
         )
         step_started = time.perf_counter()
         try:
-            step_result = execute_decider_one_step(
-                decider_client=decider_client,
-                decider_model=decider_model,
-                device=device,
-                device_type=device_type,
-                app_name=app_name,
-                step_task=task,
-                use_qwen3=use_qwen3,
-                allow_hierarchy_text_decider=allow_hierarchy_text_decider,
-                output_dir=step_output_dir,
-                step_index=step_idx,
-                runtime=runtime,
-                history=decider_history,
-                enable_sensitive_action_guard=enable_sensitive_action_guard,
-            )
+            decision = getattr(type(device), "decision", None)
+            binding = {"frontier": frontier_refs[cand_idx]} if frontier_refs is not None else {}
+            scope = decision(device, task, history=decider_history, **binding) if decision else nullcontext()
+            with scope:
+                step_result = execute_decider_one_step(
+                    decider_client=decider_client,
+                    decider_model=decider_model,
+                    device=device,
+                    device_type=device_type,
+                    app_name=app_name,
+                    step_task=task,
+                    use_qwen3=use_qwen3,
+                    allow_hierarchy_text_decider=allow_hierarchy_text_decider,
+                    output_dir=step_output_dir,
+                    step_index=step_idx,
+                    runtime=runtime,
+                    history=decider_history,
+                    enable_sensitive_action_guard=enable_sensitive_action_guard,
+                )
 
             action_record = step_result["action_record"]
             profile_goal = str(candidate.get("profile_goal", "")).strip()

@@ -1,5 +1,6 @@
 """Single-device AndroidWorld adapter with durable pre/post action observations."""
 
+from contextlib import contextmanager
 import dataclasses
 import hashlib
 import json
@@ -119,6 +120,28 @@ class AndroidWorldDevice:
                 "elements_sha256": hashlib.sha256(serialized.encode()).hexdigest(),
                 "interior_rgb_max_stddev": interior_stddev, "near_uniform_interior_flag": interior_stddev < .5}
 
+    @contextmanager
+    def decision(self, intent, *, history, checker=None, frontier=None):
+        """Bind all physical attempts for one decision, even when no DFS step survives."""
+        if getattr(self, "_decision", None) is not None:
+            raise RuntimeError("Nested physical decisions are ambiguous")
+        folder = self.output / "decisions"
+        folder.mkdir(exist_ok=True)
+        self._decision_count = getattr(self, "_decision_count", 0) + 1
+        index = self._decision_count
+        data = {"id": index, "app": self.app_name, "intent": intent, "history": list(history),
+                "checker": checker, "created_unix_ns": time.time_ns()}
+        if frontier is not None:
+            data["frontier"] = frontier
+        raw = (json.dumps(data, ensure_ascii=False) + "\n").encode("utf-8")
+        with (folder / f"decision_{index:04d}.json").open("xb") as stream:
+            stream.write(raw)
+        self._decision = {"id": index, "sha256": hashlib.sha256(raw).hexdigest()}
+        try:
+            yield
+        finally:
+            self._decision = None
+
     def _execute(self, action, *, explicit_swipe=None):
         from android_world.env import adb_utils, json_action
 
@@ -129,6 +152,8 @@ class AndroidWorldDevice:
         folder.mkdir()
         record = {"index": self.action_count, "action": action, "status": "pending", "semantic_completion": "unverified",
                   "observation_started_unix_ns": time.time_ns()}
+        if getattr(self, "_decision", None) is not None:
+            record["decision"] = self._decision
         record_path = folder / "action.json"
         record_path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
         started = time.perf_counter()
