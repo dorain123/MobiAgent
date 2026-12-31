@@ -1,6 +1,7 @@
 """Protect device ownership, coordinate meaning, budgets and failed-action evidence."""
 
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -108,6 +109,48 @@ class AndroidWorldAdapterTests(unittest.TestCase):
             path = Path(directory) / "action_0001/action.json"
             self.assertTrue(path.exists(), "Missing frames must not erase attempted actions from the audit")
             self.assertEqual(json.loads(path.read_text())["status"], "failed")
+
+    def test_recorded_element_digest_matches_actual_bytes_on_windows(self):
+        device = self.make_device()
+        state = SimpleNamespace(pixels=np.zeros((24, 12, 3), dtype=np.uint8), ui_elements=[])
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            evidence = device._observe(folder, 'before', state=state)
+            self.assertEqual(evidence['elements_sha256'], hashlib.sha256((folder / 'before_elements.json').read_bytes()).hexdigest())
+
+    def test_optional_rule_blocks_selected_navigation_before_sdk_and_keeps_evidence(self):
+        device = self.make_device()
+        device.budget = PilotBudget()
+        device.action_count = 0
+        device.ui_rules = True
+        device.env.get_state = lambda: SimpleNamespace(pixels=np.zeros((24, 12, 3), dtype=np.uint8), ui_elements=[])
+        device.env.execute_action = mock.Mock()
+        xml = '<hierarchy><node selected="true" enabled="true" clickable="false" bounds="[0,0][10,10]"><node resource-id="demo:id/navigation_bar_item_icon_container"/></node></hierarchy>'
+        device.dump_hierarchy = lambda: xml
+        with tempfile.TemporaryDirectory() as directory:
+            device.output = Path(directory)
+            with self.assertRaisesRegex(RuntimeError, 'already_selected_navigation'):
+                device.click(2, 3)
+            saved = json.loads((device.output / 'action_0001/action.json').read_text())
+            self.assertEqual(saved['status'], 'rejected_by_ui_rule')
+            self.assertFalse(saved['ui_rule']['allowed'])
+            self.assertTrue((device.output / 'action_0001/ui_rule.xml').is_file())
+            self.assertEqual(device.budget.actions, 1, 'Rejected attempts must remain within the finite attempt budget')
+        device.env.execute_action.assert_not_called()
+
+    def test_click_rule_does_not_make_backtracking_depend_on_an_available_ui_tree(self):
+        device = self.make_device()
+        device.budget = None
+        device.action_count = 0
+        device.ui_rules = True
+        device.env.get_state = lambda: SimpleNamespace(pixels=np.zeros((24, 12, 3), dtype=np.uint8), ui_elements=[])
+        device.env.execute_action = mock.Mock()
+        device.dump_hierarchy = mock.Mock(side_effect=RuntimeError('tree unavailable'))
+        with tempfile.TemporaryDirectory() as directory, mock.patch('time.sleep'):
+            device.output = Path(directory)
+            device.keyevent('back')
+        device.env.execute_action.assert_called_once()
+        device.dump_hierarchy.assert_not_called()
 
 
 if __name__ == "__main__":

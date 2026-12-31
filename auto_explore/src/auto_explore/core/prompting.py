@@ -1,4 +1,7 @@
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
+from string import Formatter
 from typing import Any, Dict, List, Optional
 
 from prompts.decider_qwen3_e2e import (
@@ -10,6 +13,33 @@ from prompts.decider_qwen3_e2e import (
 
 PROMPT_ROOT = Path(__file__).resolve().parents[3] / "prompts"
 EXPLORER_PROMPT_TEMPLATE = "explorer_auto_search.md"
+_EXPLORER_TEMPLATE = ContextVar("auto_explore_prompt_template", default=None)
+_EXPLORER_FIELDS = {"profile_text", "breadth", "already_explored_text", "refill_text", "depth",
+                    "profile_coverage_text", "history_text", "repeat_guard_text"}
+
+
+def validate_explorer_prompt_template(template: str) -> None:
+    if not isinstance(template, str) or not template.strip():
+        raise ValueError("Explorer template must be non-empty text")
+    fields = set()
+    for _, field, spec, conversion in Formatter().parse(template):
+        if field is not None:
+            if field not in _EXPLORER_FIELDS or spec or conversion:
+                raise ValueError("Unsupported Explorer template format field")
+            fields.add(field)
+    if fields != _EXPLORER_FIELDS:
+        raise ValueError("Explorer template must preserve all dynamic collection context fields")
+
+
+@contextmanager
+def explorer_prompt_template(template=None):
+    if template is not None:
+        validate_explorer_prompt_template(template)
+    token = _EXPLORER_TEMPLATE.set(template)
+    try:
+        yield
+    finally:
+        _EXPLORER_TEMPLATE.reset(token)
 
 
 def _load_prompt_template(filename: str) -> str:
@@ -128,7 +158,10 @@ def build_explorer_prompt(
 ) -> str:
     """构建通用大模型的候选动作生成提示词。"""
     del hierarchy_text  # Explorer receives hierarchy-derived context through the captured screen and runtime filters.
-    return _load_prompt_template(EXPLORER_PROMPT_TEMPLATE).format(
+    template = _EXPLORER_TEMPLATE.get()
+    if template is None:
+        template = _load_prompt_template(EXPLORER_PROMPT_TEMPLATE)
+    return template.format(
         profile_text=_format_app_profile(app_profile),
         breadth=breadth,
         already_explored_text=_format_already_explored(already_explored),

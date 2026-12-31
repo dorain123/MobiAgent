@@ -42,6 +42,9 @@ def main():
 
     save()
     env = load_pilot_env(adb)
+    # Keep preflight observations consistent with collection after emulator resets.
+    adb_utils.issue_generic_request("shell settings put system pointer_location 0", env.controller)
+    adb_utils.issue_generic_request("shell settings put system show_touches 0", env.controller)
     report["status"] = "connected"
     save()
     if args.setup:
