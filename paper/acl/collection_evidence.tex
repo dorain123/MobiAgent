@@ -48,6 +48,35 @@ but two underlying source directories share 85 images. Excluding all
 validation sources, their shared images and the old training images leaves
 11,004 candidates. We have no independent semantic ratings for this pool.
 
+\paragraph{What can the device records corroborate?}
+After inspecting one path per nonempty directory (83 clicks), we
+defined a screen for the remaining audit. For each reference we
+read the UI tree filed under the same step number. We found all
+91,829 trees, including repeats. The recorded box occurred at the
+point for 16,419 candidates. Independently, 9,526 points fell in
+the unique visible, enabled node whose text or accessibility
+description matched the label after case and whitespace normalization.
+
+We further required one enabled clickable node at the point. This
+node had to be the matching node or its ancestor in the same package.
+The recorded box had to match one of these two boxes. We excluded
+password fields, selected click targets and conflicting evidence
+across references. This retained 5,592 inputs on 5,335 screens.
+The number of normalized labels fell from 4,398 to 607. Of the
+11,004 additional candidates, 1,796 passed. One source directory
+contributed 1,080 of them. The filter changes the training
+distribution and can exclude valid paraphrases and unlabeled icons.
+
+We also exchanged points between all ordered pairs of candidates
+with distinct labels and points on identical images, before
+applying the filter. Across 3,340 pairs on 815 images, the unique
+label box contained the original point 1,536 times and the exchanged
+point three times. Missing or ambiguous labels counted as misses
+for both. Averaging within each image and then across images gives
+45.34\% and 0.04\%, respectively. The hierarchy
+may have helped generate that point in the first place, and the
+archive cannot establish synchronization of the image and UI tree.
+
 \section{Growth under a fixed budget}
 
 We used AndroidWorld \citep{rawles2024} to initialize, observe and reset
@@ -104,6 +133,21 @@ of its 123 actions on clicks. Both pixels and UI elements remained
 unchanged across 43 actions with 7B and 13 with 3B. Such actions
 can still change hidden state. A click-only export misses much of
 what changed with the larger model.
+
+\paragraph{Collection instructions.}
+On six shared development instances, we compared the default
+explorer with a template that prioritizes content over navigation,
+then added worked examples, then a rule to reject clicks on a
+clearly selected navigation tab. Each condition started a fresh
+3B BF16 teacher. The four runs produced 9, 3, 1 and 1 distinct
+candidates, of which 1, 3, 1 and 1 fell outside the navigation
+vocabulary. All 74 explorer responses parsed. The decision module
+accepted 3/7, 11/19, 4/30 and 6/31 responses under the four
+conditions. Of 63 rejected responses, 62 supplied two values for a
+four-coordinate box. We did not reinterpret those values as points.
+The rule rejected none of the seven clicks it inspected. Each
+condition ran once, so differences also reflect sampling and
+device variation.
 
 \section{Does a plausible click have a trace?}
 

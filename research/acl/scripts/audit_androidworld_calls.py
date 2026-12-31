@@ -22,6 +22,19 @@ def response_object(raw):
         message=SimpleNamespace(content=raw["choices"][0]["message"]["content"]))])
 
 
+def rejected_click_shape(body):
+    """Describe the original answer only. A two-item box has no implied coordinate space."""
+    if isinstance(body, dict) and body.get("action") in ("click", "click_input"):
+        parameters = body.get("parameters")
+        if isinstance(parameters, dict):
+            if "bbox" not in parameters:
+                return "missing_bbox"
+            value = parameters["bbox"]
+            if isinstance(value, list) and len(value) == 2:
+                return "two_item_bbox"
+    return "other"
+
+
 def audit(episodes, teacher):
     completed = json.loads((episodes / "completed.json").read_text(encoding="utf-8"))
     progress = json.loads((episodes / "progress.json").read_text(encoding="utf-8"))
@@ -104,13 +117,17 @@ def audit(episodes, teacher):
             sanitize_decider_response(normalized)
             adapters["accepted_normalization_replayed"] += 1
             continue
+        body = None
         try:
             if role == "decider":
-                sanitize_decider_response(robust_json_loads(text))
+                body = robust_json_loads(text)
+                sanitize_decider_response(body)
             else:
                 _parse_explorer_response_content(text, finish_reason=raw["choices"][0]["finish_reason"], attempt=1)
         except (ValueError, TypeError, KeyError, RuntimeError) as error:
             roles[role]["legacy_parser_rejected"] += 1
+            if role == "decider":
+                roles[role]["rejected_" + rejected_click_shape(body)] += 1
             failures.append({"episode": path.parents[1].name, "call": call["call_index"], "error_type": type(error).__name__})
         else:
             roles[role]["legacy_parser_accepted"] += 1
