@@ -10,11 +10,18 @@ import subprocess
 from types import SimpleNamespace
 import time
 
+from collect.androidworld_point_adapter import POINT_CONTRACT, point_decider_prompt
+
 
 LOG = logging.getLogger(__name__)
+BBOX_CONTRACT = "normalized_bbox4_explicit_example_and_actual_validator_action_whitelist"
 
 
-def pilot_decider_prompt():
+def pilot_decider_prompt(coordinate_contract=None):
+    if coordinate_contract == POINT_CONTRACT:
+        return point_decider_prompt()
+    if coordinate_contract not in {None, BBOX_CONTRACT}:
+        raise ValueError("Unknown decider coordinate contract")
     from auto_explore.core.decider import _DECIDER_ALLOWED_ACTIONS
 
     allowed = ", ".join(sorted(_DECIDER_ALLOWED_ACTIONS))
@@ -47,7 +54,7 @@ def task_types():
     return {item.__name__: item for item in [clock.ClockStopWatchRunning, contacts.ContactsAddContact, markor.MarkorCreateNote]}
 
 
-def prepare(path, profile_dir=None):
+def prepare(path, profile_dir=None, point_interface=False):
     if path.exists():
         raise FileExistsError("Frozen episode manifest already exists")
     names = ["ClockStopWatchRunning"] * 4 + ["ContactsAddContact"] * 8 + ["MarkorCreateNote"] * 8
@@ -68,34 +75,65 @@ def prepare(path, profile_dir=None):
                          "hidden_task_goal": registry[name](dict(parameters)).goal})
     write_json(path, {"status": "frozen_technical_pilot_not_final_evaluation", "androidworld_revision": "2482603679e6e0f021b71885a39cd22fb4676550",
                      "mode": "A_free_exploration_task_goal_not_given_to_collector", "episodes": episodes,
-                     "protocol_revision": 3 if profiles else 2, "app_profiles": profiles,
+                     "protocol_revision": 4 if point_interface else (3 if profiles else 2), "app_profiles": profiles,
                      "observation_backend": "upstream_UIAUTOMATOR_with_uiautomator2_fresh_xml",
                      "budget": {"depth": 2, "breadth": 2, "seconds": 240, "model_calls": 16, "physical_actions": 16},
-                     "model": "autosearch-local-qwen3b", "decider_coordinate_contract": "normalized_bbox4_explicit_example_and_actual_validator_action_whitelist",
+                     "model": "autosearch-local-qwen3b", "decider_coordinate_contract": POINT_CONTRACT if point_interface else BBOX_CONTRACT,
                      "limits": ["Four repetitions of the same unparameterized clock goal are collection repeats, not four distinct task goals.",
                                 "Oracle success is incidental for free exploration, not task-conditioned agent performance.",
                                 "Pilot observations must not enter future final evaluation splits."]})
 
 
-def budgeted_client(client, budget, folder, role):
+def budgeted_client(client, budget, folder, role, *, coordinate_contract=None, device=None):
     def create(**kwargs):
         budget.take_model_call()
         if role == "decider":
             kwargs["messages"] = [dict(item) for item in kwargs["messages"]]
-            kwargs["messages"][0]["content"] = pilot_decider_prompt()
+            kwargs["messages"][0]["content"] = pilot_decider_prompt(coordinate_contract)
         kwargs["max_tokens"] = min(kwargs.get("max_tokens", 1024), 1024)
         record = {"call_index": budget.model_calls, "role": role, "status": "pending", "requested_max_tokens": kwargs["max_tokens"],
-                  "started_unix_ns": time.time_ns()}
+                  "started_unix_ns": time.time_ns(), "coordinate_contract": coordinate_contract}
         path = folder / f"model_call_{budget.model_calls:03d}.json"
         write_json(path, record)
         started = time.perf_counter()
         try:
             response = client.chat.completions.create(**kwargs)
             record.update(status="completed", server_request_id=response.id,
-                          finish_reason=response.choices[0].finish_reason)
+                          finish_reason=response.choices[0].finish_reason, model_response_received=True)
+            if role == "decider" and coordinate_contract == POINT_CONTRACT:
+                from auto_explore.adapters.device import robust_json_loads
+                from collect.androidworld_point_adapter import canonicalize_point_action
+
+                record["point_adapter_status"] = "started"
+                if device is None:
+                    raise ValueError("Point interface requires an observed device")
+                body = robust_json_loads(response.choices[0].message.content)
+                hierarchy = ""
+                if isinstance(body, dict) and body.get("action") in {"click", "click_input"}:
+                    hierarchy = device.dump_hierarchy()
+                    evidence_dir = folder / "point_evidence"
+                    evidence_dir.mkdir(exist_ok=True)
+                    hierarchy_path = evidence_dir / f"model_call_{budget.model_calls:03d}.xml"
+                    hierarchy_path.write_bytes(hierarchy.encode("utf-8"))
+                    record["point_hierarchy_file"] = str(hierarchy_path.relative_to(folder)).replace("\\", "/")
+                    record["point_hierarchy_sha256"] = file_hash(hierarchy_path)
+                size = device.window_size()
+                record["point_adapter_image_size"] = list(size)
+                normalized, evidence = canonicalize_point_action(body, hierarchy, size)
+                normalized_dir = folder / "normalized"
+                normalized_dir.mkdir(exist_ok=True)
+                normalized_path = normalized_dir / path.name
+                write_json(normalized_path, normalized)
+                record.update(point_adapter_status="accepted", point_adapter=evidence,
+                              normalized_response_sha256=file_hash(normalized_path))
+                response.choices[0].message.content = json.dumps(normalized, ensure_ascii=False)
             return response
         except Exception as error:
             record.update(status="failed", error_type=type(error).__name__)
+            if record.get("point_adapter_status") == "started":
+                record["point_adapter_status"] = "rejected" if isinstance(error, (ValueError, TypeError)) else "failed"
+                if isinstance(error, ValueError):
+                    record["point_adapter_error"] = str(error)
             raise
         finally:
             record["finished_unix_ns"] = time.time_ns()
@@ -153,7 +191,8 @@ def collect_episode(env, episode, folder, client, sdk, configuration):
             with capture_session(folder), artifact_session():
                 explore_dfs(
                     app_name=episode["app"], depth_limit=limits["depth"], breadth=limits["breadth"], current_depth=0,
-                    decider_client=budgeted_client(client, budget, folder / "calls", "decider"), decider_model=configuration["model"],
+                    decider_client=budgeted_client(client, budget, folder / "calls", "decider",
+                                                  coordinate_contract=configuration.get("decider_coordinate_contract"), device=device), decider_model=configuration["model"],
                     explorer_client=budgeted_client(client, budget, folder / "calls", "explorer"), explorer_model=configuration["model"],
                     device=device, device_type="Android", use_qwen3=True, allow_hierarchy_text_decider=True,
                     data_dir=str(folder), actions=[], reacts=[], step_counter=step_counter, path_counter=path_counter,
@@ -199,18 +238,19 @@ def main():
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--profile-dir", type=Path, help="Embed generic app profiles when preparing a new manifest")
+    parser.add_argument("--point-interface", action="store_true", help="Prepare the explicit point/UI-bounds coordinate contract")
     parser.add_argument("--sdk", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--smoke-proof", type=Path)
     parser.add_argument("--warmup", action="store_true")
     args = parser.parse_args()
-    if args.profile_dir and not args.prepare:
-        parser.error("--profile-dir is only valid with --prepare; execution uses the profiles frozen in the manifest")
+    if (args.profile_dir or args.point_interface) and not args.prepare:
+        parser.error("Profile and coordinate options are only valid with --prepare; execution uses the frozen manifest")
     from collect.androidworld_compat import load_pilot_env, prepare_local_androidworld
 
     prepare_local_androidworld()
     if args.prepare:
-        prepare(args.manifest, profile_dir=args.profile_dir)
+        prepare(args.manifest, profile_dir=args.profile_dir, point_interface=args.point_interface)
         print("Frozen twenty-episode pilot manifest created")
         return
     if not args.sdk or not args.output or not args.smoke_proof:
@@ -225,6 +265,8 @@ def main():
         raise FileExistsError("Preserve original collection attempts")
     args.output.mkdir(parents=True)
     configuration = json.loads(args.manifest.read_text(encoding="utf-8"))
+    if configuration.get("decider_coordinate_contract") not in {None, BBOX_CONTRACT, POINT_CONTRACT}:
+        raise RuntimeError("Unsupported frozen decider coordinate contract")
     repository = Path(__file__).resolve().parents[1]
     source_files = sorted({*repository.joinpath("auto_explore/src").rglob("*.py"),
                            *repository.joinpath("utils").rglob("*.py"),
