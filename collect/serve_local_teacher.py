@@ -21,6 +21,9 @@ def main():
     parser.add_argument("--port", type=int, default=8126)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--max-new-tokens", type=int, default=1024)
+    parser.add_argument("--model-id", default="autosearch-local-qwen3b")
+    parser.add_argument("--source-model", default="Qwen/Qwen2.5-VL-3B-Instruct")
+    parser.add_argument("--quantization", choices=["none", "nf4"], default="none")
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError("Use a fresh service log directory")
@@ -34,17 +37,28 @@ def main():
     torch.set_num_threads(4)
     processor = AutoProcessor.from_pretrained(args.model, revision=args.revision, local_files_only=True,
                                              min_pixels=50176, max_pixels=301056, use_fast=False)
+    load_options = {}
+    if args.quantization == "nf4":
+        from transformers import BitsAndBytesConfig
+        load_options = {"device_map": {"": "cuda:0"}, "quantization_config": BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_use_double_quant=True)}
     model = AutoModelForImageTextToText.from_pretrained(
         args.model, revision=args.revision, local_files_only=True, torch_dtype=torch.bfloat16,
-        attn_implementation="sdpa", low_cpu_mem_usage=True,
-    ).to("cuda").eval()
+        attn_implementation="sdpa", low_cpu_mem_usage=True, **load_options,
+    )
+    if args.quantization == "none":
+        model = model.to("cuda")
+    model.eval()
     from collect.grounding_dataset import file_hash
     from collect import grounding_experiment
     lock = threading.Lock()
     counter = 0
-    configuration = {"model_id": "autosearch-local-qwen3b", "source_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    configuration = {"model_id": args.model_id, "source_model": args.source_model,
                      "revision": args.revision, "seed": 42, "precision": "bfloat16", "max_pixels": 301056,
                      "maximum_output_tokens": args.max_new_tokens, "paid_provider": False,
+                     "quantization": args.quantization,
+                     "double_quantization": args.quantization == "nf4",
                      "native_grounding_supported": True,
                      "grounding_recipe_sha256": file_hash(grounding_experiment.__file__)}
     (args.output / "configuration.json").write_text(json.dumps(configuration, indent=2) + "\n", encoding="utf-8")

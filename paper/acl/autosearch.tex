@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{AutoSearch: Measuring the Yield and Reuse of\\
+Automatically Collected Mobile GUI Supervision}
+\author{Anonymous working draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+One mobile interaction can occur in several saved trajectories.
+Which of these records supply distinct training examples, and how
+does an increase in examples relate to coverage of user actions?
+We present AutoSearch, a mobile interface collector that records a
+local instruction before execution and preserves the evidence needed
+to check the resulting action. We distinguish exploratory clicks,
+repeatable local interactions and benchmark-verified tasks.
+An inventory of 91,829 historical click references yields 17,588
+distinct candidate examples. In a prospective AndroidWorld study,
+both a model that extracts time fields and a fixed parser reach all
+20 new timer goals. Over the last ten goals the model arm contributes
+52 additional image--instruction pairs and no new target groups.
+We train small visual grounding adapters on matched samples from
+these executions. The results show why a collection study needs
+separate measures of data volume, target coverage and learning
+utility. The evidence supports parameterized reuse within a bounded
+interface, with substantial uncertainty about wider transfer.
+\end{abstract}
+
+\section{Introduction}
+
+Consider a mobile agent that opens a contacts application, selects
+the search icon and reaches an empty text field. A screenshot
+paired with \emph{Open Search} can teach an agent where to click.
+A trajectory paired with \emph{Find a contact} requires evidence
+that the search was carried out. Copying the first click into five
+longer paths changes the number of records while preserving the
+same instruction, image and answer.
+
+This distinction matters when a language model both explores an
+interface and describes its actions. A plausible retrospective
+description can agree with the visible outcome even when the agent
+missed the control it originally intended to use. A second issue
+arises after verification. For a timer keypad, the agent can type
+many different durations while using the same ten digit buttons.
+Screen diversity, target diversity and instruction diversity can
+therefore grow at different rates.
+
+We study both issues in AutoSearch. An explorer proposes short
+instructions from the visible interface. A decision module maps an
+instruction to a physical action, and a controller explores siblings
+from a checked parent state. An explicit task mode lets us freeze a
+goal and its acceptance condition before executing a fresh trial.
+We ask three questions.
+
+\begin{enumerate}
+\item How many distinct candidates remain after accounting for
+shared steps and repeated references to the same control?
+\item Can a collector reproduce discovered interactions and satisfy a
+new parameterized task under an external state check?
+\item When a model and a script both succeed, how different is the
+supervision they produce, and how does a trained model perform on
+other interfaces?
+\end{enumerate}
+
+We contribute an executable separation of instruction provenance,
+device evidence and task outcome. We quantify the gaps between
+these measurements using both historical and prospectively logged
+data. Finally, we compare the resulting supervision under equal
+training budgets. A successful collection episode is one unit of
+analysis. A training example and an independently observed outcome
+are two others.
+
+\section{Related Work}
+
+\paragraph{Mobile grounding.}
+SeeClick studies the connection between language and screen
+locations \citep{cheng-etal-2024-seeclick}. AMEX supplies mobile
+annotations at several levels \citep{chai-etal-2025-amex}, and
+AndroidControl supports studies of training scale with human
+demonstrations \citep{li2024androidcontrol}. Our evaluation asks
+whether repeated interactions add new local supervision. A box
+around an enabled control gives a spatial check, while a separate
+test is needed to establish the user's intended outcome.
+
+\paragraph{Automated interaction.}
+GUI-explorer derives goals from the current interface and mines
+transitions for later use \citep{xie-etal-2025-gui}. OS-Genesis
+infers tasks retrospectively from step-level behavior and evaluates
+trajectories with a reward model \citep{sun-etal-2025-os}. Anchor
+expands verified desktop demonstrations at branch points and uses
+state-based checks \citep{wei-etal-2026-anchor}. These approaches
+establish prior work on exploration, task synthesis and verification.
+Our focus is the relationship between the time at which an
+instruction is recorded, the physical action it can be linked to and
+the number of distinct examples that can be attributed to it.
+We retain post-action discoveries as hypotheses and test them in
+new sessions.
+
+\paragraph{Evaluation.}
+AndroidWorld supplies parameterized tasks and programmatic
+state checks \citep{rawles2024}. GUI-Perturbed examines how grounding
+responds to changes in images and instructions
+\citep{wang2026guiperturbeddomainrandomizationreveals}. We keep the
+benchmark outcome separate from grounding accuracy. When comparing
+two collectors, we also compare their actual training inputs. A
+difference between two adapters can otherwise be attributed to a
+planning strategy even when the actions nearly coincide.
+
+\section{The AutoSearch Collector}
+
+\subsection{Two ways to specify an instruction}
+
+In free exploration the input is an application and an interaction
+budget. At a screen the explorer proposes local instructions
+conditioned on the current observation and history. The controller
+filters proposals, executes a bounded depth-first traversal and
+records failures. For instance, a click followed by text entry can
+consume two physical attempts for one language instruction.
+When the controller reaches the depth limit, it records that
+termination reason. The limit supplies no semantic completion
+label. Our training data contain click targets only.
+
+In task mode a public instruction is specified before a new
+execution. A script or a language model makes a plan from that
+instruction. A shared executor resolves each permitted label
+against a fresh observation, refusing an absent or ambiguous
+control. For a new task one must specify the accepted instruction
+grammar, the allowed controls, the reset procedure and the outcome
+test. The experiment measures what happens after this work.
+The device operates without a human choosing each next action.
+
+\subsection{Binding actions to observations}
+
+Let $s_t$ be the screen before an action and $u_t$ the local
+instruction. For a logged decision we store an identifier,
+$u_t$, the observed history and the name of the checker. The
+resulting record can correspond to zero or more physical attempts.
+Each bound attempt stores the identifier, the decision digest,
+the requested operation, execution status and observations on
+either side of the interaction. During a Clock trial the full plan
+is written before the first action. No final reward is available
+to the planner while it is producing the sequence.
+
+For the prospective grounding export we require a negative initial
+check, normal return and a positive final check. We remove setup
+actions and exclude the whole attempted trajectory if it fails.
+For each remaining click, exactly one visible, enabled and clickable
+element must match the specified label within the application.
+The point must fall in its in-frame rectangle and in no competing
+actionable rectangle. We reject selected targets and nearly uniform
+frames. A positive final check cannot show that every intermediate
+click was necessary.
+
+We define a prospective input by its decoded pixels and recorded
+instruction. Repeated inputs in one export retain the first observed
+point when the target rectangle agrees. Conflicting rectangles
+invalidate the export. For an ordered prefix of $n$ tasks we report
+\begin{align}
+ U_n &= \left|\{(s_t,u_t): t\in A_n\}\right|,\\
+ G_n &= \left|\{(a_t,u_t,d_t,b_t): t\in A_n\}\right|,
+\end{align}
+where $A_n$ contains retained clicks, $a_t$ is the app, $d_t$ the
+screen dimensions and $b_t$ the target rectangle. $G_n$ can merge
+different states and split a moving control. We use it to check
+how much input growth survives a coarser count. Historical records
+without prospective binding use a separate candidate definition.
+
+\subsection{Restoring the parent state}
+
+Sibling exploration depends on reaching a usable parent state.
+The controller can backtrack, issue an additional back action or
+restart and replay a bounded prefix. If the observable evidence
+fails to confirm the parent, it stops that exploration frame.
+
+We tested the limits of this check in an Android fixture with an
+app-private state comparison. In 42 deliberately constructed pairs,
+the simple and relaxed checks accepted all 12 equal pairs and
+respectively 12 and 24 of the 30 unequal pairs. We subsequently
+added explicit checks for changes in editable text and checked
+controls. On a separate set of 30 regression pairs, the old check
+accepted all 18 unequal pairs. The repair accepted six, all
+involving a hidden filter. Both versions accepted all 12 equal
+pairs. These constructed cases expose failure modes. Their
+frequency cannot estimate the real-world incidence of restoration
+errors.
+
+\input{collection_evidence}
+
+\section{What Transfers from Historical Data?}
+
+We contextualize the new experiment using an earlier, larger
+grounding study. The 512 historical training clicks came from
+504 different images. All 512 target strings contain Chinese
+characters, compared with one of 501 mobile benchmark instructions.
+The training images all map to one resized shape. The mobile set
+maps to three. Differences in instruction language, layout, data
+source and optimization budget preclude attributing score changes
+to any one of these differences.
+
+The earlier study trains six conditions with 512 exposures each,
+128 optimizer updates and seeds 42, 43 and 44. We use the same
+base model, LoRA configuration \citep{hu2022lora} and pixel output
+format as in the small experiment. Target, template and recovered
+step share images and points. The template embeds the target in
+a fixed sentence. The recovered step uses the original numbered
+description when available. We recover 430 entries from the primary
+field and 82 from a retained earlier version. This establishes a
+serialization history with incomplete evidence about when the
+text was authored.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Supervision & Internal & Mobile\\
+\midrule
+Base & 65.63 & 84.83\\
+Short target & 81.25 & 84.03\\
+Template & 77.60 & 84.17\\
+Recovered step & 78.13 & 83.63\\
+OS-Genesis & 63.02 & 84.36\\
+AndroidControl & 60.94 & 82.83\\
+Permuted target & 6.77 & 21.96\\
+\bottomrule
+\end{tabular}
+\caption{Earlier study. Mean accuracy in percent across three
+training seeds on 64 internal and 501 mobile instructions. The
+base is evaluated once. Each adapted row uses 512 training clicks.}
+\label{tab:history}
+\end{table}
+
+OS-Genesis and AndroidControl supply separate synthetic and human
+demonstration references. A diagnostic permutes all target strings
+within application strata while preserving the ordered images,
+points and label multiset. Table~\ref{tab:history} shows a large
+loss under this deliberately inconsistent pairing. The diagnostic
+does not measure the fraction of correct original instructions.
+Other conditions vary in their text, screenshots and actions.
+Consequently these comparisons do not rank human and automated
+collection by intrinsic quality.
+
+Short targets improve internal accuracy by 15.63 percentage points
+with a conditional screenshot interval of $[6.77,25.00]$. The
+mobile difference is $-0.80$ points $[-2.89,1.16]$. This contrast
+motivated the new experiment on English interfaces with an
+independent task check. The smaller experiment changes both the
+domain and the number of updates, and cannot isolate a benefit
+from verification alone.
+
+\section{Discussion}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,height=5.2cm,scale only axis=false,
+    axis lines=left,axis line style={black!60},
+    xlabel={Number of timer goals},ylabel={Cumulative count},
+    xmin=0,xmax=24,ymin=0,ymax=132,
+    xtick={0,5,10,15,20},ytick={0,30,60,90,120},
+    ymajorgrids,grid style={black!12},
+    tick label style={font=\footnotesize},
+    label style={font=\small},tick align=outside,
+    every axis plot/.append style={thick,no marks},
+    legend style={draw=none,font=\scriptsize,at={(0.02,0.98)},anchor=north west,
+                  cells={anchor=west},fill=none,row sep=-1pt}]
+\addplot+[color=black!64,dashed] coordinates {
+ (0,0)(1,7)(2,14)(3,20)(4,26)(5,32)(6,38)(7,44)(8,50)(9,56)(10,62)
+ (11,69)(12,76)(13,83)(14,89)(15,95)(16,102)(17,106)(18,113)(19,119)(20,126)};
+\addlegendentry{Clicks}
+\addplot+[color=blue!75!black] coordinates {
+ (0,0)(1,7)(2,14)(3,20)(4,26)(5,31)(6,37)(7,42)(8,47)(9,51)(10,56)
+ (11,62)(12,69)(13,74)(14,78)(15,84)(16,89)(17,92)(18,98)(19,102)(20,108)};
+\addlegendentry{Inputs}
+\addplot+[color=teal!70!black,densely dotted,very thick] coordinates {
+ (0,0)(1,7)(2,12)(3,17)(4,22)(5,27)(6,32)(7,37)(8,42)(9,46)(10,51)
+ (11,55)(12,60)(13,65)(14,69)(15,73)(16,78)(17,78)(18,84)(19,88)(20,93)};
+\addlegendentry{Cropped}
+\addplot+[color=orange!70!black,dashdotted] coordinates {
+ (0,0)(1,6)(2,8)(3,9)(4,10)(5,10)(6,10)(7,10)(8,11)(9,11)(10,11)
+ (11,11)(12,11)(13,11)(14,11)(15,11)(16,11)(17,11)(18,11)(19,11)(20,11)};
+\addlegendentry{Groups}
+\foreach \n in {126,108,93,11}{
+  \edef\temp{\noexpand\node[font=\noexpand\footnotesize,anchor=west] at (axis cs:20,\n) {\n};}\temp}
+\end{axis}
+\end{tikzpicture}
+\caption{Cumulative yield for the model arm in the fixed order of
+20 new goals. Cropped counts group equal central image rows, intent
+and box. The eleventh and last control group appears at goal eight.}
+\label{fig:yield}
+\end{figure}
+
+The same collector can be evaluated at several levels of granularity.
+Raw files indicate storage volume. Unique pixels and instructions
+estimate how many distinct inputs a learner encounters. Target
+groups approximate the diversity of interface controls. Verified
+outcomes establish the effect of executing a specified task. The
+timer study shows that one of these measures can continue to grow
+while another has already saturated (Figure~\ref{fig:yield}).
+Removing the top and bottom tenths of each image and grouping
+by remaining pixels, instruction and box leaves 93 inputs for the
+model, 96 for the script and 97 in their union. The overlap shows
+how sensitive a comparison of collectors can be to status-bar and
+other peripheral changes. Cropping can also discard task-relevant
+information, so we use full images for training.
+
+A second observation concerns where language modeling helps.
+Serializing time as individual keys introduces opportunities for
+format and place-value errors. Asking for explicit fields permits
+the executor to enforce a small action vocabulary. For the fixed
+English grammar studied here, a deterministic parser already solves
+the task. The additional cost of a model would need justification
+on more varied instructions or applications.
+
+\section{Conclusion}
+
+AutoSearch records how an instruction is connected to a physical
+action and what evidence supports its outcome. A historical audit
+recovers a large candidate pool. Fresh executions establish that
+selected interactions can be repeated and exported for training.
+Reporting both example yield and control coverage exposes an
+important limit to scaling by varying parameters alone.
+
+\section*{Limitations}
+The historical data lack reliable path roles. Our small device
+study uses one emulator layout and several hand-authored page
+predicates. The strongest task result concerns a single grammar
+and application. Our programmatic checks do not replace independent
+human judgments. The same model supplied both sets of visual ratings.
+Our resampling intervals condition on the fitted models and one
+collection per condition. They omit independent collection variability.
+The mobile endpoint was previously inspected and serves as a
+regression check. We have no evidence of general quality
+non-inferiority or lower total cost than human collection.
+
+\section*{Ethical Considerations}
+Historical screenshots may contain personal information. We report
+aggregate counts and keep unredacted images, interaction histories
+and model logs out of the public code repository. The prospective
+work uses a dedicated emulator and synthetic task parameters.
+Applications and benchmarks remain subject to their respective
+terms. The visual reviews were model-generated. We make no claims
+about human agreement or compensation on the basis of those reviews.
+
+\bibliography{references,additional_references,collection_references}
+\end{document}

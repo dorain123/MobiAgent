@@ -38,12 +38,12 @@ def inputs(root, public):
     return ("model",) if same else ("model", "script")
 
 
-def run(*, root, public, baseline, model, output):
+def run(*, root, public, baseline, model, output, seed=42):
     modes = inputs(root, public)
     if output.exists():
         raise FileExistsError("Use a fresh pilot directory")
     output.mkdir(parents=True)
-    common = ["--model", model, "--seed", "42", "--coordinate-space", "pixels", "--max-pixels", "301056"]
+    common = ["--model", model, "--coordinate-space", "pixels", "--max-pixels", "301056"]
     datasets = {"dev": root / "dev.json", "mobile": public}
 
     def stage(name, *args, module="collect.grounding_experiment"):
@@ -53,7 +53,7 @@ def run(*, root, public, baseline, model, output):
                            stdout=stream, stderr=subprocess.STDOUT)
 
     write_json(output / "binding.json", {
-        "split_report": file_hash(root / "report.json"), "modes": modes,
+        "split_report": file_hash(root / "report.json"), "modes": modes, "training_seed": seed,
         "raw_public_baseline": file_hash(baseline),
         "code": {p.name: file_hash(p) for p in (
             Path(__file__), Path("collect/grounding_experiment.py"), Path("collect/grounding_dataset.py"),
@@ -64,7 +64,7 @@ def run(*, root, public, baseline, model, output):
     stage("base_dev", "evaluate", *common, "--data", datasets["dev"], "--output", output / "base_dev")
     for mode in modes:
         folder = output / mode
-        stage(mode, "train", *common, "--data", root / f"{mode}.json", "--exclude", public,
+        stage(mode, "train", *common, "--seed", str(seed), "--data", root / f"{mode}.json", "--exclude", public,
               "--steps", "16", "--accumulation", "4", "--rank", "8", "--learning-rate", "0.0001",
               "--output", folder)
         stage(mode + "_health", "--training", f"{mode}={folder}", "--steps", "16", "--examples", "64",
@@ -92,6 +92,7 @@ def run(*, root, public, baseline, model, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=42, help="Training seed only. Evaluation stays fixed.")
     for key in ("root", "public", "baseline", "model", "output"):
         parser.add_argument("--" + key, required=True, type=Path)
     run(**vars(parser.parse_args()))

@@ -1,0 +1,255 @@
+\section{What counts as one example?}
+
+AutoSearch proposes short instructions from an interface, executes them
+through a device adapter, and explores alternative branches after returning
+to a previous screen. A saved path can include actions that also appear
+in a sibling path or in a single-step record. We count each occurrence as
+a reference. The candidate key hashes the decoded RGB pixels and image
+size, the original target description, and the native click coordinates.
+Changing a status bar or rephrasing a label can produce another key.
+
+We inspected every path directory in the two historical sources used
+by the AutoSearch training-data reader. We required agreement between
+the two action records on the click type, a nonempty description,
+a decodable pre-action image, and an in-frame point inside a valid
+recorded box. Table~\ref{tab:inventory} reports the result before train
+or evaluation sampling. Of the 22 matched source directories, 13 were
+nonempty. The two sources share no exact RGB fingerprints. All 54 repeated
+file pairs came from one directory whose records also appeared in another.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Source & Paths & Refs. & Keys & Images\\
+\midrule
+Single runs & 4,339 & 31,315 & 5,610 & 4,955\\
+Full-system runs & 10,109 & 60,514 & 11,978 & 11,436\\
+\midrule
+Union & 14,448 & 91,829 & 17,588 & 16,391\\
+\bottomrule
+\end{tabular}
+\caption{Historical inventory. Full-system runs are the reference
+arm of an ablation study. Paths count directories, images count
+distinct RGB fingerprints, and keys count candidate examples.}
+\label{tab:inventory}
+\end{table}
+
+All paths end in a controller success label. None contain the metadata
+needed to distinguish original paths from derived paths with certainty.
+Removing the last action yields 10,464 distinct serialized action sequences.
+This count alone establishes neither independent executions nor successful
+tasks. The earlier training study used 512 training examples and 64
+internal evaluation examples. We recovered all 576 entries by source,
+step, key and pixels. The selected splits share no exact RGB fingerprints,
+but two underlying source directories share 85 images. Excluding all
+validation sources, their shared images and the old training images leaves
+11,004 candidates. We have no independent semantic ratings for this pool.
+
+\section{Growth under a fixed budget}
+
+We used AndroidWorld \citep{rawles2024} to initialize, observe and reset
+Contacts, Markor and Clock. Each run contained eight, eight and four
+episodes for these applications, respectively. We withheld the benchmark
+goals from the explorer. Each episode allowed depth two, branching
+factor two, up to 16 model calls and 16 physical attempts. The collector
+checked the 240-second limit before new calls and actions. A local
+Qwen2.5-VL-3B-Instruct model \citep{bai2025qwen25vltechnicalreport} supplied language and
+visual decisions. The control and the NF4 run used the same ordered
+instances at different precisions.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Runs & Refs. & Keys & Cropped & Labels\\
+\midrule
+BF16 & 5 & 29 & 11 & 8 & 7\\
+     & 10 & 43 & 15 & 11 & 8\\
+     & 20 & 87 & 24 & 14 & 10\\
+\midrule
+NF4 & 5 & 22 & 10 & 7 & 6\\
+    & 10 & 44 & 18 & 12 & 9\\
+    & 20 & 74 & 25 & 17 & 10\\
+\bottomrule
+\end{tabular}
+\caption{Cumulative yield. Cropped groups require the same app,
+identical central 80\% of image rows and the same recorded box.
+Labels collapse case and whitespace. The first five episodes
+exclude Clock, so these prefixes have different app mixtures.}
+\label{tab:growth}
+\end{table}
+
+The number of distinct descriptions reached ten in each run
+(Table~\ref{tab:growth}). A fixed navigation vocabulary covered 23
+of 24 BF16 candidates and 24 of 25 NF4 candidates. Each run produced
+one candidate outside that vocabulary. All 40 final benchmark checks
+were negative. Since exploration received no benchmark instructions,
+these checks measure incidental completion only.
+
+\section{Does a plausible click have a trace?}
+
+For a separate diagnostic we combined the 20 BF16 episodes with three
+six-episode development runs that varied application profiles, point
+format and visual grounding. They share task instances. The resulting
+99 references yield 32 distinct keys and 20 cropped groups.
+
+Two isolated runs of GPT-6.3 Astra saw independently shuffled
+pre-action images and descriptions, with the point, recorded target
+box, condition and outcome withheld. Both judged all 32 targets visible
+and unique. The recorded point lay in both predicted boxes for 31.
+On the three screens with distinct points and labels we exchanged
+points in all six ordered pairs. Joint hits fell from five to zero.
+These repeated judgments share a model, and the small swap diagnostic
+does not calibrate them against people.
+
+We then required an exact coordinate match within the episode and
+byte equality between the stored step JPEG and the re-encoded pre-click
+image. Across all sources of a candidate, 18 keys matched one physical
+event, nine matched several, and five matched none. Of the 18 unique
+matches, 16 hit a visible, enabled interactive control. If any one
+source step suffices for a unique interactive match, the count rises
+to 25. Repeated valid executions can fail the stricter rule.
+The new collector records a decision identifier and digest before
+execution. This links an intent to its compound actions or records
+a decision with no click. Recovery and popup actions outside this
+scope lack a binding. A missing identifier alone cannot identify
+which type of action occurred.
+
+\section{Can discovered goals be repeated?}
+
+From 137 historical device clicks across the 38 development episodes,
+80 landed on a uniquely identifiable supported control and led to a
+new selection or more visible editors. Grouping by app and target gave
+12 distinct local goals. Nine changed tabs and three opened a search
+interface or creation form. We fixed the goals before re-execution.
+Page-specific markers and selection or editor state had to support a
+newly reached destination. Opening an editor establishes no file save.
+
+Each goal was attempted with a guarded historical point and with a
+fresh label lookup, alternating which ran first. The first run
+confirmed 9/12 and 7/12 goals, respectively. The eight unresolved
+attempts all involved Contacts. An interactive button could appear
+before the tab bar was ready, and a previous tab could remain selected.
+We required two consistent observations and restored the starting tab
+when needed. Both methods then reached 12/12 local destinations.
+Including setup, they consumed 16 and 19 physical attempts.
+These are development reruns on one device layout. They show that
+selected local interactions can be repeated, while providing no
+evidence of an advantage over guarded coordinate replay.
+
+\section{Can a new task reuse the executor?}
+
+We next supplied an explicit English goal for an AndroidWorld Clock
+task outside the discovery set. The goal specifies a duration to enter
+without starting the timer. In a separate calibration, the benchmark
+check returned zero before entry, one after entry and zero after reset.
+We paired a parser for the public instruction template with a text-only
+3B planner. Both first checked the instruction against a fixed grammar
+and validated its numerical range. Only the script used the parsed
+values to construct actions. Both used the same visible control
+resolver. Each attempt
+allowed eight actions and 120 seconds. Model attempts used a single
+greedy response, with no repair or intermediate reward.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Timer planner & Rejected & Passed & Script\\
+\midrule
+Key sequence & 5 & 0/5 & 5/5\\
+With two examples & 3 & 1/5 & 5/5\\
+Time fields & 0 & 5/5 & 5/5\\
+\midrule
+Time fields, fresh & 0 & 20/20 & 20/20\\
+\bottomrule
+\end{tabular}
+\caption{Final AndroidWorld checks. Rejected responses remain in the
+denominator. Each row includes a new run of the paired script.
+The first three rows reuse five development goals.}
+\label{tab:timer}
+\end{table}
+
+The first prompt asked for a JSON array of individual button labels.
+Two demonstrations reduced format errors, but one accepted sequence
+entered the wrong duration. Keeping the demonstration goals fixed,
+we asked for three integer fields and computed the button sequence
+from the predicted values. Valid but wrong numbers were never corrected.
+This variant passed all five development goals (Table~\ref{tab:timer}).
+On a separate known stopwatch goal, the original prompt failed.
+The two-example button prompt succeeded in each of the next two
+runs. Only timer planning used the field representation.
+
+We froze 20 additional durations disjoint from development, calibration
+and demonstrations. Both policies passed every final check with 126
+clicks each. Across both arms we retained 182 distinct image--instruction
+inputs on 153 screens. The model arm produced 31, 56 and 108 inputs
+after 5, 10 and 20 goals. The script produced 31, 57 and 107.
+Grouping by app, intent, resolution and target rectangle gave 10, 11
+and 11 groups in both arms. More parameters supplied additional
+screen contexts for the same keypad.
+
+For a small grounding experiment, we paired clicks by goal and step,
+shuffled with seed 42, and retained the first 64 pairs without repeated
+inputs within either arm. All 64 pairs had identical instructions,
+coordinates and boxes. Only 15 paired images matched exactly, rising
+to 61 after removing the top and bottom tenths. This comparison has
+little variation in the supervision itself.
+
+\section{Does the supervision transfer?}
+
+We trained a separate rank-eight LoRA adapter for each arm on
+Qwen2.5-VL-3B-Instruct. We used one pass, 16 AdamW updates with
+four examples per update, a learning rate of $10^{-4}$ and query and
+value projections. The input contained the pre-action screenshot and
+one instruction such as \emph{Press 3}. The target was the observed
+click scaled to the resized image. The model had no access to the
+outcome, target rectangle or future screens.
+
+We measured point-in-box accuracy on the 18 verified inputs from
+Contacts and Markor, holding both apps and the local goal template
+out of training. We also reused all 501 mobile instructions in
+\href{https://huggingface.co/datasets/os-copilot/ScreenSpot-v2}{ScreenSpot-v2},
+a public grounding regression set based on ScreenSpot
+\citep{cheng-etal-2024-seeclick}. We checked all image hashes and retained invalid
+answers as errors. No evaluation image matched the training pixels.
+We selected no checkpoint using either evaluation.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Grounding set & Base & Script & Model\\
+\midrule
+Contacts (10) & 8 & 9 & 9\\
+Markor (8) & 6 & 8 & 7\\
+Mobile (501) & 425 & 427 & 431\\
+\quad Text (290) & 273 & 272 & 273\\
+\quad Icon (211) & 152 & 155 & 158\\
+\bottomrule
+\end{tabular}
+\caption{Correct clicks for training seed 42. Script and Model
+identify the collector that produced 64 training inputs. Text
+and icon partition the mobile row in a post hoc breakdown.}
+\label{tab:downstream}
+\end{table}
+
+On the two development apps, the model-collected adapter corrected
+two base errors and the script-collected adapter corrected three
+(Table~\ref{tab:downstream}). On mobile, the first corrected 17 and
+introduced 11, for a change of $+1.20$ percentage points. The second
+corrected 13 and introduced 11, for $+0.40$ points.
+We resampled the 247 screenshot clusters in paired fashion 10,000
+times, conditional on the fitted models. The 95\% intervals were
+$[-0.80,3.21]$ and $[-1.41,2.26]$ points, respectively. The direct
+model-versus-script difference was $+0.80$ points $[-0.19,1.80]$.
+These data are consistent with small gains or losses.

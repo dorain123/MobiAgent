@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{booktabs}
+
+\title{How Much GUI Supervision Survives Verification?\\
+An AutoSearch Collection Study}
+\author{Anonymous working supplement}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An automated collector can produce many paths by reusing the same action.
+We ask how many distinct image--instruction--point examples remain, which
+can be traced to observed device clicks, and whether an independently
+checked goal can be reached again. An audit of 14,448 historical path
+directories reduces 91,829 click references to 17,588 candidate examples.
+In a separate AndroidWorld pilot, 31 of 32 candidates fall within target
+regions predicted in both runs of a visual model. Only 16 of the 32 map
+to a single recorded click inside a visible interactive control under a
+strict retrospective matching rule. We bind new decisions to physical
+actions before execution. Extracting time fields and computing keypresses
+reaches all 20 new timer goals, matching a fixed script. In one fixed
+order, the first ten goals yield 56 examples and all twenty yield
+108 while covering the same eleven controls.
+\end{abstract}
+
+\input{collection_evidence}
+
+\section*{Limitations}
+The diagnostic models, the historical inventory and the training
+cohort answer different questions. No new human ratings are available.
+Control names and page predicates were developed on the discovery
+applications. The pilot establishes limited reuse within these apps.
+Generalization to new applications, reliable growth in independently
+accepted examples and downstream gains from newly collected data
+remain open.
+
+\begin{thebibliography}{3}
+\bibitem[Bai et~al.(2025)]{bai2025qwen25vltechnicalreport}
+Shuai Bai et~al. 2025.
+\newblock Qwen2.5-VL technical report.
+\newblock \href{https://doi.org/10.48550/arXiv.2502.13923}{arXiv:2502.13923}.
+\bibitem[Cheng et~al.(2024)]{cheng-etal-2024-seeclick}
+Kanzhi Cheng et~al. 2024.
+\newblock \href{https://aclanthology.org/2024.acl-long.505/}{SeeClick: Harnessing GUI grounding for advanced visual GUI agents}.
+\newblock In \emph{Proceedings of ACL}, pages 9313--9332.
+\bibitem[Rawles et~al.(2024)]{rawles2024}
+Christopher Rawles et~al. 2024.
+\newblock AndroidWorld: A dynamic benchmarking environment for autonomous agents.
+\newblock \href{https://doi.org/10.48550/arXiv.2405.14573}{arXiv:2405.14573}.
+\end{thebibliography}
+\end{document}
