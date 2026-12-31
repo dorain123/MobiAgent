@@ -19,24 +19,33 @@ REVISION = "2482603679e6e0f021b71885a39cd22fb4676550"
 PRELUDE = {"Contacts": "Highlights", "Files": "QuickNote", "Clock": "Alarm"}
 
 
-def build_design(goals):
+def build_design(goals, *, version=2):
     from android_world.task_evals.single import clock
+
+    if version not in (1, 2, 3, 4):
+        raise ValueError("Unknown task trial design")
 
     def clock_case(cls, params):
         return dict(app="clock", task=cls.__name__, params=params, goal=cls(dict(params)).goal)
 
     calibration = clock_case(clock.ClockTimerEntry, {"hours": 12, "minutes": 34, "seconds": 56})
+
+    def timer(seed):
+        random.seed(seed)
+        return clock_case(clock.ClockTimerEntry, clock.ClockTimerEntry.generate_random_params())
+
+    cases = [clock_case(clock.ClockStopWatchRunning, {}), *(timer(seed) for seed in range(430001, 430006))]
+    forbidden = {calibration["goal"], *(query for query, _, _ in clock_ui.TIMER_EXAMPLES)}
+    if version == 4:
+        forbidden.update(case["goal"] for case in cases)
+        cases = [timer(seed) for seed in range(440001, 440021)]
+    targets = {case["goal"] for case in cases}
+    if targets & forbidden or len(targets) != len(cases):
+        raise ValueError("Duplicate goal or overlap with examples, calibration or earlier split")
     transfer = []
-    for i in range(6):
-        if i == 0:
-            case = clock_case(clock.ClockStopWatchRunning, {})
-        else:
-            random.seed(430000 + i)
-            case = clock_case(clock.ClockTimerEntry, clock.ClockTimerEntry.generate_random_params())
+    for i, case in enumerate(cases):
         for mode in (["script", "model"] if i % 2 == 0 else ["model", "script"]):
             transfer.append(dict(case, mode=mode))
-    if len({row["goal"] for row in transfer + [calibration]}) != 7:
-        raise ValueError("Collision with the calibration or another transfer goal")
     sessions, seen = [], set()
     for index, item in enumerate(goals):
         app, label = item["app"], item["label"]
@@ -53,7 +62,7 @@ def build_design(goals):
             sessions.append(dict(app=app, label=label, goal=f"Open '{label}'", mode=mode, task="LocalOpen",
                                  reset=reset, params=params, prelude=PRELUDE.get(label),
                                  source=item["source"], source_action_sha256=item["source_action_sha256"]))
-    return {"revision": REVISION, "version": 2, "local": sessions, "transfer": transfer,
+    return {"revision": REVISION, "version": version, "local": sessions, "transfer": transfer,
             "calibration": [dict(calibration, mode="script")],
             "limits": {"seconds": 120, "model_calls": 1, "actions": 8}}
 
@@ -121,7 +130,7 @@ def ready_contacts(env, device, nodes, history):
     raise TimeoutError("Contacts start page could not be independently confirmed")
 
 
-def _run_local(env, device, plan, history_root, row):
+def _run_local(env, device, plan, history_root, row, version):
     app, label = plan["app"], plan["label"]
     history = []
     nodes = _elements(env)
@@ -133,7 +142,7 @@ def _run_local(env, device, plan, history_root, row):
             device.click(180, 2320)
         history.append("dismiss_overlay")
         nodes = _elements(env)
-    if app == "contacts":
+    if app == "contacts" and version >= 2:
         nodes = ready_contacts(env, device, nodes, history)
         row["start_page_confirmed"] = True
     if plan["prelude"]:
@@ -173,7 +182,7 @@ def _run_local(env, device, plan, history_root, row):
     row["status"] = "returned"
 
 
-def _run_clock(env, device, task, plan, client, row):
+def _run_clock(env, device, task, plan, client, row, version):
     row["initial"] = float(task.is_successful(env))
     if row["initial"] != 0:
         row["status"] = "invalid_initial"
@@ -181,7 +190,8 @@ def _run_clock(env, device, task, plan, client, row):
     if plan["mode"] == "model":
         device.budget.take_model_call()
     try:
-        labels = clock_ui.make_plan(plan["goal"], plan["mode"], client, examples=True)
+        labels = clock_ui.make_plan(plan["goal"], plan["mode"], client,
+                                    examples=version >= 2, structured=version >= 3)
     except ValueError:
         row["status"] = "planner_rejected"
     else:
@@ -225,9 +235,9 @@ def run_case(env, plan, directory, args, limits, client):
         device.wait_for_interactive_state()
         row["initial_obs"] = device._observe(directory, "initial")
         if plan["task"] == "LocalOpen":
-            _run_local(env, device, plan, args.history_root, row)
+            _run_local(env, device, plan, args.history_root, row, args.version)
         else:
-            _run_clock(env, device, task, plan, client, row)
+            _run_clock(env, device, task, plan, client, row, args.version)
         row["final_obs"] = device._observe(directory, "final")
     except PilotBudgetExceeded as error:
         row.update(status="budget_exhausted", reason=str(error))
@@ -259,6 +269,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", choices=["prepare", "calibration", "local", "transfer"], required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--version", type=int, choices=(1, 2, 3, 4), help="Select a design at prepare time")
     parser.add_argument("--discovery", type=Path)
     parser.add_argument("--sdk", type=Path)
     parser.add_argument("--history-root", type=Path)
@@ -282,7 +293,7 @@ def main():
         if args.manifest.exists() or not args.discovery:
             parser.error("Provide discovery and a new manifest path")
         discovery = json.loads(args.discovery.read_bytes())
-        design = build_design(discovery["goals"])
+        design = build_design(discovery["goals"], version=args.version or 2)
         write_json(args.manifest, {**design, "source_sha256": hashes, "discovery_sha256": file_hash(args.discovery)})
         print(json.dumps({phase: len(design[phase]) for phase in ("local", "calibration", "transfer")}))
         return
@@ -293,7 +304,10 @@ def main():
         raise ValueError("Frozen code changed")
     if design["discovery_sha256"] != file_hash(args.discovery):
         raise ValueError("Discovery source changed")
-    expected = build_design(json.loads(args.discovery.read_bytes())["goals"])
+    if args.version is not None and args.version != design["version"]:
+        raise ValueError("Version conflicts with frozen design")
+    args.version = design["version"]
+    expected = build_design(json.loads(args.discovery.read_bytes())["goals"], version=args.version)
     if any(design[key] != value for key, value in expected.items()):
         raise ValueError("Frozen task parameters, order or budgets changed")
     smoke = json.loads(args.smoke_proof.read_bytes())

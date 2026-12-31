@@ -5,6 +5,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 from collect import androidworld_contracts as local
 from collect import androidworld_timer_transfer as clock
@@ -22,6 +23,52 @@ def _read(path):
 
 def _digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def replay_plan(goal, version, request, response):
+    """Reconstruct the expected request and parse the recorded answer, without inference."""
+    calls = []
+
+    def create(**kwargs):
+        calls.append(kwargs)
+        choices = [SimpleNamespace(finish_reason=c["finish_reason"], message=SimpleNamespace(**c["message"]))
+                   for c in response["choices"]]
+        return SimpleNamespace(choices=choices)
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    try:
+        labels = clock.make_plan(goal, "model", client, examples=version >= 2, structured=version >= 3)
+    except ValueError:
+        labels = None
+    _check(calls == [request] and request["model"] == response["model"], "Model request mismatch")
+    return labels
+
+
+def audit_teacher(manifest, episodes, teacher):
+    design = _read(manifest)
+    _check(episodes.name == "transfer" and design["version"] in (1, 2, 3, 4), "Expected Clock transfer")
+    records = _read(episodes / "records.json")
+    files = []
+    count = rejected = 0
+    for index, (plan, row) in enumerate(zip(design["transfer"], records, strict=True), 1):
+        if not row["model_calls"]:
+            continue
+        _check(plan["mode"] == "model" and row["model_calls"] == 1, "Unexpected model call")
+        count += 1
+        stem = f"request_{count:06d}"
+        req, resp = (teacher / (stem + suffix) for suffix in (".json", ".response.json"))
+        files.extend([req, resp])
+        labels = replay_plan(plan["goal"], design["version"], _read(req), _read(resp)["response"])
+        if labels is None:
+            _check(row["status"] == "planner_rejected", "Rejected model output was used")
+            rejected += 1
+        else:
+            _check(labels == _read(episodes / f"case_{index:03d}" / "plan.json")["labels"],
+                   "Model response differs from executed plan")
+    _check(sorted(teacher.glob("request_*.json")) == sorted(files), "Unexpected model log count")
+    return dict(matched_requests=count, rejected=rejected, planned=count - rejected,
+                log_sha256={p.name: _digest(p) for p in files},
+                association="Request order and content without an independently bound call identifier")
 
 
 def _frame(folder, name, metadata):
@@ -211,7 +258,7 @@ def audit_trials(manifest: Path, episodes: Path) -> dict:
     for key, summary in totals.items():
         groups[key].update(summary)
     return {"phase": phase, "groups": groups, "manifest_sha256": binding["manifest_sha256"],
-            "limits": ["Trusted manifest. No external smoke, historical source click or model request replay.",
+            "limits": ["Trusted manifest. No external smoke or historical source click replay.",
                        "Final elements sampled separately without activity. Original oracle retained.",
                        "Failed means non-return or no positive observation. Incomplete evidence aborts audit."]}
 
@@ -220,8 +267,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("manifest", "episodes", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--teacher", type=Path, help="Replay stored Clock model requests and responses")
     args = parser.parse_args()
     result = audit_trials(args.manifest, args.episodes)
+    if args.teacher:
+        result["teacher"] = audit_teacher(args.manifest, args.episodes, args.teacher)
+    else:
+        result["limits"].append("No model log replay requested.")
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2)
     print(json.dumps(result["groups"]))

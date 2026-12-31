@@ -8,7 +8,7 @@ import unittest
 
 from PIL import Image
 
-from collect.androidworld_trial_audit import audit_trials
+from collect.androidworld_trial_audit import audit_trials, replay_plan
 
 
 def write(path, data):
@@ -26,6 +26,14 @@ def frame(folder, side, nodes):
 
 
 class TrialAuditTests(unittest.TestCase):
+    def test_replay_rejects_a_different_prompt_even_when_the_model_output_is_invalid(self):
+        goal = "Run the stopwatch."
+        choice = dict(finish_reason="stop", message=dict(content="bad input"))
+        response = dict(choices=[choice], model="autosearch-local-qwen3b")
+        request = dict(model=response["model"], temperature=0, max_tokens=96, messages=[])
+        with self.assertRaisesRegex(ValueError, "request"):
+            replay_plan(goal, 2, request, response)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

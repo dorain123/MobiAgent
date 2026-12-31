@@ -11,6 +11,17 @@ _TIMER = re.compile(
 )
 _STOPWATCH = "Run the stopwatch."
 _DIGITS = tuple("0123456789")
+TIMER_EXAMPLES = (
+    ("Create a timer with 0 hours, 2 minutes, and 5 seconds. Do not start the timer.",
+     '["Timer","2","0","5"]', '{"hours":0,"minutes":2,"seconds":5}'),
+    ("Create a timer with 13 hours, 7 minutes, and 48 seconds. Do not start the timer.",
+     '["Timer","1","3","0","7","4","8"]', '{"hours":13,"minutes":7,"seconds":48}'),
+)
+_FIELDS = ("hours", "minutes", "seconds")
+_SLOT_PROMPT = (
+    "Extract the requested duration. Return only one JSON object with exactly three keys: "
+    "hours, minutes, seconds. Use integers. Preserve the values stated by the user."
+)
 _PROMPT = (
     "Return only a JSON array of Clock button labels as strings. "
     "For a timer, first select Timer, then type HHMMSS one digit per button, "
@@ -19,7 +30,22 @@ _PROMPT = (
 )
 
 
-def make_plan(goal: str, mode: str, client=None, *, examples=False) -> list[str]:
+def _timer_keys(hours: int, minutes: int, seconds: int) -> list[str]:
+    digits = f"{hours:02d}{minutes:02d}{seconds:02d}".lstrip("0") or "0"
+    return ["Timer", *digits]
+
+
+def _duration(pairs):
+    values = dict(pairs)
+    if len(pairs) != 3 or set(values) != set(_FIELDS):
+        raise ValueError("Expected three distinct duration fields")
+    if any(type(values[k]) is not int or not 0 <= values[k] <= limit
+           for k, limit in zip(_FIELDS, (23, 59, 59))):
+        raise ValueError("Expected integer Clock fields in range")
+    return values
+
+
+def make_plan(goal: str, mode: str, client=None, *, examples=False, structured=False) -> list[str]:
     """Plan once. Retain wrong but permitted digit sequences for independent evaluation."""
     timer = _TIMER.fullmatch(goal)
     if timer:
@@ -32,19 +58,15 @@ def make_plan(goal: str, mode: str, client=None, *, examples=False) -> list[str]
     if mode == "script":
         if not timer:
             return ["Stopwatch", "Start"]
-        digits = f"{hours:02d}{minutes:02d}{seconds:02d}".lstrip("0") or "0"
-        return ["Timer", *digits]
+        return _timer_keys(hours, minutes, seconds)
     if mode != "model" or client is None:
         raise ValueError("Expected script or model with a local chat client")
 
-    messages = [{"role": "system", "content": _PROMPT}]
+    slots = structured and timer is not None
+    messages = [{"role": "system", "content": _SLOT_PROMPT if slots else _PROMPT}]
     if examples:
-        for query, answer in [
-            ("Create a timer with 0 hours, 2 minutes, and 5 seconds. Do not start the timer.",
-             '["Timer","2","0","5"]'),
-            ("Create a timer with 13 hours, 7 minutes, and 48 seconds. Do not start the timer.",
-             '["Timer","1","3","0","7","4","8"]'),
-        ]:
+        for query, keys, duration in TIMER_EXAMPLES:
+            answer = duration if slots else keys
             messages.extend([{"role": "user", "content": query}, {"role": "assistant", "content": answer}])
     messages.append({"role": "user", "content": goal})
     response = client.chat.completions.create(
@@ -56,6 +78,11 @@ def make_plan(goal: str, mode: str, client=None, *, examples=False) -> list[str]
     content = response.choices[0].message.content
     if not isinstance(content, str):
         raise ValueError("Expected JSON text")
+    if slots:
+        prediction = json.loads(content, object_pairs_hook=_duration)
+        if not isinstance(prediction, dict):
+            raise ValueError("Expected a duration object")
+        return _timer_keys(**prediction)
     plan = json.loads(content)
     if timer:
         if (not isinstance(plan, list) or not 2 <= len(plan) <= 7 or plan[0] != "Timer"

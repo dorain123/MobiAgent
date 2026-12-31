@@ -27,6 +27,28 @@ def client_for(content):
 
 
 class TimerTransferTests(unittest.TestCase):
+    def test_only_predicted_time_drives_the_keypad_and_no_second_chance(self):
+        goal = TIMER.format(8, 0, 9)
+        client = client_for('{"seconds":5,"hours":0,"minutes":3}')
+        plan = make_plan(goal, "model", client, examples=True, structured=True)
+        self.assertEqual(plan, ["Timer", "3", "0", "5"])
+        self.assertNotEqual(plan, make_plan(goal, "script"))
+        call = client.chat.completions.create
+        call.assert_called_once()
+        turns = call.call_args.kwargs["messages"]
+        self.assertEqual(turns[-1]["content"], goal)
+        self.assertEqual(sum(t["role"] == "assistant" for t in turns), 2)
+        self.assertFalse(any(goal in t["content"] for t in turns[:-1]))
+
+    def test_structured_time_rejects_ambiguous_or_unsafe_outputs(self):
+        for reply in ['{"hours":0,"minutes":1}', '{"hours":0,"minutes":1,"seconds":5,"start":true}',
+                      '{"hours":0,"minutes":60,"seconds":1}', '{"hours":24,"minutes":0,"seconds":0}',
+                      '{"hours":1,"minutes":2,"seconds":-1}', '{"hours":true,"minutes":0,"seconds":0}',
+                      '{"hours":1,"minutes":0,"seconds":1.0}', '{"hours":1,"hours":2,"minutes":0,"seconds":3}',
+                      '["Timer","1"]']:
+            with self.subTest(reply=reply), self.assertRaises(ValueError):
+                make_plan(TIMER.format(0, 2, 3), "model", client_for(reply), structured=True)
+
     def test_demonstrations_illustrate_the_contract_without_relaxing_validation(self):
         goal = TIMER.format(8, 0, 9)
         client = client_for('["Timer","8","0","0","0","9"]')

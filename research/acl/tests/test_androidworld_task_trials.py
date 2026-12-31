@@ -10,6 +10,21 @@ from collect.run_androidworld_task_trials import build_design, check_calibration
 
 
 class TaskTrialTests(unittest.TestCase):
+    def test_fresh_timer_instances_are_paired_and_do_not_reuse_development_goals(self):
+        dev = build_design([], version=2)
+        self.assertEqual(build_design([], version=3)["transfer"], dev["transfer"])
+        fresh = build_design([], version=4)
+        rows = fresh["transfer"]
+        self.assertEqual(len(rows), 40)
+        goals = {r["goal"] for r in rows}
+        self.assertEqual(len(goals), 20)
+        self.assertTrue(goals.isdisjoint(r["goal"] for r in dev["transfer"] + dev["calibration"]))
+        self.assertTrue(all(r["task"] == "ClockTimerEntry" for r in rows))
+        self.assertEqual(sum(r["mode"] == "script" for r in rows[::2]), 10)
+        for a, b in zip(rows[::2], rows[1::2]):
+            self.assertEqual(a["params"], b["params"])
+            self.assertNotEqual(a["mode"], b["mode"])
+
     def test_contacts_waits_out_a_transient_button_and_restores_the_starting_tab(self):
         from collect.run_androidworld_task_trials import ready_contacts
 
