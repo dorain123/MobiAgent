@@ -35,6 +35,7 @@ def source_files():
         "prepare_grounding_annotation", "run_negative_control", "export_public_grounding_points",
         "androidcontrol_grounding", "run_human_reference", "score_released_points", "audit_training_health", "finalize_grounding_evidence",
         "audit_public_instruction_contrasts", "compare_instruction_contrasts", "analyze_grounding_subgroups",
+        "audit_grounding_response_validity",
         "prepare_language_fidelity_audit", "summarize_language_fidelity",
         "package_acl_artifact", "construct_sft"]
     explicit = ["LICENSE", ".gitattributes", "utils/__init__.py", "utils/mobile_device.py", "utils/screen_capture.py", "utils/parse_xml.py", "utils/load_md_prompt.py",
@@ -46,7 +47,7 @@ def source_files():
         "research/acl/experiments_v2.json", "research/acl/experiments_v3.json", "research/acl/experiments_v4.json",
         "research/acl/model_snapshot.json", "research/acl/negative_control_v3_binding.json",
         "research/acl/recovery_probe_v1.json", "research/acl/stateful_probe_v2.json",
-        "research/acl/human_validation_v1.md", "research/acl/requirements-experiments.txt", "research/acl/requirements-development-observed.txt",
+        "research/acl/human_validation_v1.md", "research/acl/RESPONSIBLE_RESEARCH_DRAFT.md", "research/acl/requirements-experiments.txt", "research/acl/requirements-development-observed.txt",
         "research/acl/visual_overlap_v1.json", "research/acl/data_source_clarifications.json", "research/acl/instruction_contrast_v1.json",
         "research/acl/instruction_contrast_paired_v1.json",
         "research/acl/grounding_subgroups_v1.json",
@@ -66,7 +67,7 @@ def source_files():
             files[path.relative_to(REPOSITORY).as_posix()] = path.read_bytes()
     for path in (REPOSITORY / "paper/acl/tables").glob("*.tex"):
         files[path.relative_to(REPOSITORY).as_posix()] = path.read_bytes()
-    for name in ["paper/acl/generated/replication_v1a/replication.pdf", "paper/acl/main.pdf"]:
+    for name in ["paper/acl/generated/matrix_v2b/matrix.pdf", "paper/acl/generated/matrix_v2b/matrix_plot_provenance.json", "paper/acl/main.pdf"]:
         files[name] = (REPOSITORY / name).read_bytes()
     evidence = REPOSITORY / "research/acl/evidence"
     for name in ["token_audit_v1.json", "runtime_versions.json", "study_cohort_hashes.json", "state_probe_replay_v1.json",
@@ -74,9 +75,11 @@ def source_files():
                  "public_metric_recomputation_v1.json", "training_health_v1.json", "human_reference_cohort_v1.json", "token_audit_human_v1.json",
                  "language_fidelity_ui_qa_v1.json"]:
         files[f"research/acl/evidence/{name}"] = (evidence / name).read_bytes()
-    for pattern in ["public_metric_recomputation_*.json", "queued_training_health_*.json", "artifact_cold_verification_*.json",
+    for pattern in ["public_metric_recomputation_*.json", "public_matrix_recomputation_*.json", "queued_training_health_*.json", "artifact_cold_verification_*.json", "artifact_partition_verification_*.json",
                     "instruction_contrasts_*.json", "instruction_contrast_paired_*.json", "grounding_subgroups_*.json",
-                    "bibliography_sources_v2.json", "paper_pdf_verification_*.json"]:
+                    "bibliography_sources_v2.json", "bibliography_sources_v3.json", "bibliography_sources_v4.json", "artifact_terms_sources_v1.json", "compute_inventory_*.json", "matrix_response_validity_v1.json", "paper_pdf_verification_*.json",
+                    "language_benchmark_feasibility_sources_v1.json", "gui_perturbed_source_audit_v1.json", "registered_matrix_contrasts_v1.json",
+                    "matrix_v2_completed_v1.json", "negative_control_v3_completed_v1.json", "training_health_negative_control_v1.json"]:
         for path in evidence.glob(pattern):
             files[path.relative_to(REPOSITORY).as_posix()] = path.read_bytes()
     for folder in ["replication_v1", "matrix_v2", "negative_control_v3", "human_reference_v4"]:

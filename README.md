@@ -2,7 +2,7 @@
 
 This branch is a code-only research checkpoint, not a submission-ready paper or final experiment release. It contains allowlisted AutoSearch collector code, local grounding training/scoring tools, tests, fixed study protocols, safe aggregate evidence and manuscript source. It has separate Git history from the private research checkout. Original source headers and the Apache-2.0 license are retained.
 
-The completed three-seed replication uses 512 training clicks. ScreenSpot-v2 mobile correct counts are 425, 424 and 414 out of 501, versus base425/501; internal counts are 54, 51 and 51 out of64, versus base42/64. The internal cohort has only three sessions. The public-mobile mean is84.03%, versus84.83% for base: no public-mobile improvement is established. The expanded four-condition matrix, shuffled-label control and original human-demonstration reference are running or queued at this checkpoint. Actual new language-fidelity human ratings remain zero.
+The four-condition, three-seed matrix and fixed label-permutation diagnostic are complete. Target training yields mobile correct counts425/424/414 out of501 (base425), internal54/51/51 out of64 (base42), desktop214/215/216 out of334 (base205) and web269/267/266 out of437 (base264). Fixed desktop/web scores increase, but every public condition-versus-base conditional interval includes zero. The registered recovered-step versus target comparison establishes no transfer advantage. Internal data cover only three sessions. One fixed label permutation harms grounding; it does not authenticate intent semantics or identify correct-language benefit. The original human-demonstration reference is still running; actual new language-fidelity human ratings remain zero.
 
 ## Run the code
 
@@ -29,7 +29,15 @@ Private AutoSearch training/internal screenshots are absent. This branch alone c
 - `auto_explore/src/`: collector invariants, intent provenance, bounded restoration and artifact publication.
 - `collect/`: dataset conversion, matched studies, training, scoring and exploratory diagnostics.
 - `research/acl/`: fixed protocols, source/model pins, dependency inventories and aggregate evidence.
-- `paper/acl/`: anonymous working manuscript sources and bibliography. Official ACL style files and compiled PDFs are omitted here; obtain the two style files from the exact official revision/hashes in `template_provenance.json`, then run `latexmk -pdf main.tex`. A missing figure is optional in this draft.
+- `paper/acl/`: anonymous working manuscript sources and bibliography. Official ACL style files, generated figures and compiled PDFs are omitted here. Obtain the two style files from the exact official revision/hashes in `template_provenance.json`, generate the required figure as below, then run `latexmk -pdf main.tex` in `paper/acl/`.
+
+The independently audited complete matrix aggregate is included as `research/acl/evidence/matrix_v2_completed_v1.json`. It contains counts, statistics and source hashes, not private examples. Before compiling the paper in a fresh checkout, generate its vector figure with Matplotlib:
+
+```powershell
+python -m collect.plot_grounding_results --summary research/acl/evidence/matrix_v2_completed_v1.json --output paper/acl/generated/matrix_v2b
+```
+
+The output directory must be fresh. Public-only matrix recomputation and separate software/data ZIP tools are included, but they require the separately supplied prediction export or full combined artifact respectively; this code-only branch does not supply those data. All original raw-response withholding and fixed-model interval limitations still apply.
 
 Raw screenshots, state-probe observation images, private reviews, annotation packets/keys/ratings, public per-example benchmark exports, logs, model weights, credentials and the original Git history are excluded. Aggregate reports do not replace the separate complete source/result archive or its independent reproduction checks. The archive packaging and retained-observation replay tools require their documented source assets; this code-only branch does not include those assets.
 

@@ -1,0 +1,28 @@
+{
+  "status": "working_draft_build_and_visual_check_passed_not_submission_ready",
+  "recorded_on": "2026-12-31",
+  "pdf_sha256": "b0742f175839eef4cfebb92116f90e5233d1ad8d4e229590f82580ace3183e35",
+  "pdf_bytes": 242772,
+  "pages": 11,
+  "main_content_last_page": 8,
+  "limitations_first_page": 8,
+  "final_log_sha256": "56dfe9f8278c91057ec6e2e2cd65a4ad44de3b64eae1e901bfd7e743061cc9e4",
+  "undefined_citations_or_references_in_final_log": false,
+  "overfull_boxes_in_final_log": false,
+  "pdf_metadata_author": "",
+  "page_size": "A4",
+  "registered_contrast_table_sha256": "bb6245a63480c7375f5ec17e413cff3dc8f404707feff5683d39671b848d0911",
+  "registered_contrast_report_sha256": "84f482864593497e771ad99f66f4778c9c89f611bf30e134d9ff3b5a6889ad91",
+  "visual_inspection": "All11 page views covered: pages1-4 PNG bytes match previously inspected v12 renders; current pages5-11 separately inspected. No clipping/overlap found. Primary contrasts are in the main text on page5; all12 contrast rows and every seed count are readable on page11.",
+  "updates": [
+    "Main text explicitly reports registered intent-minus-target desktop/web changes and the internal secondary difference",
+    "Three registered trained-condition contrasts across four endpoints are retained; aggregate intervals are labeled a post-outcome analysis extension",
+    "Source-level independent review recomputed all12 means, paired-seed SDs and primary/secondary intervals"
+  ],
+  "limitations": [
+    "Model-assisted inspection and internal source review, not external human peer review",
+    "Working-draft and not-for-submission labels remain",
+    "Control/reference follow-ups, actual human ratings, final scientific contribution assessment and full anonymous artifact review remain incomplete",
+    "This record describes these PDF bytes, not older published code-only snapshots or source archives"
+  ]
+}

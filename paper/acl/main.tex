@@ -21,7 +21,7 @@
 \end{center}
 
 \begin{abstract}
-Interaction-derived graphical user interface (GUI) data can pair natural-language instructions with executed actions, but execution evidence alone does not establish instruction fidelity or downstream transfer. We examine these distinctions in an existing mobile exploration pipeline. The audited implementation separates controller termination from semantic task completion, retains step-intent provenance, and stops sibling exploration when parent restoration fails its observable checks. A completed three-seed exploratory replication fine-tunes a 3B vision-language model on 512 click examples. Internal holdout accuracy increases from 65.63\% to 81.25\% on average, whereas ScreenSpot-v2 mobile accuracy is 84.03\%, compared with the base model's 84.83\%. A controlled Android probe additionally demonstrates that observable restoration acceptance can disagree with app-private task state. A registered instruction/reference matrix and additional desktop/web endpoints remain pending in this draft. We therefore do not yet claim an intent benefit, a new exploration algorithm, or improved real-world task success.
+Interaction-derived graphical user interface (GUI) supervision pairs language with actions, but execution does not establish instruction fidelity or transferable utility. We audit legacy mobile data and compare three textual formulations on identical images and clicks, plus a synthetic reference, using a 3B vision-language model and 512 examples per condition. Across three training seeds, recovered descriptions show no mean advantage over short targets: conditional changes are $-1.40$ points on desktop and $-0.23$ on web, with both intervals covering zero. Short targets improve fixed desktop/web scores and internal accuracy, but public-mobile means remain below base and internal data cover only three sessions. A separately registered within-App label permutation reduces mean accuracy by 74.48 points internally and 62.08 on public mobile, despite valid coordinate outputs. This establishes sensitivity to that fixed pairing intervention, not intent fidelity or a causal ranking of data sources. Response accounting and controlled state probes further separate operational from semantic evidence. Legacy instruction semantics remain unverified; original human-demonstration results and genuine language-fidelity ratings are pending. We do not claim a new exploration algorithm or improved multi-step task success.
 \end{abstract}
 
 \section{Introduction}
@@ -32,9 +32,9 @@ This paper studies those distinctions in AutoSearch, an existing mobile explorat
 
 These issues are not new in general. GUI-explorer already combines functional task generation, depth-first exploration and state restoration \citep{xie-etal-2025-gui}. OS-Genesis constructs supervision through reverse task synthesis \citep{sun-etal-2025-os}. Anchor explicitly studies branch-point generation, state-aware verification and intent-consistent filtering \citep{wei-etal-2026-anchor}. We consequently do not claim that combining language-guided exploration with recovery is itself novel.
 
-Our immediate empirical question is narrower: what can be inferred about the learning value of this particular interaction-derived supervision after controlling the images, actions, optimizer budget and scoring protocol? The completed replication shows why this question matters. A sizable internal improvement coexists with no established public-mobile improvement. A single within-domain score would give an incomplete account of the data's utility.
+Our empirical question is narrower: what can be inferred about this interaction-derived supervision after controlling the images, actions, optimizer budget and scoring protocol? The completed matrix shows why this matters. A sizable internal improvement coexists with public effect estimates whose intervals include zero. A single within-domain score would give an incomplete account of the data's utility.
 
-The current research artifacts provide (i) an auditable distinction between collection evidence and semantic acceptance; (ii) a completed, explicitly exploratory three-seed replication and an independently scoped state probe; and (iii) a prespecified instruction/reference matrix. The expanded matrix and final novelty assessment remain open. They must be completed before this draft can support a submission-level contribution statement.
+We compare three textual formulations on fixed images and clicks, plus a synthetic reference, under the same example and optimization budgets. The registered transfer contrasts do not establish an advantage for recovered step descriptions. A separate fixed-permutation intervention preserves the image/click evidence and instruction marginals but severely damages grounding, even with valid coordinate outputs. Together, these tests distinguish sensitivity to training pairs from the additional utility of a particular linguistic formulation. Response accounting and state probes examine further boundaries of the available evidence. Original human-demonstration results and independent language-fidelity ratings remain pending.
 
 \section{Related Work}
 
@@ -47,10 +47,12 @@ Earlier autonomous GUI interaction and testing are additional precedents. DroidA
 \paragraph{Language and grounding supervision.}
 SeeClick establishes the importance of visual GUI grounding \citep{cheng-etal-2024-seeclick}; AMEX supplies several types of mobile GUI annotation \citep{chai-etal-2025-amex}. Trace2Ground studies scenario, disambiguation and relational instructions, including cross-domain transfer \citep{he-etal-2026-trace2ground}. Longer or contextual instructions should therefore not be presented as a new class of supervision. Our language interventions are restricted comparisons on identical collected images and click labels.
 
-Learning from autonomous interaction also has direct precedents. DigiRL trains device-control agents with autonomous reinforcement learning \citep{bai2024digirl}; AgentTrek uses tutorial-guided interaction and filtering \citep{xu2025agenttrek}; Synatra converts indirect knowledge into agent supervision \citep{ou2024synatra}. The present click-only adaptation study is narrower than their end-to-end agent-learning settings.
+Other sources of agent-learning data also provide direct precedents. DigiRL trains device-control agents with autonomous reinforcement learning \citep{bai2024digirl}; AgentTrek uses tutorial-guided interaction and filtering \citep{xu2025agenttrek}. Synatra instead converts indirect knowledge into direct agent demonstrations \citep{ou2024synatra}; it should not be classified as autonomous environment exploration. The present click-only adaptation study is narrower than these agent-learning settings.
 
 \paragraph{Robustness and negative transfer.}
 GUI-Perturbed independently varies visual and instruction conditions and reports that rank-8 LoRA adaptation can degrade grounding \citep{wang2026guiperturbeddomainrandomizationreveals}. Thus, observing a null or negative transfer result is not sufficient novelty either. The purpose of the current study is to determine what our pipeline's evidence actually supports, including when an apparent internal gain fails to transfer.
+
+Lexical Coupling studies label dependence in textual candidate retrieval \citep{chen-jacucci-2026-lexical}; that mechanism cannot be assumed for our pixel-output vision-language model. GUI-CC measures contextual consistency in generated multi-step agent environments \citep{fu-etal-2026-gui}. Our controlled Android observations concern a narrower restoration boundary, not world-model quality or a demonstrated causal pathway from restoration errors to learning degradation.
 
 \section{Evidence Model and Pipeline Audit}
 
@@ -98,12 +100,12 @@ The prompt requests one pixel-coordinate point in the actual resized screenshot.
 
 The target, template and intent conditions share the same images, clicks, boxes and example IDs. The template wraps the original target in a fixed procedural Chinese sentence. The intent condition substitutes the recovered numbered step text. This separates some effects of added wording from the use of specific contextual text, but it does not isolate provenance as a single causal variable: intent meaning, length and ambiguity can change together.
 
-The reference condition converts 512 fixed-seed click examples from the pinned OS-Genesis mobile release, using its \texttt{os\_genesis\_ac\_training\_data.jsonl} file for the AC-targeted training setting. Published low-level thoughts are instructions and original pixel clicks are labels. This synthetic release must not be confused with original AndroidControl human demonstrations. The explicit supported-format filter retains 8,964 click candidates from 23,924 source records; unsupported formats and non-click actions are counted. Thus, the reference is sampled from this eligible pool, not uniformly from the entire original release. Action JSON is excluded from the input text, and no artificial target box is invented from a click. This is a grounding-only, supervision-volume-matched reference, not a reproduction of the OS-Genesis policy or a collection-cost-matched comparison. Its application and language distributions differ from the local Chinese data.
+The reference condition converts 512 fixed-seed click examples from the pinned OS-Genesis mobile release, using its \texttt{os\_genesis\_ac\_training\_data.jsonl} file for the AC-targeted training setting. Our converter uses published low-level thoughts as grounding inputs and original pixel clicks as labels; the conversion does not certify these thoughts as faithful user instructions. This synthetic release must not be confused with original AndroidControl human demonstrations. The explicit supported-format filter retains 8,964 click candidates from 23,924 source records; unsupported formats and non-click actions are counted. Thus, the reference is sampled from this eligible pool, not uniformly from the entire original release. Action JSON is excluded from the input text, and no artificial target box is invented from a click. This is a grounding-only, supervision-volume-matched reference, not a reproduction of the OS-Genesis policy or a collection-cost-matched comparison. Its application and language distributions differ from the local Chinese data.
 
 All conditions use seeds 42, 43 and 44 and the same optimization settings. Training/evaluation screenshot overlap is checked against every endpoint. The analysis reports every seed and condition; public results do not select checkpoints. Instruction lengths and runtime are reported rather than assuming equal token or wall-clock cost.
 
 \paragraph{Original human-demonstration reference.}
-A separately registered reference uses AndroidControl's human step instructions, pre-action screenshots and original pixel clicks \citep{li2024androidcontrol}. We traverse its fixed first shard, retain official training episodes, exclude exact evaluation-image overlap and sample 512 unique eligible images with a seed-42 reservoir. The complete shard contains 784 episodes, of which 700 belong to train, and 2,334 eligible clicks before removing five repeated images. The selected examples span 356 episodes and four image resolutions. Source-file checksums and a second full record read verify the selected instructions, screenshots and clicks. This is not uniform sampling over all 20 shards. Its three-seed training is queued; it is not a completed human-data baseline or a language/application-matched quality comparison.
+A separately registered reference uses AndroidControl's human step instructions, pre-action screenshots and original pixel clicks \citep{li2024androidcontrol}. We traverse its fixed first shard, retain official training episodes, exclude exact evaluation-image overlap and sample 512 unique eligible images with a seed-42 reservoir. The complete shard contains 784 episodes, of which 700 belong to train, and 2,334 eligible clicks before removing five repeated images. The selected examples span 356 episodes and four image resolutions. Source-file checksums and a second full record read verify the selected instructions, screenshots and clicks. This is not uniform sampling over all 20 shards. Its three-seed study is underway; complete human-reference results are not yet available, and this is not a language/application-matched quality comparison.
 
 \subsection{Token budgets and pairing diagnostic}
 
@@ -112,76 +114,106 @@ An actual CPU processor audit measures 245,343 full input/answer sequence tokens
 The human-demonstration reference contains 246,454 sequence tokens under the same processor. Human step descriptions can cover multiple actions; source authenticity alone does not independently establish a unique visible target for every selected click.
 
 \paragraph{Additional pairing diagnostic.}
-After observing v1 and before training the diagnostic, we register one fixed within-recorded-App permutation of target labels. It preserves all 512 ordered images/clicks and each stratum's instruction multiset, while changing every instruction string. Aliases remain separate strata. Three optimization seeds are paired with the aligned-target models, with internal accuracy as the primary and mobile accuracy as the secondary endpoint. Its sequence-token total is exactly the target total. This diagnostic remains pending. String changes do not guarantee semantic incorrectness; similarity of outcomes cannot prove language irrelevance, and an aligned advantage can include damage from incorrect supervision. One permutation does not estimate variation over permutations.
+After observing v1 and before training the diagnostic, we registered one fixed within-recorded-App permutation of target labels. It preserves all 512 ordered images/clicks and each stratum's instruction multiset, while changing every instruction string. Aliases remain separate strata. Three optimization seeds are paired with the aligned-target models, with internal accuracy as the primary and mobile accuracy as the secondary endpoint. Its sequence-token total is exactly the target total. Complete results appear in Section~\ref{sec:pairing}. String changes do not guarantee semantic incorrectness; an aligned advantage can include damage from incorrect supervision. One permutation does not estimate variation over permutations.
 
-\section{Completed Replication Evidence}
+\subsection{Analysis and uncertainty}
 
-\begin{table}[t]
+Primary accuracy weights instructions equally; invalid outputs remain incorrect. We report all three optimization seeds and their sample SD without multiplying the test denominator. For a mean-versus-base interval, we first average the three fixed models' correctness per item, then draw 10,000 paired screenshot-cluster resamples with seed 42, retaining each selected screenshot's instructions. These intervals are conditional on the trained models, not uncertainty over a training-seed population. Comparisons are exploratory and unadjusted for the multiple conditions and endpoints; internal screenshot resampling does not establish new-session generalization.
+
+For trained-condition contrasts, we average each three-model set before shared screenshot resampling. These pooled intervals were added after matrix outcomes were observed; the scientific contrasts themselves were registered before desktop/web generation. All registered trained-condition contrasts appear in Appendix~\ref{app:contrasts}.
+
+\section{Completed Instruction/Reference Matrix}
+
+\begin{table*}[t]
 \centering
 \small
-\input{tables/replication_v1.tex}
-\caption{All registered replication seeds. Accuracy (\%); SD describes training-seed variation on the same evaluation set, not additional test examples. Mobile $n=501$; internal $n=64$.}
-\label{tab:pilot}
-\end{table}
+\input{tables/matrix_v2.tex}
+\caption{Complete registered matrix: accuracy (\%), mean $\pm$ sample SD over seeds 42/43/44. Endpoint sizes are 501 (mobile), 64 (internal), 334 (desktop) and 437 (web), unchanged across models. Base is one fixed unadapted model. All individual correct counts appear in Appendix~\ref{app:seeds}.}
+\label{tab:matrix}
+\end{table*}
 
-All three registered seeds are complete (Table~\ref{tab:pilot}). Internal correct counts are 54, 51 and 51 out of 64, compared with 42/64 for the base model. Mean accuracy is $81.25\%$ with sample SD 2.71 percentage points. The seed-averaged change is $+15.63$ points; its screenshot-cluster bootstrap interval, conditional on these three trained models, is $[6.77,25.00]$. Because the cohort contains only three source sessions, this interval must not be interpreted as uncertainty over new application sessions.
+All 64 registered training/evaluation cells are complete. Canonical rescoring verifies 17,368 endpoint predictions, including every condition and seed. Table~\ref{tab:matrix} reports the complete matrix; no endpoint or checkpoint is selected for a favorable outcome.
 
-Public mobile correct counts are 425, 424 and 414 out of 501, compared with the base model's 425/501. Mean accuracy is $84.03\%$ with sample SD 1.21 points. The mean change is $-0.80$ points, with a conditional screenshot-cluster interval of $[-2.89,1.16]$. This study establishes no public-mobile improvement and does not establish a training-seed-population degradation either. Invalid outputs decrease from the base model's eight to zero, zero and one, respectively. Better output formatting does not imply better aggregate grounding.
+\paragraph{Internal adaptation and public transfer.}
+Short-target training yields internal correct counts of 54, 51 and 51, versus the base model's 42/64: mean 81.25\%, SD 2.71 points, and change $+15.63$ points with conditional screenshot-bootstrap interval $[6.77,25.00]$. This reproduces the original replication. Recovered-step and template means are 78.13\% and 77.60\%, whereas OS-Genesis reaches 63.02\%. Because this cohort contains only three sessions, these differences do not establish generalization to new sessions or a causal ranking of data sources.
 
-\IfFileExists{generated/replication_v1a/replication.pdf}{
+On public mobile, every training condition's mean is below the base model's 84.83\%. Short-target correct counts are 425, 424 and 414 out of 501, with mean 84.03\% and change $-0.80$ points, interval $[-2.89,1.16]$. The recovered-step, template and OS-Genesis means are 83.63\%, 84.17\% and 84.36\%, respectively.
+
+Desktop point estimates increase: short-target correct counts of 214, 215 and 216 out of 334, compared with the base model's 205, give 64.37\% versus 61.38\%, a $+2.99$-point change with interval $[-0.39,6.42]$. Web means also increase modestly; short-target change is $+0.76$ points, interval $[-1.90,3.39]$, and OS-Genesis change is $+2.21$, interval $[-0.62,5.04]$. Across all four conditions and three public endpoints, every mean-versus-base interval includes zero. The finite-benchmark score increases are observed for these fixed checkpoints; the intervals do not establish positive effects beyond the evaluated screenshot sample or equivalence.
+
+\paragraph{Recovered descriptions are not automatically better supervision.}
+The recovered-step mean is lower than the short-target mean on all four endpoints in this configuration. Additional template wording gives no consistent advantage either. This does not establish that intent is ineffective: the legacy text's semantic fidelity is unverified, and meaning, specificity, length and contextual dependence change together. The source comparison additionally changes applications and language. The matrix cannot isolate provenance or annotation quality as a single causal factor.
+
+On the registered primary transfer endpoints, recovered step minus short target is $-1.40$ points on desktop, with pooled conditional interval $[-2.98,0.10]$, and $-0.23$ on web, interval $[-1.59,1.08]$. These do not establish a recovered-text advantage or equivalence. The internal difference is $-3.13$ points, interval $[-6.77,-0.52]$, conditional on the three sessions rather than a new-session population.
+
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{generated/replication_v1a/replication.pdf}
-\caption{Paired accuracy changes for every registered seed. Error bars are screenshot-cluster bootstrap intervals conditional on each trained model. Internal intervals do not measure uncertainty over new source sessions. No seed is selected for the headline result.}
-\label{fig:replication}
+\includegraphics[width=\textwidth]{generated/matrix_v2b/matrix.pdf}
+\caption{Every matrix condition and endpoint. Gray points show individual training seeds; blue points and bars show their mean change and paired screenshot-bootstrap interval, conditional on these fixed models. All panels share the same horizontal scale. Intervals are exploratory and unadjusted for multiple comparisons; internal intervals do not represent new-session uncertainty.}
+\label{fig:matrix}
 \end{figure*}
-}{}
 
-The seed-42 training run completes 128 updates in approximately 449 seconds on one RTX 5070 Ti laptop GPU. Peak allocated tensor memory is 8.12 GiB; peak PyTorch reserved memory is 12.57 GiB. Reserved memory is not a measurement of physical resident GPU memory, and Windows shared-memory use was not measured. We do not infer an inference-speed advantage from timings collected under uncontrolled cache and background-load conditions.
+\subsection{Response validity and score accounting}
 
-\paragraph{Pending expanded evidence.}
-The four-condition instruction/reference matrix is not yet complete in this draft. Its absence prevents a conclusion about intent retention, superiority over the external reference, or transfer to desktop/web. Pending cells are not estimated or filled from pilot trends.
+An exploratory audit separately counts responses without a supported complete point array and out-of-bounds coordinates, without changing the parser or any primary score. Base invalid counts are 8/501 mobile, 0/64 internal, 13/334 desktop and 23/437 web. Desktop includes eight missing supported complete point arrays and five numeric bounds failures; these are not all formatting errors.
+
+Each short-target desktop model correctly locates eight examples whose base response was invalid. Changes on the previously valid examples sum to $+1,+2,+3$ correct cases, producing total gains $+9,+10,+11$. This accounting shows that response-validity changes accompany much of the observed desktop gain. It is not a causal format-only intervention: corrected coordinates can also reflect visual or geometric adaptation. Mobile invalidity decreases while aggregate grounding fails to improve. Conversely, internal base outputs are already valid, so its gains cannot be explained by eliminating invalid base responses. No cases are removed from any headline denominator.
+
+\paragraph{Compute and follow-up status.}
+The target seed 42 training loop completes 128 updates in approximately 449 seconds on one RTX 5070 Ti laptop GPU. Peak allocated tensor memory is 8.12~GiB; peak PyTorch reserved memory is 12.57~GiB. Reserved memory is not physical resident GPU memory, and Windows shared-memory use was not measured. Cache and background load are uncontrolled, so these timings do not establish an inference-speed or collection-cost advantage. All three label-pairing runs are complete; the human-demonstration reference remains incomplete in this draft.
 
 \subsection{Exploratory within-image instruction contrasts}
 
-Using the existing public predictions, we select all unordered pairs with different instruction hashes on the same screenshot and strictly separated closed target boxes. Touching boxes are excluded; invalid predictions remain incorrect. This yields 385 pairs on 143 screenshots. A pair is jointly correct only when both instructions locate their own targets. We average this fraction within each screenshot before averaging screenshots; a secondary summary weights pairs equally. Neither distinct strings nor disjoint annotated boxes independently validate the instructions' semantics.
+Using the existing target-versus-base replication predictions, we select all unordered pairs with different instruction hashes on the same screenshot and strictly separated closed target boxes. Touching boxes are excluded; invalid predictions remain incorrect. This yields 385 pairs on 143 screenshots. A pair is jointly correct only when both instructions locate their own targets. We average this fraction within each screenshot before averaging screenshots; a secondary summary weights pairs equally. Neither distinct strings nor disjoint annotated boxes independently validate the instructions' semantics. Expanded-condition diagnostics await the complete follow-up exports.
 
 Relative to base, the three fixed target models' mean change is $-0.29$ percentage points under screenshot weighting, with a paired screenshot-bootstrap interval of $[-4.20,3.73]$. Under pair weighting, the change is $+2.34$ points with interval $[-1.31,6.22]$. Each resample uses identical screenshot draws for both conditions and recomputes the pair-weighted ratio. Screenshots have between one and ten eligible pairs, so the summaries answer different questions. Both are reported; neither establishes improved instruction understanding. These intervals are conditional on the fixed models, exploratory and unadjusted for multiple comparisons.
 
 \paragraph{Independent language-fidelity audit materials.}
 A separate stratified sample of 64 training cases has been frozen before any new human ratings. Two planned raters each receive 128 shuffled instruction items on pre-action screens, with source, original click/box, subsequent screens and model outcomes masked. Repeated screenshots can reveal pairing, so this is not complete blinding. Actual new ratings remain absent. The prepared materials do not establish instruction fidelity and cannot resolve the legacy descriptions' authoring chronology.
 
-\section{Controlled State-Equivalence Probe}
+\paragraph{Implementation boundary.}
+An owned Android fixture supplies 42 baseline state pairs and 30 post-diagnosis regression pairs (Appendix~\ref{app:state}). The probes show that observable restoration acceptance can disagree with app-private task state and verify specific control-state repairs. They neither execute a real-app recovery policy nor connect restoration errors causally to the training results.
 
-We instantiate 42 fixed state pairs in an offline Android application, crossing seven conditions with six deterministic content variants. The verifier receives actual ADB screenshots and UI hierarchies. A separate app-private JSON projection records tab, quantity, filter, title and confirmation state; the changing update banner is excluded as task-irrelevant. Twelve pairs are oracle-equal and 30 are oracle-different. No model judges the oracle labels.
+\section{Label-Pairing Diagnostic}
+\label{sec:pairing}
 
-The baseline simple verifier accepts 12/30 oracle-different pairs; the baseline relaxed verifier accepts 24/30. Both accept all 12 oracle-equal pairs. Selected-tab changes are rejected by both. Quantity changes and hidden-filter changes are accepted by both; title changes and additional confirmation text are accepted by the relaxed verifier. The raw fixture condition called \texttt{modal} adds confirmation text; it is not a native blocking Android dialog, and its name must not be used to infer dialog-handling performance.
+All three registered runs are complete (Table~\ref{tab:pairing}). On the primary internal endpoint, mean accuracy falls from 81.25\% for aligned targets to 6.77\% for permuted labels: a paired change of $-74.48$ points, with seed-difference SD 0.90. On secondary public mobile, the means are 84.03\% and 21.96\%, a change of $-62.08$ points with SD 1.58. Every permuted cell has zero invalid coordinate responses. All runs retain 128 finite loss records and finite, nonzero saved LoRA updates.
 
-These counts characterize deliberate counterexamples, not the prevalence of recovery errors in real applications. The probe does not execute a recovery policy or measure completed user tasks. It shows that operational acceptance cannot stand in for independent task-state equality. All six hidden-filter pairs have identical hierarchies; three also have identical full screenshot pixels. The fixture defines a different subsequent confirmation outcome for the hidden filter, but the probe does not execute that confirmation as a task-success measurement. A visual threshold alone cannot guarantee equality of the private state.
+The experiment establishes substantial sensitivity to this fixed label-pairing intervention in this configuration. Its per-stratum label multiset and visual/action evidence remain unchanged. It does not prove that every replacement is semantically wrong, that recovered step descriptions are faithful, or that correctly paired language has an equally large positive effect: contradictory supervision can damage an existing model. The single permutation also leaves permutation-level variation unmeasured. These results do not rank data-collection sources or establish better multi-step task success.
 
-After freezing this baseline probe and its source, two additional implementation gaps were verified with regression tests: changed checkable-control state and changed editable text could both be accepted when the remaining fingerprints agreed. A separate diagnostic regression fixture uses actual Android CheckBox and EditText views, an app-private oracle and 30 fixed pairs. The frozen old verifier accepts all 18 oracle-different pairs; the repaired verifier accepts six, all hidden-filter cases. Both accept all 12 oracle-equal pairs. This fixture was designed after diagnosis and is not unseen distributional validation. The implementation labels its restoration rates as local acceptance measures. These repairs are not a new recovery algorithm and establish no real-app task-success improvement.
+\begin{table*}[t]
+\centering
+\small
+\input{tables/negative_control_v3.tex}
+\caption{Complete fixed-permutation diagnostic. Correct counts list seeds 42/43/44; each seed uses the same endpoint denominator. The final column is mean paired accuracy change and sample SD across the three seed differences, in percentage points. Internal is primary and mobile secondary; the single permutation is not three independent permutations.}
+\label{tab:pairing}
+\end{table*}
 
 \section{Interpretation and Scope}
 
-The replication supports feasibility of local lightweight adaptation and a within-cohort improvement across three seeds. It does not show improved public-mobile grounding. More generally, an internal improvement can reflect adaptation to interface, language or target-expression distributions; it need not imply better transferable intent understanding.
+The complete matrix supports local lightweight adaptation and internal improvements for the three local text formulations. Short-target scores increase on the fixed desktop and web test sets for all three seeds, while the screenshot-resampling evidence for broader transfer remains inconclusive. Internal changes can reflect adaptation to interfaces, language, coordinates or target-expression distributions; they need not imply better transferable intent understanding. Source and response-validity differences remain competing explanations, not identified causal mechanisms.
 
 The same distinction applies to collection statistics. Counts of published paths, operational success flags and evaluator scores measure different constructs. Historical run folders contain mixed derived, partial and leaf artifacts; without a canonical trajectory manifest they cannot justify an exact unique-corpus claim. Historical human-agreement statistics are excluded from this draft because the retained scoring versions lack a resolved annotation/correction provenance chain. This exclusion is an evidence boundary, not an inference about why the versions differ.
 
-The registered interventions may support a useful replication or diagnostic result. Establishing an ACL-level contribution will additionally require a clear distinction from the directly related studies, adequate independent evidence and an appropriately scoped conclusion. Engineering correctness fixes will not be described as new empirical discoveries.
+The paired tests answer different questions. The permutation establishes sensitivity to one training-pair intervention; the text-formulation matrix tests whether the recovered descriptions add value under the fixed budget. Their results can coexist without establishing a lexical or relational reasoning mechanism. Ambiguity, dependence on unavailable context, target specificity and limited adaptation capacity remain possible explanations for the recovered-text result. Independent semantic judgments are needed to assess the first explanations; the current model scores cannot supply that missing evidence.
 
 \section{Conclusion}
 
-The current audit separates physical action evidence, instruction provenance and semantic task acceptance in an interaction-derived GUI pipeline. Its completed replication demonstrates an internal gain without established public-mobile improvement; the controlled state probe exposes a further distinction between observable acceptance and task-state equality. A fixed comparison matrix is underway to test recovered instructions and a public synthetic-data reference. The final scientific conclusion is deferred until those results and the integrity review are complete.
+The audit separates execution evidence, instruction provenance and semantic acceptance. Its completed four-condition matrix shows internal adaptation and observed desktop/web score increases, with inconclusive screenshot-resampling intervals for broader public transfer; registered direct contrasts do not establish a recovered-description advantage. A fixed label permutation substantially damages grounding despite valid coordinate responses, demonstrating sensitivity to that intervention rather than authenticating legacy intent. Response accounting and a controlled state probe clarify further evidence boundaries. Original human-demonstration results and independent language-fidelity ratings remain incomplete.
 
 \section*{Limitations}
 
-The completed replication uses one model, three training seeds and 512 examples; the broader instruction/reference matrix is still pending in this draft. Internal evaluation covers only three sessions and lacks independent semantic task labels. The local source data are mostly Chinese, while the public instructions are mostly English. Application aliases and different instruction distributions further limit attribution. Exact pixel deduplication cannot remove every near duplicate or exclude pretraining contamination.
+The complete instruction/reference matrix and pairing diagnostic use one model, three training seeds and 512 examples per condition at one optimization budget. The pairing diagnostic has one fixed permutation, and the human-reference study remains pending in this draft. Internal evaluation covers only three sessions and lacks independent semantic task labels. The local data are mostly Chinese, whereas public instructions are mostly English. Application aliases and unmatched source distributions limit attribution. Exact pixel deduplication cannot remove every near duplicate or exclude pretraining contamination.
 
 Recovered intent provenance does not validate instruction fidelity. Public grounding evaluates individual spatial actions, not multi-step planning or user task completion. The controlled state probe is deliberately constructed and cannot estimate real-app failure prevalence. Its hidden-state cases illustrate partial observability rather than a failure that a visual heuristic could always correct.
 
 Historical corpus totals, human agreement and recovery rates are not carried forward without independent provenance. The source and result release must undergo privacy, licensing and anonymity review. Author declarations and the final artifact availability statement remain to be completed before submission.
 
 \section*{Ethical Considerations}
+
+GUI automation can expose account content or issue unintended actions. The released implementation is intended for controlled research on authorized devices; these experiments do not establish deployment safety. Predominantly Chinese local interfaces and mostly English public instructions also limit representation, and we make no demographic-fairness or measured-energy claim.
+
+The pinned release cards declare Apache-2.0 for ScreenSpot-v2 and MIT for OS-Genesis mobile data.\footnote{Provider cards: \url{https://huggingface.co/datasets/os-copilot/ScreenSpot-v2} and \url{https://huggingface.co/datasets/OS-Copilot/OS-Genesis-mobile-data}. Exact revisions and source hashes accompany the artifact.} The Qwen weights use the Qwen Research License Agreement. These notices do not establish permission to redistribute every underlying application screen or private record.
 
 Recorded mobile interfaces can contain personal information and account-specific content. Raw private trajectories, credentials and device identifiers are excluded from the public source package. Public assets are referenced at pinned revisions with provider attribution; collection consent and redistribution rights require author confirmation. No new actions on a personal phone are needed for the current study. The controlled probe uses an owned headless emulator and an offline fixture application. The study makes no claim of an external human evaluation where provenance is unresolved. Model-assisted coding, analysis and drafting require author verification and disclosure in the final responsible-research checklist.
 
@@ -192,6 +224,45 @@ Recorded mobile interfaces can contain personal information and account-specific
 
 Training and scoring code, frozen registrations, decoded screenshot hashes and per-example model outputs are retained locally. Each complete checkpoint has an explicit completion marker. Matrix execution freezes the trainer and dataset manifests before launching subprocesses, binds reused outputs to their generation metadata and adapter hashes, and recomputes hit decisions with the canonical parser. Partial runs and invalid outputs are retained rather than counted as successful experiments.
 
-The remaining reproducibility deliverables are the full matrix tables, dataset distribution and token-cost summaries, an anonymous result/source archive, and a fresh final integrity audit. A compilable PDF does not resolve these scientific gates.
+The public matrix export contains 39 cells and 16,536 records: base plus four three-seed conditions on each public endpoint. A CPU entry verifies hashes, point-in-box decisions and matched annotations/preprocessing, reproducing 12 condition summaries and nine registered public trained-condition contrasts. An isolated source export outside the development checkout reproduces the report byte-for-byte using the existing Python 3.12 environment, without reinstalling dependencies. Parser replay is available for 15,432 coordinate-only raw responses. For 1,104 withheld responses, the points support scoring only. This does not regenerate predictions or reconstruct private screenshots.
+
+Matrix tables and all-seed counts accompany distribution/token audits. Complete follow-up exports, final software/data archives and integrity review remain pending.
+
+\section{All Matrix Seeds}
+\label{app:seeds}
+
+Table~\ref{tab:allseeds} retains every model's correct count on the unchanged evaluation sets.
+
+\begin{table*}[t]
+\centering
+\small
+\input{tables/matrix_v2_seeds.tex}
+\caption{Correct counts for every fixed final checkpoint and the base model. Denominators in the header remain unchanged across seeds and conditions. These are the same predictions underlying Table~\ref{tab:matrix}; no additional test examples are implied by model repetition.}
+\label{tab:allseeds}
+\end{table*}
+
+\section{Registered Trained-Condition Contrasts}
+\label{app:contrasts}
+
+Table~\ref{tab:contrasts} reports all three registered trained-condition comparisons on every endpoint. Pooled intervals average each fixed three-model set before paired screenshot resampling; this analysis extension was computed after outcomes were available. No model repetition increases the test denominator.
+
+\begin{table*}[t]
+\centering
+\small
+\input{tables/registered_matrix_contrasts.tex}
+\caption{All registered trained-condition contrasts, in percentage points. SD describes the three matched seed accuracy differences; intervals describe screenshot resampling conditional on the fixed models. Every endpoint is retained, with unadjusted exploratory intervals. Internal covers three sessions; source differences do not identify a causal ranking of data quality.}
+\label{tab:contrasts}
+\end{table*}
+
+\section{Controlled State-Equivalence Probe}
+\label{app:state}
+
+We instantiate 42 fixed state pairs in an offline Android application, crossing seven conditions with six deterministic content variants. The verifier receives actual ADB screenshots and UI hierarchies. A separate app-private JSON projection records tab, quantity, filter, title and confirmation state; the changing update banner is excluded as task-irrelevant. Twelve pairs are oracle-equal and 30 are oracle-different. No model judges the oracle labels.
+
+The baseline simple verifier accepts 12/30 oracle-different pairs; the baseline relaxed verifier accepts 24/30. Both accept all 12 oracle-equal pairs. Selected-tab changes are rejected by both. Quantity changes and hidden-filter changes are accepted by both; title changes and additional confirmation text are accepted by the relaxed verifier. The raw fixture condition called \texttt{modal} adds confirmation text; it is not a native blocking Android dialog, and its name must not be used to infer dialog-handling performance.
+
+These counts characterize deliberate counterexamples, not the prevalence of recovery errors in real applications. The probe does not execute a recovery policy or measure completed user tasks. It shows that operational acceptance cannot stand in for independent task-state equality. All six hidden-filter pairs have identical hierarchies; three also have identical full screenshot pixels. The fixture defines a different subsequent confirmation outcome for the hidden filter, but the probe does not execute that confirmation as a task-success measurement. A visual threshold alone cannot guarantee equality of the private state.
+
+After freezing this baseline probe and its source, two additional implementation gaps were verified with regression tests: changed checkable-control state and changed editable text could both be accepted when the remaining fingerprints agreed. A separate diagnostic regression fixture uses actual Android CheckBox and EditText views, an app-private oracle and 30 fixed pairs. The frozen old verifier accepts all 18 oracle-different pairs; the repaired verifier accepts six, all hidden-filter cases. Both accept all 12 oracle-equal pairs. This fixture was designed after diagnosis and is not unseen distributional validation. The implementation labels its restoration rates as local acceptance measures. These repairs are not a new recovery algorithm and establish no real-app task-success improvement.
 
 \end{document}

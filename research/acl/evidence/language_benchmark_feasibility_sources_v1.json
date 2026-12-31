@@ -1,0 +1,56 @@
+{
+  "scope": "Prospective resource feasibility only; not a registered new experiment, new benchmark result or independent human annotation",
+  "recorded_on": "2026-12-31",
+  "candidate": "figai/GUI-Perturbed",
+  "revision": "727c857bcf7cf3b4077773aefd6e3ab8295c0ed7",
+  "private": false,
+  "gated": false,
+  "declared_license": "cc-by-4.0",
+  "source_documents": {
+    "README.md": {
+      "url": "https://huggingface.co/datasets/figai/GUI-Perturbed/resolve/727c857bcf7cf3b4077773aefd6e3ab8295c0ed7/README.md",
+      "bytes": 9005,
+      "sha256": "6105d4c240dd71a698fe63b501aa74c2c2478455dbbd03313abb7ccc81ce237e"
+    },
+    "eval.yaml": {
+      "url": "https://huggingface.co/datasets/figai/GUI-Perturbed/resolve/727c857bcf7cf3b4077773aefd6e3ab8295c0ed7/eval.yaml",
+      "bytes": 173,
+      "sha256": "119930290bb21bcceb3f3a2b22d4f738ce5d0eb4531652cb7e7ad0dde348e30a"
+    },
+    "provider_metadata.json": {
+      "url": "https://huggingface.co/api/datasets/figai/GUI-Perturbed/revision/727c857bcf7cf3b4077773aefd6e3ab8295c0ed7",
+      "bytes": 2946,
+      "sha256": "db0a0bb754f8009990019d5ffafd6051fb73eb812c21dc1924b1dacc65cdd5ec"
+    }
+  },
+  "declared_eval_rows": 3120,
+  "declared_download_bytes": 1524332822,
+  "metadata_only": true,
+  "benchmark_images_downloaded": false,
+  "new_gpu_evaluation_registered": false,
+  "shape_example": {
+    "scope": "CPU-only shape calculation for the single public viewer example; no image download or model generation",
+    "original_size": [
+      1920,
+      1080
+    ],
+    "input_size": [
+      728,
+      392
+    ],
+    "factor": 28,
+    "min_pixels": 50176,
+    "max_pixels": 301056,
+    "actual_input_pixels": 285376
+  },
+  "contexttwin_status": "Formal paper verified in model-assisted review; download, data license, official test manifest and complete input protocol not verified. No inference that resources do not exist.",
+  "contexttwin_source": "https://aclanthology.org/2026.realm-1.100/",
+  "limitations": [
+    "Counts and license are provider declarations, not local verification of all Parquet rows or image files.",
+    "One source image-size example is not a dataset-wide resolution distribution or a visibility audit.",
+    "Provider API response counters can change; that response hash records this observation, while README/eval.yaml are revision-pinned.",
+    "Mind2Web-derived variants share source contexts; neither independence across all rows nor training/pretraining non-overlap is established.",
+    "No candidate resource replaces actual AutoSearch language-fidelity ratings or completion of the frozen v2/v3/v4 studies.",
+    "Browser access to pinned documentation returned internal errors; public unauthenticated provider resolve/API requests succeeded with unchanged TLS verification."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "working_draft_build_and_visual_check_passed_not_submission_ready",
+  "recorded_on": "2026-12-31",
+  "pdf_sha256": "c33d79f0bb8a0ff4a26b22b82eabaffc94ae9c16bfbc5db8386ba4b28d3535ab",
+  "pdf_bytes": 221419,
+  "pages": 10,
+  "main_content_last_page": 7,
+  "limitations_first_page": 7,
+  "final_log_sha256": "7c97f0f843429ab9bb7b39685983519259a24146630b3c73b486a0f78d2e8003",
+  "undefined_citations_or_references_in_final_log": false,
+  "overfull_boxes_in_final_log": false,
+  "pdf_metadata_author": "",
+  "page_size": "A4",
+  "visual_inspection": "All ten page views covered. Current pages1-7 have PNG bytes identical to the individually inspected v11 renders; current pages8-10 were separately inspected. No clipping, overlap or unreadable figure/table found; page8 shows corrected SeeClick author and provider-card footnote.",
+  "updates": [
+    "Synatra distinguished from autonomous exploration and OS-Genesis thought-to-grounding conversion described as this project's choice",
+    "Controlled-research intended use, unintended-action risks, representation limits and qualified provider notices added",
+    "SeeClick fifth author corrected against the published PDF byline, corroborated by independent model-assisted source review"
+  ],
+  "limitations": [
+    "Model-assisted visual and source review, not external human peer review",
+    "Working-draft and not-for-submission labels remain",
+    "Follow-up controls, actual human ratings, final scientific contribution assessment and full anonymous artifact integrity review remain incomplete",
+    "This record describes current PDF bytes, not the older published code-only snapshot or v6 archive"
+  ]
+}

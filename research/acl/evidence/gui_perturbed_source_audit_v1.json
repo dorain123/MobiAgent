@@ -1,0 +1,117 @@
+{
+  "status": "source_structure_checked_no_model_evaluation",
+  "recorded_at_utc": "2026-12-31T01:22:25.435081+00:00",
+  "dataset": "figai/GUI-Perturbed",
+  "revision": "727c857bcf7cf3b4077773aefd6e3ab8295c0ed7",
+  "provider_metadata_sha256": "3f32fc0f8d24da48f2c94016c9da655b4cc0e1693299c6585f2aeb4c69be78cb",
+  "source_files": {
+    "data/eval-00000-of-00004.parquet": {
+      "sha256": "3a493baca57d6e07b49fa14a396624cb2726a9da246406398634a095928c5c95",
+      "bytes": 365360776
+    },
+    "data/eval-00001-of-00004.parquet": {
+      "sha256": "ef775e769454a7bdb7c779b9c105ac3af8e8073d4cbec08d35a6efc211e0d8e9",
+      "bytes": 361744718
+    },
+    "data/eval-00002-of-00004.parquet": {
+      "sha256": "1fa745ff951ac438690fb253b6f4559358d61dcbe3cc0465da9ea776fc3c343f",
+      "bytes": 404057654
+    },
+    "data/eval-00003-of-00004.parquet": {
+      "sha256": "808fee33f3deeb1ce7ca3da748644fd0afb38c99cb4dca1246a67eb27045637c",
+      "bytes": 393169674
+    }
+  },
+  "reader": {
+    "pyarrow": "25.0.0",
+    "pillow": "11.1.0",
+    "cpu_threads": 1
+  },
+  "total_rows": 3120,
+  "unique_source_tasks": 283,
+  "unique_task_step_contexts": 390,
+  "condition_rows": [
+    {
+      "visual_variant": "original",
+      "instruction_type": "direct_query",
+      "rows": 390
+    },
+    {
+      "visual_variant": "original",
+      "instruction_type": "relational_query",
+      "rows": 390
+    },
+    {
+      "visual_variant": "precision",
+      "instruction_type": "direct_query",
+      "rows": 390
+    },
+    {
+      "visual_variant": "precision",
+      "instruction_type": "relational_query",
+      "rows": 390
+    },
+    {
+      "visual_variant": "style",
+      "instruction_type": "direct_query",
+      "rows": 390
+    },
+    {
+      "visual_variant": "style",
+      "instruction_type": "relational_query",
+      "rows": 390
+    },
+    {
+      "visual_variant": "text_shrink",
+      "instruction_type": "direct_query",
+      "rows": 390
+    },
+    {
+      "visual_variant": "text_shrink",
+      "instruction_type": "relational_query",
+      "rows": 390
+    }
+  ],
+  "pair_checks": {
+    "context_visual_pairs": 1560,
+    "original_context_pairs": 390,
+    "duplicate_query_keys": 0,
+    "incomplete_query_pairs": 0,
+    "encoded_image_or_box_mismatches": 0,
+    "invalid_boxes": 0,
+    "empty_instructions": 0
+  },
+  "original_images": {
+    "rows": 780,
+    "unique_encoded_images": 388,
+    "encoded_images_shared_by_multiple_tasks": 1,
+    "format_counts": {
+      "PNG": 780
+    },
+    "mode_counts": {
+      "RGB": 778,
+      "RGBA": 2
+    },
+    "size_counts": {
+      "1920x1080": 780
+    },
+    "target_width_range_pixels": [
+      7.796875,
+      1800
+    ],
+    "target_height_range_pixels": [
+      12,
+      292
+    ],
+    "fully_outside_boxes": 0,
+    "boxes_extending_outside_image": 0
+  },
+  "limitations": [
+    "No new model predictions, training, semantic human ratings or evaluation protocol registration.",
+    "Pair checks use unchanged provider instructions, encoded image bytes and numeric boxes; they do not authenticate instruction semantics.",
+    "Original-image format/size checks read headers, not decoded-pixel overlap or semantic readability. Encoded-image identity is not a general pixel-deduplication test.",
+    "Visual and query variants share task/step sources; rows and pairs are not independent scenes. Source/pretraining overlap and resolution/anchor visibility remain unverified.",
+    "Every source row is counted; no model-outcome filtering or label correction is applied."
+  ],
+  "script_sha256": "45ea191ed02cc8ea7a9e2b6df40e8cdad11c1c8bb98827b790471c3f5de580b3"
+}

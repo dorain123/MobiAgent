@@ -1,0 +1,608 @@
+{
+  "status": "recorded_loop_inventory_not_total_project_compute",
+  "scopes": [
+    "local_training",
+    "replication_v1",
+    "matrix_v2",
+    "negative_control_v3"
+  ],
+  "records": [
+    {
+      "source": "local_training/autosearch_lora/completed.json",
+      "sha256": "2b1f27ecb4357011a9005c02f9a3411169a5a07e6e7f23f7868f7abe477777c3",
+      "kind": "training_loop",
+      "coordinate_space": "unspecified",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 464.0549252999999
+    },
+    {
+      "source": "local_training/autosearch_native_lora/completed.json",
+      "sha256": "58c90f3cd993e9bb24d79d04fb75758d4d9f4b7f126d605fc4b3368d5c0047a2",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 449.14702579999994
+    },
+    {
+      "source": "local_training/base_native_internal/summary.json",
+      "sha256": "75b093199927c6e4e4ed598a421cb9ad6bb9076b73e120a37ea359e7f8197890",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 122.74163490000001
+    },
+    {
+      "source": "local_training/base_native_screenspot/summary.json",
+      "sha256": "d329731ef873ac6f1a2f2d0a304af1bf2ee7a6db8293e8438b669bf6ad49d865",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 1088.3681920000001
+    },
+    {
+      "source": "local_training/lora_native_internal/summary.json",
+      "sha256": "86cb8d2a51eab646900af463e0453c89db215b15a3551b98ac2c6cc6713c2a58",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 95.51457579999988
+    },
+    {
+      "source": "local_training/lora_native_screenspot/summary.json",
+      "sha256": "b2e0d01e932859b3e7f73f01bd11c9bee237e852b76d87588ea45412a0d914df",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 773.8306886999994
+    },
+    {
+      "source": "local_training/smoke_lora/completed.json",
+      "sha256": "f987ebbe5e395204781b35604be4f9842ee5990e64d2d6e20fc5a862712fb385",
+      "kind": "training_loop",
+      "coordinate_space": "unspecified",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 2.936284599999908
+    },
+    {
+      "source": "replication_v1/seed_43/internal/summary.json",
+      "sha256": "436940abbe5ad413c168267d99a01c00da7ec7e172e7b7fd5b4b90146023556f",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 132.29648350000025
+    },
+    {
+      "source": "replication_v1/seed_43/public/summary.json",
+      "sha256": "2aada2935f6ed3440abbab6aecd907b926e36adc763bbcd670879f3b49c83c6f",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 778.8838256999998
+    },
+    {
+      "source": "replication_v1/seed_43/train/completed.json",
+      "sha256": "8e8dcd0493bed459a24912cf0e62841aea4acf1bc67fe0e12ffc7e6de1c79fb6",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 367.71189369999956
+    },
+    {
+      "source": "replication_v1/seed_44/internal/summary.json",
+      "sha256": "45185052f1f38efeeadef5e40bc67338fceac1bb8115a72e4fd026af66412373",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 131.86535209999965
+    },
+    {
+      "source": "replication_v1/seed_44/public/summary.json",
+      "sha256": "89cde8b84139b030ca4fdad79a9a54bc510b2fb31c149b02d44a384d7b309830",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 1091.2699193999997
+    },
+    {
+      "source": "replication_v1/seed_44/train/completed.json",
+      "sha256": "cd594b79a84ca18336303d654f27ba8bd37609527abaa0b426ce84c3c7711af2",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 469.7961892000003
+    },
+    {
+      "source": "matrix_v2/base/desktop/summary.json",
+      "sha256": "76ba81adc7b38e16998d7cff0f2d1a827997ac0ccc2ab5f3b0f31c99d32a36bc",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 997.535179999999
+    },
+    {
+      "source": "matrix_v2/base/web/summary.json",
+      "sha256": "e4e42cfe58675a5aba3b9dcae0824d2aaaa2967d133a7d9ead5580bdbcf3ac61",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 1141.5515426000002
+    },
+    {
+      "source": "matrix_v2/intent/seed_42/desktop/summary.json",
+      "sha256": "eb4821c518808d7dda557b1a33857d999c2cd90f4f0a9e0087ab7055820de042",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 608.9497637999993
+    },
+    {
+      "source": "matrix_v2/intent/seed_42/internal/summary.json",
+      "sha256": "70a1d93bece467c5022bf56eb44e13b3fa42ede4f3e1a49416b7f221fe48337a",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 127.44139489999907
+    },
+    {
+      "source": "matrix_v2/intent/seed_42/mobile/summary.json",
+      "sha256": "bf89f2d0ad971a89a8a7f27cf98f814981bcd7f22e6b62c6f1e886a7e31edb70",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 1030.9677697999996
+    },
+    {
+      "source": "matrix_v2/intent/seed_42/train/completed.json",
+      "sha256": "710f9b36163228ae95ac6391586c3dd4e3d52c1c74285fcf87ab6dc437687d6b",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 512.9777890000005
+    },
+    {
+      "source": "matrix_v2/intent/seed_42/web/summary.json",
+      "sha256": "f366143027ea55bca2df3537c4a48a7a11802439b00b9a9061dc210d6756c474",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 725.2697172999997
+    },
+    {
+      "source": "matrix_v2/intent/seed_43/desktop/summary.json",
+      "sha256": "2916bd32d9100a639764d138342f6910f744e382fa89e0c476081a29b764855d",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 609.9714514000007
+    },
+    {
+      "source": "matrix_v2/intent/seed_43/internal/summary.json",
+      "sha256": "48f0303f08d5cf9cde22ce3a64ef31d1718a56b0f0428886f703169b724a9556",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 113.78366150000147
+    },
+    {
+      "source": "matrix_v2/intent/seed_43/mobile/summary.json",
+      "sha256": "db457331fccf74816ccdf06da20d6c3af47fb44691e22714f8af354ea3b3f138",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 982.5421887999983
+    },
+    {
+      "source": "matrix_v2/intent/seed_43/train/completed.json",
+      "sha256": "0fefbe20fc69bfc4551ec114cc0baf23b1ce67e70d89cc58c1d0d76227dfbf78",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 430.14808050000283
+    },
+    {
+      "source": "matrix_v2/intent/seed_43/web/summary.json",
+      "sha256": "3df9d67e9daa7b7cd8fdae1ea84951876e76962b5e702fe8fc06bd6b9b936bd5",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 820.7770017000003
+    },
+    {
+      "source": "matrix_v2/intent/seed_44/desktop/summary.json",
+      "sha256": "58c71687426d359eb3e3459a6db54e022a88fb66a8529b99565852b6aa6444fa",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 606.8906878000053
+    },
+    {
+      "source": "matrix_v2/intent/seed_44/internal/summary.json",
+      "sha256": "693fff8363186d2820e7639beea11ff391657bc8a0bb927d2035a2c6f7e7bfe4",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 119.16685140000482
+    },
+    {
+      "source": "matrix_v2/intent/seed_44/mobile/summary.json",
+      "sha256": "9107dcad9f3bac9eac263df8c92803df582046154b6e19faa91a2b52a39bccb5",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 912.6782082999998
+    },
+    {
+      "source": "matrix_v2/intent/seed_44/train/completed.json",
+      "sha256": "fd1a886bc57ddf12b428c9a7e955fbbf9c594c130d1022749676791079e4a45f",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 442.0482686999967
+    },
+    {
+      "source": "matrix_v2/intent/seed_44/web/summary.json",
+      "sha256": "002618467c9eaf4dd66edb993d292a9b7456e2d06025198b5c966b7049eefc3d",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 798.1831717000023
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_42/desktop/summary.json",
+      "sha256": "a89be5b51a8b5da15ec264b8fc581b1fabd7f5d04d60b16a00c8acb15ff57714",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 582.1423115999969
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_42/internal/summary.json",
+      "sha256": "ea792d5d82f7e9e51f8f1ac036232aa5d478abc828bcc90923d62dad01e109c0",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 112.21695120000004
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_42/mobile/summary.json",
+      "sha256": "25baff5232a913c9ac4b38fcf6887aa27cc0cd557456eab7efeb541cb3fe7ccc",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 897.3517309000017
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_42/train/completed.json",
+      "sha256": "666ced665a79053b2169873a830926a6241baef2f01877fcebae3a3ea59d76d9",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 430.04004650000206
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_42/web/summary.json",
+      "sha256": "73e67ae612fc411e6cbc73037b13981a8c575c08c910efb6f2728ce9a3cc7f59",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 804.5757045999999
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_43/desktop/summary.json",
+      "sha256": "b311382761434587b63f3abd1c0916087929067cd1cd2d4e21eca53731e3cbcd",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 586.6149469000011
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_43/internal/summary.json",
+      "sha256": "814995104a0aa49b4ffaab8e92ec5730dd33af332d2b039e6e79cd8559965cbd",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 112.39939519999825
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_43/mobile/summary.json",
+      "sha256": "519f4b8327595a898034912b89a4487a7cec1d54b68b8c846c778da59cb11f0e",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 911.6315381999993
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_43/train/completed.json",
+      "sha256": "77fdc9b3ad515367292cfc72d8276a5e1865ceef57f1375ca908f3f191c2a090",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 466.23939410000094
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_43/web/summary.json",
+      "sha256": "ea64b511dd6272cd6e33c9a01ea09a41ae8304dd541b696eb03ba5bc670ecd56",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 791.9763937999996
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_44/desktop/summary.json",
+      "sha256": "708c8e499c5f9427d0a476f382f3589f088713e475ddf1c07ed513ffa698ad3d",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 593.4440291999999
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_44/internal/summary.json",
+      "sha256": "6f469f302cbd403903de05ece64c622bfc42216154b0535d27adfaecf452cc04",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 110.61975019999954
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_44/mobile/summary.json",
+      "sha256": "11b352e823e6822d9b9c083f236c461e0804ef2d37c4d7532040fb23c5898a23",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 892.7581304999985
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_44/train/completed.json",
+      "sha256": "380e520ecbb72dba932f213a9b0ab669565eacdc93ff2322a1ed5ec516887beb",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 424.044206999999
+    },
+    {
+      "source": "matrix_v2/osgenesis/seed_44/web/summary.json",
+      "sha256": "9435ff2d245e24619677afc41ceb635617e1d4c7914424fac7c46ca1e2b0f8c2",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 807.9525374000004
+    },
+    {
+      "source": "matrix_v2/target/seed_42/desktop/summary.json",
+      "sha256": "d1c01432cfbd50e9c1767bc33c1a2b40ac83b7cf6f5736d596306119f2038625",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 649.833799
+    },
+    {
+      "source": "matrix_v2/target/seed_42/web/summary.json",
+      "sha256": "182565ff40762b29b5ee1e90f640839123075c0d583b8e8570623197030370a6",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 886.6009676000012
+    },
+    {
+      "source": "matrix_v2/target/seed_43/desktop/summary.json",
+      "sha256": "81fa85cd9d3899f065dafd566392f356c2b55ca6a8b01f5d0f951dfb6ca46990",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 587.1492476000021
+    },
+    {
+      "source": "matrix_v2/target/seed_43/web/summary.json",
+      "sha256": "546299eb01eb46c40d6eb650bd82ec8017ebfedea3ba8c5977e48b9034a6abd6",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 795.0102340000012
+    },
+    {
+      "source": "matrix_v2/target/seed_44/desktop/summary.json",
+      "sha256": "f9ff36ac906d6b910c69cf1880da239035514585f9745c80efc2dbbb43c42bcf",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 660.6805023999987
+    },
+    {
+      "source": "matrix_v2/target/seed_44/web/summary.json",
+      "sha256": "b853d6c4268eb4ed8c70d227c97a49db26c9db4fd42a3c40b1b6bd84b57b1136",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 896.8250996000061
+    },
+    {
+      "source": "matrix_v2/template/seed_42/desktop/summary.json",
+      "sha256": "9d33f1c3df469323d670198e24f74577680b2c3d80f4ecd459175468f5088989",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 569.4675338000015
+    },
+    {
+      "source": "matrix_v2/template/seed_42/internal/summary.json",
+      "sha256": "8a0f393ac180c9351a8604e91c0f5b1e9f054bbc53866fbb4991734430847735",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 95.46417560000191
+    },
+    {
+      "source": "matrix_v2/template/seed_42/mobile/summary.json",
+      "sha256": "0f94c84067ac29df00e88fd13ab711802e773e4a2f75696f4dfad5f66dc1b58c",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 783.7268775999983
+    },
+    {
+      "source": "matrix_v2/template/seed_42/train/completed.json",
+      "sha256": "1fb8413600f6d5766eb2bc4280e794d5172f97e08e8b0395d868453df7535369",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 421.2299862999971
+    },
+    {
+      "source": "matrix_v2/template/seed_42/web/summary.json",
+      "sha256": "5365c6b8430da2b5e53647e96b9c9060c584a4f50335b8a99ccea32e48a9aa93",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 817.4218786999991
+    },
+    {
+      "source": "matrix_v2/template/seed_43/desktop/summary.json",
+      "sha256": "7f451b6931c987305a729e9376199af4ed96e23202fdc5e867e0eedad01b90fc",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 606.3953316999978
+    },
+    {
+      "source": "matrix_v2/template/seed_43/internal/summary.json",
+      "sha256": "2f1f90bbfa36cc215ae150ce4fc47bc6c57b359972aa6df8927bcb4376ce40a1",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 112.38256340000225
+    },
+    {
+      "source": "matrix_v2/template/seed_43/mobile/summary.json",
+      "sha256": "6e28fd8f247c8de6b300937128fd6d5c49b2b33bd1f64ae6fd59271bc7642681",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 899.6985956999997
+    },
+    {
+      "source": "matrix_v2/template/seed_43/train/completed.json",
+      "sha256": "ad4fddc71e20914aea4a34272c003b353bec5ae59b01e57fcc4fc11d47d9cecb",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 475.1053252999991
+    },
+    {
+      "source": "matrix_v2/template/seed_43/web/summary.json",
+      "sha256": "dec6477f3fb1231eb85d22de19727effa385e3c9ddd4511cf9b9d2f56b1d53e0",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 858.1918393999986
+    },
+    {
+      "source": "matrix_v2/template/seed_44/desktop/summary.json",
+      "sha256": "b830fb2f68df2e4860c22f94c7bdadd9fa6d4c183bc2e8f53620e76cf480421d",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 587.8827036999937
+    },
+    {
+      "source": "matrix_v2/template/seed_44/internal/summary.json",
+      "sha256": "13406a1cf92f6e9012260c26b5e22dc3606d479d1f0b96b86ee62508e06130db",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 115.09057590000157
+    },
+    {
+      "source": "matrix_v2/template/seed_44/mobile/summary.json",
+      "sha256": "37ff1ff652a70f60f1c96a876fdd4bafa8dc8d04ab115b68ed0ad6837ff933c2",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 918.8329159000059
+    },
+    {
+      "source": "matrix_v2/template/seed_44/train/completed.json",
+      "sha256": "1a6c626a4e24286dfd8dbe0301e08480bdc6f635c6e1d536b4b5c6ce7ca9e114",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 393.0065229999964
+    },
+    {
+      "source": "matrix_v2/template/seed_44/web/summary.json",
+      "sha256": "d6fb99ea49274ff644d90edb8237a2ee2c06230ca677f84d869b6b3390f446b7",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 791.8967816000004
+    },
+    {
+      "source": "negative_control_v3/seed_42/internal/summary.json",
+      "sha256": "45a0a832f1ace7d5aa39c906b2271a71fb245ab34e8f0347a6c1dec3f5391939",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 112.47038630000316
+    },
+    {
+      "source": "negative_control_v3/seed_42/public/summary.json",
+      "sha256": "68b199ca491847d041ff3b6ea7dd402c34350b966a05f1b2d7f9a0f6cbd4714c",
+      "kind": "generation_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 915.7971099999995
+    },
+    {
+      "source": "negative_control_v3/seed_42/train/completed.json",
+      "sha256": "ea93ca961077ca5af15929ef374fd337db049ede6241301d101cc659ddbc7d0b",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 419.4287611999971
+    },
+    {
+      "source": "negative_control_v3/seed_43/train/completed.json",
+      "sha256": "0cd87c4f584d20c54e6a85e8eda72dfcd7f11df875e57967c11eb76568c24a6c",
+      "kind": "training_loop",
+      "coordinate_space": "pixels",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "elapsed_seconds": 413.5280633000002
+    }
+  ],
+  "timed_run_counts": {
+    "training_loop": 16,
+    "generation_loop": 54
+  },
+  "recorded_seconds": {
+    "training_loop": 6581.442763499992,
+    "generation_loop": 33674.98180230002
+  },
+  "recorded_loop_hours": 11.18234015716667,
+  "untimed_or_incomplete": [
+    {
+      "source": "local_training/base_screenspot/predictions.jsonl",
+      "kind": "generation_without_summary"
+    },
+    {
+      "source": "negative_control_v3/seed_43/public/predictions.jsonl",
+      "kind": "generation_without_summary"
+    }
+  ],
+  "cpu_rescoring_summaries_not_counted_as_new_generation": [
+    {
+      "source": "local_training/base_native_scored/summary.json",
+      "sha256": "9661a67fa01c4e44a4615e2d52506018621b1670754a635ec40a5cc34d2a3e35"
+    },
+    {
+      "source": "local_training/lora_native_scored/summary.json",
+      "sha256": "e025fb7dfb511781436f2fee8eb109f1886f055da740e79d1705e41b63f1771c"
+    }
+  ],
+  "limitations": [
+    "Includes all retained completed timer records within the explicit scopes, including coordinate-debug runs; no score-based selection.",
+    "Reused results are read from their original physical run directories, not counted again from study-state references. Distinct runs are not deduplicated merely for identical outputs.",
+    "Training timers start after model/optimizer setup and end before adapter serialization. Generation timers exclude model loading. Neither is complete process or GPU-reservation wall time.",
+    "Missing summaries, partial/failed starts, environment setup, downloads, collection, CPU analyses and waits have no complete budget here. Empty or unretained failed starts may not be discoverable.",
+    "This is a timestamp-free snapshot of recorded timers, not a complete project budget, energy measurement, carbon estimate or speed benchmark."
+  ],
+  "script_sha256": "fd62f7874c1077c8aa40012c8681c135af735ab16177f1def00c233cfb66a4d1"
+}

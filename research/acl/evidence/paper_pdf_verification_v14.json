@@ -1,0 +1,29 @@
+{
+  "status": "working_draft_build_and_visual_check_passed_not_submission_ready",
+  "recorded_on": "2026-12-31",
+  "pdf_sha256": "6a93a03a05d1a5ee9be22297b506393455d2834196acb831c1a5bfb333d68fdd",
+  "pdf_bytes": 245867,
+  "pages": 11,
+  "main_content_last_page": 8,
+  "limitations_first_page": 8,
+  "final_log_sha256": "1e6a129867b810cd5d093d9637beae4318332767495cbf449f22d5407968dd8e",
+  "undefined_citations_or_references_in_final_log": false,
+  "overfull_boxes_in_final_log": false,
+  "pdf_metadata_author": "",
+  "page_size": "A4",
+  "negative_control_table_sha256": "80f4ce4a02cfe1b576bf5cf478ce06fde677124a25c72939cf54a28ec38affbc",
+  "negative_control_results_sha256": "ae3bcbddf40c21a6634c0fcc8e24628e307b45c5f9bffc68793eb6f6af4e59cc",
+  "negative_control_health_sha256": "6813df498785f15a36b409410eca44646d005880ff01dcf7cae491224ee80925",
+  "visual_inspection": "All11 current Poppler PNG page renders individually inspected; no clipping, overlap or unreadable table/figure found. Complete pairing results in Section6/page7 and Table2/page8; all matrix seed counts and12 registered contrasts remain on page11.",
+  "updates": [
+    "Completed three-seed fixed-permutation diagnostic integrated into abstract, methods, results and conclusion",
+    "Correct counts and paired seed-difference mean/SD table match complete original summary",
+    "Independent model-assisted source and manuscript review checked the intervention, all3390 aligned/permuted rows, finite histories/adapters and interpretation boundaries"
+  ],
+  "limitations": [
+    "Internal primary endpoint covers only three source sessions and one fixed permutation; no permutation-population or source-quality causal claim",
+    "Model-assisted inspection and internal source review, not external human peer review",
+    "Original human-demonstration model results, actual language-fidelity ratings, final contribution assessment and full anonymous artifact audit remain incomplete",
+    "Working-draft/not-for-submission labels remain; this record does not describe older GitHub snapshots or archives"
+  ]
+}

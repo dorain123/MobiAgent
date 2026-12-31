@@ -1,0 +1,373 @@
+{
+  "study": "registered_matrix_contrasts_v1",
+  "plan_sha256": "1c2327c193778d9f1cb1171b9984cba43a5c586f54c4c2f4fb73ea932d46b931",
+  "registration_sha256": "04ccf92f77187f62f5632c133f096302445c65bff33ceca5b20dd3ad84ac517b",
+  "script_sha256": "dd5ee33b919ed390bf29b111c800dbd51f15ed829159753eecf44e15d426ad04",
+  "bootstrap_helper_sha256": "fdc38c176333cbd238b7e0f3167d996cd6bd60d7ef2df0bdc620791776abd653",
+  "sources": {
+    "target/seed_42/mobile": "fe2529d170aa32dca6e60d7584fa7ad99f3176d777a5ac3a32682f185e916d9e",
+    "target/seed_43/mobile": "a90950d1e1bc157912198efba42ccbc2aa5a0cdaa274720c712b43787b5188c0",
+    "target/seed_44/mobile": "d727499a6435de4b6eee0483c2ed36fea88bdf048ff9c3939a275ea78713665a",
+    "intent/seed_42/mobile": "176285d2f056e8de24930c1457ddfcf4e2e66135671f2bdd386184f421fcb4a1",
+    "intent/seed_43/mobile": "349f59b6e5791c48d56d8930c8b6bfa84e41fbc4ba312e870083cd96721f701b",
+    "intent/seed_44/mobile": "58f235a179ba5589f0433680c8b03a07b45b11bce03f22630a46a4b0f63a1191",
+    "template/seed_42/mobile": "a4251fd0ce6485ecb6d49b995e4ae992bbf74ca848b5cd39ca44b7f8184cc77c",
+    "template/seed_43/mobile": "303bba208ef287a25684eedc05f0af4b6045cdbbf138e8b9a8b1fd98bec7d223",
+    "template/seed_44/mobile": "145dc63a9b60156fcb3388275005080c4c0a2f9be4b42917fe05a39150ab983f",
+    "osgenesis/seed_42/mobile": "469b301b2a51c336820b19ac6b325ae0a4967a985d478057bbe7879b5c849d89",
+    "osgenesis/seed_43/mobile": "7b90c238243e4768b6619c749c2e1434786bc292deb4e59b5fa9e4c2d1d1613e",
+    "osgenesis/seed_44/mobile": "aafb2e8e756417c1b381369f2b5075b3e6a7cb792873875d3acd82abd85d87a0",
+    "target/seed_42/internal": "76703e2ba9c9d6d20ee632ba9ed06fc9b417cfaf3604ebf4713d6c3cee69f2e9",
+    "target/seed_43/internal": "63a51d42d921d585715f937bb69b5f7442a64350712a375422a460094571542a",
+    "target/seed_44/internal": "da982a3098ad1b3be52b39aa5c4155ba4b4f8e13b2a4f5a5b9c421fea99e5a34",
+    "intent/seed_42/internal": "b160030418884cb960f231255d2f739f9f5674804acd0d17558c63b90645a130",
+    "intent/seed_43/internal": "0c6b9316e1039d2a3ac43ba1abc9e3a8195d7a4c9367d532513806f765fdae7e",
+    "intent/seed_44/internal": "d9bedcd717e80acf7a10c69f7e5d928b368b6e29664adf35a5a91ebbddfe0814",
+    "template/seed_42/internal": "53a349578648d7dd1702d409309313a909452a433d4e848ecdcf1967c0f462d6",
+    "template/seed_43/internal": "31e0303431e02bcf9946bcecea261b6b59f71bd51737fdc0f4730c4f0acee0ba",
+    "template/seed_44/internal": "d5bdecb9e34bedf0e405dc6303d4c6d3f72d98b4f7f6bab136cb4def66ec6c72",
+    "osgenesis/seed_42/internal": "66d5eb35de2dfc95b559a8c71008bf191d628cc5945ee97c7863b82854a69dab",
+    "osgenesis/seed_43/internal": "3fd9786a044d43999cd08154ff1f7e4686797c73f808f8fd5f9ee0374e8430ae",
+    "osgenesis/seed_44/internal": "52771afc44bc634fc9ae1a591661d5617db6d6702eb342cac1fa9b2cce3fe2a1",
+    "target/seed_42/desktop": "f51d60e626056160dce475de259b1e5fb686d2f7ce89591c530bd4b60b5c8bf2",
+    "target/seed_43/desktop": "5c9c65aa6eda7b53ffc5f6f54807234fd371caaac16a6535a7054b103ee47331",
+    "target/seed_44/desktop": "e62ce103a149095dbe7714d9f71865bc9b0306b76006f58bb2808c4e0be352c0",
+    "intent/seed_42/desktop": "342ece1b3f1807820239f6324964a14d360c5ad24976985e21e53f96ba3dbaa5",
+    "intent/seed_43/desktop": "4f6e1b7ffc9c355d2c8a6bc2d9c3802b6bd6ac7075d1596b5b13c5eff0b06973",
+    "intent/seed_44/desktop": "05c0fa4123cce0b99271ca7a8eae6ba62e3ab16e58b21e12c3c756c0d136ae6b",
+    "template/seed_42/desktop": "4fa4db5081a14d88b33fb0dc8a5919917572b99062f900c3b8de7dc79622e91d",
+    "template/seed_43/desktop": "e3abacfa23f3c25fefeb9d4d27b4cd4621bfae184b016b0c056d623c15076c43",
+    "template/seed_44/desktop": "060ce38d0f4566cd6e6594d8a6c16d3b44ec5c12d7f362b4d884711182cb7420",
+    "osgenesis/seed_42/desktop": "04abecb4dcc25f646d4ea8f9da5de7e38893478916a66aaeb6d3817c0cd15aea",
+    "osgenesis/seed_43/desktop": "df56879b198d47a0de228001589202d7091eb56b30cfa5b8f461c30c825eead8",
+    "osgenesis/seed_44/desktop": "52a98707b49bedb4d8cc7ebf4103b98017e25b44d497a6aa96783f52fae11de5",
+    "target/seed_42/web": "0ba9a4aeab50037763ba341601de8d6d0e31e09ed5e69d9ff00028d4aa2f7b55",
+    "target/seed_43/web": "29c9277a9967955208ae797f22456e1bdd800093aef3e2c88f237ffb5ab58edc",
+    "target/seed_44/web": "6dc5cbd138bbd2db59a3c0e5b599023fcdbdd90c6b319fc39fda07c47823c7ba",
+    "intent/seed_42/web": "7c331cc94e0388856d66daaf8ca12e364cc84256409e06db839f7c77787c88a3",
+    "intent/seed_43/web": "c2443b128c501f920cf01cd518599d2c23d68dc650b7ad27312df29cdf100f85",
+    "intent/seed_44/web": "d9e8d0e4c5649994e021fbc959ff538942aee7f05afe7b035394c855f9478252",
+    "template/seed_42/web": "0c417212df0cc42664b117ab1cdf971086de92c4c6479d303a21c30552a91535",
+    "template/seed_43/web": "db0ead6619abe1fb3099f63abcf6394bafb880c62b54edf89a3a8a420389bb83",
+    "template/seed_44/web": "9162574ce3fa002b0990701f81c9c77e66b850ace0c3f5ca57b02fc4b5696132",
+    "osgenesis/seed_42/web": "1534a1b2f715495f4eff7b1b534ce1c08dba311dad13afebf55ba1d3da4f18c4",
+    "osgenesis/seed_43/web": "0e123cf613171fc68e4d6e5ce64842b1801f3682933fadecc17691c9a94028d1",
+    "osgenesis/seed_44/web": "5a0a5101811aa69cf5b2616dec90160d9e7cf72553176ae9a9ab75d0feb4363d"
+  },
+  "contrasts": {
+    "intent_minus_target": {
+      "mobile": {
+        "n": 501,
+        "screenshots": 247,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": -0.015968063872255488,
+          "43": 0.0,
+          "44": 0.003992015968063872
+        },
+        "mean_accuracy_difference": -0.003992015968063872,
+        "sample_sd_of_seed_differences": 0.01056188148129577,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.015456989247311826,
+          0.007304116865869856
+        ],
+        "instruction_weighted_difference_check": -0.003992015968063872,
+        "screenshot_weighted_secondary": {
+          "difference": -0.002699055330634277,
+          "conditional_95_ci": [
+            -0.017296446243814663,
+            0.01178587494376968
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      },
+      "internal": {
+        "n": 64,
+        "screenshots": 64,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": -0.03125,
+          "43": -0.015625,
+          "44": -0.046875
+        },
+        "mean_accuracy_difference": -0.03125,
+        "sample_sd_of_seed_differences": 0.015625,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.06770833333333333,
+          -0.005208333333333331
+        ],
+        "instruction_weighted_difference_check": -0.03125,
+        "screenshot_weighted_secondary": {
+          "difference": -0.03125,
+          "conditional_95_ci": [
+            -0.06770833333333333,
+            -0.005208333333333331
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      },
+      "desktop": {
+        "n": 334,
+        "screenshots": 230,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": -0.017964071856287425,
+          "43": -0.008982035928143712,
+          "44": -0.014970059880239521
+        },
+        "mean_accuracy_difference": -0.013972055888223553,
+        "sample_sd_of_seed_differences": 0.004573428837281277,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.02976190476190476,
+          0.0010224948875255623
+        ],
+        "instruction_weighted_difference_check": -0.01397205588822355,
+        "screenshot_weighted_secondary": {
+          "difference": -0.010748792270531401,
+          "conditional_95_ci": [
+            -0.025120772946859903,
+            0.0032608695652173924
+          ]
+        },
+        "registered_role": "primary_contrast_endpoint"
+      },
+      "web": {
+        "n": 437,
+        "screenshots": 250,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": -0.013729977116704805,
+          "43": 0.009153318077803204,
+          "44": -0.002288329519450801
+        },
+        "mean_accuracy_difference": -0.0022883295194508005,
+        "sample_sd_of_seed_differences": 0.011441647597254004,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.015945330296127564,
+          0.010777521170130868
+        ],
+        "instruction_weighted_difference_check": -0.002288329519450802,
+        "screenshot_weighted_secondary": {
+          "difference": -0.008444444444444445,
+          "conditional_95_ci": [
+            -0.02355555555555556,
+            0.006222222222222221
+          ]
+        },
+        "registered_role": "primary_contrast_endpoint"
+      }
+    },
+    "intent_minus_template": {
+      "mobile": {
+        "n": 501,
+        "screenshots": 247,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": -0.011976047904191617,
+          "43": 0.001996007984031936,
+          "44": -0.005988023952095809
+        },
+        "mean_accuracy_difference": -0.0053226879574184965,
+        "sample_sd_of_seed_differences": 0.0070097496692300325,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.016835016835016835,
+          0.0068792995622263915
+        ],
+        "instruction_weighted_difference_check": -0.005322687957418497,
+        "screenshot_weighted_secondary": {
+          "difference": -0.008704453441295548,
+          "conditional_95_ci": [
+            -0.024179037336932073,
+            0.0067476383265856945
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      },
+      "internal": {
+        "n": 64,
+        "screenshots": 64,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": 0.0,
+          "43": 0.015625,
+          "44": 0.0
+        },
+        "mean_accuracy_difference": 0.005208333333333333,
+        "sample_sd_of_seed_differences": 0.009021097956087902,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.026041666666666668,
+          0.04166666666666667
+        ],
+        "instruction_weighted_difference_check": 0.005208333333333334,
+        "screenshot_weighted_secondary": {
+          "difference": 0.005208333333333334,
+          "conditional_95_ci": [
+            -0.026041666666666668,
+            0.04166666666666667
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      },
+      "desktop": {
+        "n": 334,
+        "screenshots": 230,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": -0.008982035928143712,
+          "43": 0.0029940119760479044,
+          "44": 0.0
+        },
+        "mean_accuracy_difference": -0.001996007984031936,
+        "sample_sd_of_seed_differences": 0.006232532932533332,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.017329255861365953,
+          0.013565891472868215
+        ],
+        "instruction_weighted_difference_check": -0.0019960079840319355,
+        "screenshot_weighted_secondary": {
+          "difference": -0.0003623188405797106,
+          "conditional_95_ci": [
+            -0.01968599033816425,
+            0.01956521739130435
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      },
+      "web": {
+        "n": 437,
+        "screenshots": 250,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": -0.009153318077803204,
+          "43": 0.002288329519450801,
+          "44": -0.002288329519450801
+        },
+        "mean_accuracy_difference": -0.0030511060259344014,
+        "sample_sd_of_seed_differences": 0.0057588363350654075,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.0177133655394525,
+          0.011354420113544202
+        ],
+        "instruction_weighted_difference_check": -0.0030511060259344027,
+        "screenshot_weighted_secondary": {
+          "difference": -0.009000000000000001,
+          "conditional_95_ci": [
+            -0.02588888888888889,
+            0.0076666666666666645
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      }
+    },
+    "osgenesis_minus_target": {
+      "mobile": {
+        "n": 501,
+        "screenshots": 247,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": -0.001996007984031936,
+          "43": -0.003992015968063872,
+          "44": 0.015968063872255488
+        },
+        "mean_accuracy_difference": 0.00332667997338656,
+        "sample_sd_of_seed_differences": 0.010993154785002198,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.01556970983722576,
+          0.02275769745649264
+        ],
+        "instruction_weighted_difference_check": 0.0033266799733865614,
+        "screenshot_weighted_secondary": {
+          "difference": 0.006500224921277554,
+          "conditional_95_ci": [
+            -0.013427800269905532,
+            0.02789023841655421
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      },
+      "internal": {
+        "n": 64,
+        "screenshots": 64,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": -0.21875,
+          "43": -0.171875,
+          "44": -0.15625
+        },
+        "mean_accuracy_difference": -0.18229166666666666,
+        "sample_sd_of_seed_differences": 0.03252603124165832,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.28125,
+          -0.09375
+        ],
+        "instruction_weighted_difference_check": -0.18229166666666669,
+        "screenshot_weighted_secondary": {
+          "difference": -0.18229166666666666,
+          "conditional_95_ci": [
+            -0.28125,
+            -0.09375
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      },
+      "desktop": {
+        "n": 334,
+        "screenshots": 230,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": 0.0,
+          "43": -0.014970059880239521,
+          "44": -0.02694610778443114
+        },
+        "mean_accuracy_difference": -0.013972055888223553,
+        "sample_sd_of_seed_differences": 0.013500747762942798,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.037810945273631845,
+          0.009746588693957116
+        ],
+        "instruction_weighted_difference_check": -0.01397205588822355,
+        "screenshot_weighted_secondary": {
+          "difference": -0.011980676328502415,
+          "conditional_95_ci": [
+            -0.03821256038647342,
+            0.013695652173913043
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      },
+      "web": {
+        "n": 437,
+        "screenshots": 250,
+        "fixed_models_per_condition": 3,
+        "seed_accuracy_differences": {
+          "42": 0.016018306636155607,
+          "43": 0.004576659038901602,
+          "44": 0.02288329519450801
+        },
+        "mean_accuracy_difference": 0.014492753623188406,
+        "sample_sd_of_seed_differences": 0.009248173648346408,
+        "conditional_screenshot_bootstrap_95_ci": [
+          -0.009111617312072893,
+          0.037569944044764186
+        ],
+        "instruction_weighted_difference_check": 0.014492753623188406,
+        "screenshot_weighted_secondary": {
+          "difference": 0.024666666666666667,
+          "conditional_95_ci": [
+            -0.001333333333333333,
+            0.052
+          ]
+        },
+        "registered_role": "secondary_or_exploratory_endpoint"
+      }
+    }
+  },
+  "limitations": [
+    "Scientific contrasts were registered before desktop/web generation; these pooled fixed-model intervals are an analysis extension computed after viewing matrix outcomes, not a fresh confirmatory test.",
+    "Each trained condition is averaged over the same three fixed seeds before shared screenshot resampling. Test denominators are not multiplied by model count.",
+    "Primary accuracy weights instructions equally; screenshot-weighted summaries are explicitly secondary. The reused helper's original pair terminology does not change the instruction denominators here.",
+    "All three registered contrasts and all four endpoints are retained; percentile intervals use10000 draws, seed42 and deterministic SHA-sorted screenshot keys, unadjusted for multiple comparisons.",
+    "Intervals describe test-screenshot resampling conditional on these fixed models, not a training-seed population. Internal has only three source sessions.",
+    "Changing recovered text alters meaning, specificity and length together; no causal provenance-only or semantic-fidelity effect is identified."
+  ]
+}

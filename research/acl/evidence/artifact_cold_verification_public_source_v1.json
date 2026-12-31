@@ -1,0 +1,57 @@
+{
+  "study": "artifact_cold_verification_public_source_v1",
+  "scope": "Outside-original-checkout current allowlisted source plus complete public matrix review export; no complete ZIP or new dependency environment",
+  "git_history_present": false,
+  "python_version": "3.12.7",
+  "cuda_visible_devices": "-1",
+  "review_scope_manifest_sha256": "7c06076ccb2163b7b57d8d1a0cc8d3689c0745e86dd0164eb1a5222ef493cd09",
+  "input_files_checked": 304,
+  "test_breakdown": {
+    "collect": 98,
+    "auto_explore": 159,
+    "comparison": 6
+  },
+  "tests_passed": 263,
+  "verification_commands": [
+    {
+      "command": "python -m unittest discover -s collect/tests",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m unittest discover -s auto_explore/tests",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m unittest discover -s auto_explore/comparison -p test_comparison.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m research.acl.scripts.recompute_public_matrix --release public_predictions/matrix_v2 --output work/recomputed_public_matrix.json",
+      "exit_code": 0
+    }
+  ],
+  "module_origins_checked_within_review_directory": [
+    "collect.score_released_points",
+    "collect.package_acl_artifact",
+    "research.acl.scripts.recompute_public_matrix",
+    "auto_explore.core.dfs"
+  ],
+  "module_source_sha256": {
+    "collect.score_released_points": "895eca6eb069f648c4abc7710bcb521ae4c6b81d586fdf95602b544f81aa690b",
+    "collect.package_acl_artifact": "ea041f1b384e50f58b7642985cf61e182d2fb0d212c70a7e277e7292a8fa68db",
+    "research.acl.scripts.recompute_public_matrix": "8d05183932a994d8043ea5a41394233ebc010d3586239edc46273d81b012f1ed",
+    "auto_explore.core.dfs": "9fa4671c045b08ce3d8609ee5c1152ed92ac7628f89beff3d57b5842a5c1aa1e"
+  },
+  "recomputed_public_report_sha256": "74589bc1a2648f558aa9ea67fcbb10d2f7e407edfc05e6e563278a7cb3d4b679",
+  "public_report_byte_identical": true,
+  "public_cells": 39,
+  "public_rows": 16536,
+  "public_condition_summaries": 12,
+  "public_registered_contrasts": 9,
+  "limitations": [
+    "Existing development environment only; no fresh installation, GPU training or model prediction regeneration.",
+    "No private screenshots, internal predictions, human ratings or model weights in this review directory.",
+    "This scope does not rerun state observations or certify a final software/data ZIP pair, final paper, licensing, privacy or scientific novelty.",
+    "Repeat against complete canonical exports and final component archives after v4 and queued analyses finish."
+  ]
+}

@@ -10,5 +10,6 @@ requests==2.34.2
 tqdm==4.67.1
 matplotlib==3.10.0
 # Optional official TFRecord preparation used existing tensorflow==2.20.0.
+# Optional pinned public Parquet source inspection used existing pyarrow==25.0.0.
 # Real phone collection additionally needs its Android/Harmony driver and ADB.
 # Tests mock those phone drivers; the controlled fixture uses raw ADB commands.

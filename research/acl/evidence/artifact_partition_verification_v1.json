@@ -1,0 +1,30 @@
+{
+  "study": "artifact_partition_verification_v1",
+  "input_archive": "autosearch_acl_working_v6.zip",
+  "input_sha256": "e4ec864d250343ee9ac13f0694b1379e59c631963f4269f29c620a8ff8c19e2e",
+  "input_manifest_sha256": "00ec0c8a60ce6f02c2ae9871143356c9930ad9ad8dc0797244890f96f2fb054e",
+  "source_sha256": "2d95306fcf77b60cb31af0c1ad1a646fbe873c4521871f7481609b407fd4f318",
+  "test_sha256": "25dad89c8bf136b19ad4d52770b777bc51ad04c462c3bb3b1860cb4a422c54f6",
+  "preserved_status": "working_draft_incomplete_research",
+  "original_payload_files_byte_identical": 492,
+  "disjoint_component_paths": true,
+  "component_manifests_and_all_member_hashes_verified": true,
+  "archive_crc_checks_passed": true,
+  "components": {
+    "software": {
+      "files": 226,
+      "bytes": 712379,
+      "sha256": "f67d7fa77edcf76e7d40b1f6952b23b222084f83c4f3eaf57e626af2e8562e57"
+    },
+    "data": {
+      "files": 269,
+      "bytes": 2801287,
+      "sha256": "86f9f3a3d78e266f604740ef81af008257d716b7e1a18b77a39d4bdd39f584c9"
+    }
+  },
+  "limitations": [
+    "This verifies byte-preserving partition of the older v6 archive only, not a complete current artifact or a new cold test run.",
+    "It does not approve scientific claims, privacy, licenses, anonymity or submission readiness.",
+    "Final software and data archives must contain complete evidence and pass joint extraction, tests and public-analysis recomputation outside the source checkout."
+  ]
+}

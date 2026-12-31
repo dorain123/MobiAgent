@@ -1,0 +1,812 @@
+{
+  "study": "matrix_response_validity_v1",
+  "status": "exploratory_after_complete_matrix",
+  "plan_sha256": "1c2327c193778d9f1cb1171b9984cba43a5c586f54c4c2f4fb73ea932d46b931",
+  "script_sha256": "ef7eee8d73c82b2d7422a0cfeb3f17cb7b5707be1421e041037972ff5e802f8f",
+  "sources": {
+    "base/mobile": "9ef954d94154d02aa28a11409e98238e5c85af48373b0a54c147da5c206e3f84",
+    "target/seed_42/mobile": "fe2529d170aa32dca6e60d7584fa7ad99f3176d777a5ac3a32682f185e916d9e",
+    "target/seed_43/mobile": "a90950d1e1bc157912198efba42ccbc2aa5a0cdaa274720c712b43787b5188c0",
+    "target/seed_44/mobile": "d727499a6435de4b6eee0483c2ed36fea88bdf048ff9c3939a275ea78713665a",
+    "intent/seed_42/mobile": "176285d2f056e8de24930c1457ddfcf4e2e66135671f2bdd386184f421fcb4a1",
+    "intent/seed_43/mobile": "349f59b6e5791c48d56d8930c8b6bfa84e41fbc4ba312e870083cd96721f701b",
+    "intent/seed_44/mobile": "58f235a179ba5589f0433680c8b03a07b45b11bce03f22630a46a4b0f63a1191",
+    "template/seed_42/mobile": "a4251fd0ce6485ecb6d49b995e4ae992bbf74ca848b5cd39ca44b7f8184cc77c",
+    "template/seed_43/mobile": "303bba208ef287a25684eedc05f0af4b6045cdbbf138e8b9a8b1fd98bec7d223",
+    "template/seed_44/mobile": "145dc63a9b60156fcb3388275005080c4c0a2f9be4b42917fe05a39150ab983f",
+    "osgenesis/seed_42/mobile": "469b301b2a51c336820b19ac6b325ae0a4967a985d478057bbe7879b5c849d89",
+    "osgenesis/seed_43/mobile": "7b90c238243e4768b6619c749c2e1434786bc292deb4e59b5fa9e4c2d1d1613e",
+    "osgenesis/seed_44/mobile": "aafb2e8e756417c1b381369f2b5075b3e6a7cb792873875d3acd82abd85d87a0",
+    "base/internal": "9020fe2cd0c7a8a604c603fa3a61833f291362c0223f1973d66f5c75729b9743",
+    "target/seed_42/internal": "76703e2ba9c9d6d20ee632ba9ed06fc9b417cfaf3604ebf4713d6c3cee69f2e9",
+    "target/seed_43/internal": "63a51d42d921d585715f937bb69b5f7442a64350712a375422a460094571542a",
+    "target/seed_44/internal": "da982a3098ad1b3be52b39aa5c4155ba4b4f8e13b2a4f5a5b9c421fea99e5a34",
+    "intent/seed_42/internal": "b160030418884cb960f231255d2f739f9f5674804acd0d17558c63b90645a130",
+    "intent/seed_43/internal": "0c6b9316e1039d2a3ac43ba1abc9e3a8195d7a4c9367d532513806f765fdae7e",
+    "intent/seed_44/internal": "d9bedcd717e80acf7a10c69f7e5d928b368b6e29664adf35a5a91ebbddfe0814",
+    "template/seed_42/internal": "53a349578648d7dd1702d409309313a909452a433d4e848ecdcf1967c0f462d6",
+    "template/seed_43/internal": "31e0303431e02bcf9946bcecea261b6b59f71bd51737fdc0f4730c4f0acee0ba",
+    "template/seed_44/internal": "d5bdecb9e34bedf0e405dc6303d4c6d3f72d98b4f7f6bab136cb4def66ec6c72",
+    "osgenesis/seed_42/internal": "66d5eb35de2dfc95b559a8c71008bf191d628cc5945ee97c7863b82854a69dab",
+    "osgenesis/seed_43/internal": "3fd9786a044d43999cd08154ff1f7e4686797c73f808f8fd5f9ee0374e8430ae",
+    "osgenesis/seed_44/internal": "52771afc44bc634fc9ae1a591661d5617db6d6702eb342cac1fa9b2cce3fe2a1",
+    "base/desktop": "7ede8f9268c924bf6f654f85fe342f757987e7fb3d8c80619185afb81812913a",
+    "target/seed_42/desktop": "f51d60e626056160dce475de259b1e5fb686d2f7ce89591c530bd4b60b5c8bf2",
+    "target/seed_43/desktop": "5c9c65aa6eda7b53ffc5f6f54807234fd371caaac16a6535a7054b103ee47331",
+    "target/seed_44/desktop": "e62ce103a149095dbe7714d9f71865bc9b0306b76006f58bb2808c4e0be352c0",
+    "intent/seed_42/desktop": "342ece1b3f1807820239f6324964a14d360c5ad24976985e21e53f96ba3dbaa5",
+    "intent/seed_43/desktop": "4f6e1b7ffc9c355d2c8a6bc2d9c3802b6bd6ac7075d1596b5b13c5eff0b06973",
+    "intent/seed_44/desktop": "05c0fa4123cce0b99271ca7a8eae6ba62e3ab16e58b21e12c3c756c0d136ae6b",
+    "template/seed_42/desktop": "4fa4db5081a14d88b33fb0dc8a5919917572b99062f900c3b8de7dc79622e91d",
+    "template/seed_43/desktop": "e3abacfa23f3c25fefeb9d4d27b4cd4621bfae184b016b0c056d623c15076c43",
+    "template/seed_44/desktop": "060ce38d0f4566cd6e6594d8a6c16d3b44ec5c12d7f362b4d884711182cb7420",
+    "osgenesis/seed_42/desktop": "04abecb4dcc25f646d4ea8f9da5de7e38893478916a66aaeb6d3817c0cd15aea",
+    "osgenesis/seed_43/desktop": "df56879b198d47a0de228001589202d7091eb56b30cfa5b8f461c30c825eead8",
+    "osgenesis/seed_44/desktop": "52a98707b49bedb4d8cc7ebf4103b98017e25b44d497a6aa96783f52fae11de5",
+    "base/web": "a6e6af1d4573cfc209efca737fbc115bef4e8dbe358ce45333094036833f464b",
+    "target/seed_42/web": "0ba9a4aeab50037763ba341601de8d6d0e31e09ed5e69d9ff00028d4aa2f7b55",
+    "target/seed_43/web": "29c9277a9967955208ae797f22456e1bdd800093aef3e2c88f237ffb5ab58edc",
+    "target/seed_44/web": "6dc5cbd138bbd2db59a3c0e5b599023fcdbdd90c6b319fc39fda07c47823c7ba",
+    "intent/seed_42/web": "7c331cc94e0388856d66daaf8ca12e364cc84256409e06db839f7c77787c88a3",
+    "intent/seed_43/web": "c2443b128c501f920cf01cd518599d2c23d68dc650b7ad27312df29cdf100f85",
+    "intent/seed_44/web": "d9e8d0e4c5649994e021fbc959ff538942aee7f05afe7b035394c855f9478252",
+    "template/seed_42/web": "0c417212df0cc42664b117ab1cdf971086de92c4c6479d303a21c30552a91535",
+    "template/seed_43/web": "db0ead6619abe1fb3099f63abcf6394bafb880c62b54edf89a3a8a420389bb83",
+    "template/seed_44/web": "9162574ce3fa002b0990701f81c9c77e66b850ace0c3f5ca57b02fc4b5696132",
+    "osgenesis/seed_42/web": "1534a1b2f715495f4eff7b1b534ce1c08dba311dad13afebf55ba1d3da4f18c4",
+    "osgenesis/seed_43/web": "0e123cf613171fc68e4d6e5ce64842b1801f3682933fadecc17691c9a94028d1",
+    "osgenesis/seed_44/web": "5a0a5101811aa69cf5b2616dec90160d9e7cf72553176ae9a9ab75d0feb4363d"
+  },
+  "endpoints": {
+    "mobile": {
+      "n": 501,
+      "base_correct": 425,
+      "base_response_reasons": {
+        "valid": 493,
+        "outside_actual_input_bounds": 5,
+        "no_supported_complete_point_array": 3
+      },
+      "conditions": {
+        "target": {
+          "42": {
+            "n": 501,
+            "after_correct": 425,
+            "after_response_reasons": {
+              "valid": 501
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 4,
+              "no_supported_complete_point_array": 1
+            },
+            "new_correct_on_base_valid_wrong": 13,
+            "new_wrong_on_base_correct": 18,
+            "net_correct_change": 0
+          },
+          "43": {
+            "n": 501,
+            "after_correct": 424,
+            "after_response_reasons": {
+              "valid": 501
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 4,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 11,
+            "new_wrong_on_base_correct": 18,
+            "net_correct_change": -1
+          },
+          "44": {
+            "n": 501,
+            "after_correct": 414,
+            "after_response_reasons": {
+              "valid": 500,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 2,
+              "no_supported_complete_point_array": 1
+            },
+            "new_correct_on_base_valid_wrong": 9,
+            "new_wrong_on_base_correct": 23,
+            "net_correct_change": -11
+          }
+        },
+        "intent": {
+          "42": {
+            "n": 501,
+            "after_correct": 417,
+            "after_response_reasons": {
+              "valid": 500,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 3,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 12,
+            "new_wrong_on_base_correct": 25,
+            "net_correct_change": -8
+          },
+          "43": {
+            "n": 501,
+            "after_correct": 424,
+            "after_response_reasons": {
+              "valid": 499,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 2,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 13,
+            "new_wrong_on_base_correct": 18,
+            "net_correct_change": -1
+          },
+          "44": {
+            "n": 501,
+            "after_correct": 416,
+            "after_response_reasons": {
+              "valid": 500,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 2,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 11,
+            "new_wrong_on_base_correct": 24,
+            "net_correct_change": -9
+          }
+        },
+        "template": {
+          "42": {
+            "n": 501,
+            "after_correct": 423,
+            "after_response_reasons": {
+              "valid": 501
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 4,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 12,
+            "new_wrong_on_base_correct": 20,
+            "net_correct_change": -2
+          },
+          "43": {
+            "n": 501,
+            "after_correct": 423,
+            "after_response_reasons": {
+              "valid": 500,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 3,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 12,
+            "new_wrong_on_base_correct": 19,
+            "net_correct_change": -2
+          },
+          "44": {
+            "n": 501,
+            "after_correct": 419,
+            "after_response_reasons": {
+              "valid": 500,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 2,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 11,
+            "new_wrong_on_base_correct": 21,
+            "net_correct_change": -6
+          }
+        },
+        "osgenesis": {
+          "42": {
+            "n": 501,
+            "after_correct": 424,
+            "after_response_reasons": {
+              "valid": 500,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 3,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 14,
+            "new_wrong_on_base_correct": 20,
+            "net_correct_change": -1
+          },
+          "43": {
+            "n": 501,
+            "after_correct": 422,
+            "after_response_reasons": {
+              "valid": 500,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 3,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 10,
+            "new_wrong_on_base_correct": 18,
+            "net_correct_change": -3
+          },
+          "44": {
+            "n": 501,
+            "after_correct": 422,
+            "after_response_reasons": {
+              "valid": 499,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "outside_actual_input_bounds": 2,
+              "no_supported_complete_point_array": 2
+            },
+            "new_correct_on_base_valid_wrong": 11,
+            "new_wrong_on_base_correct": 18,
+            "net_correct_change": -3
+          }
+        }
+      }
+    },
+    "internal": {
+      "n": 64,
+      "base_correct": 42,
+      "base_response_reasons": {
+        "valid": 64
+      },
+      "conditions": {
+        "target": {
+          "42": {
+            "n": 64,
+            "after_correct": 54,
+            "after_response_reasons": {
+              "valid": 63,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 13,
+            "new_wrong_on_base_correct": 1,
+            "net_correct_change": 12
+          },
+          "43": {
+            "n": 64,
+            "after_correct": 51,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 10,
+            "new_wrong_on_base_correct": 1,
+            "net_correct_change": 9
+          },
+          "44": {
+            "n": 64,
+            "after_correct": 51,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 10,
+            "new_wrong_on_base_correct": 1,
+            "net_correct_change": 9
+          }
+        },
+        "intent": {
+          "42": {
+            "n": 64,
+            "after_correct": 52,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 11,
+            "new_wrong_on_base_correct": 1,
+            "net_correct_change": 10
+          },
+          "43": {
+            "n": 64,
+            "after_correct": 50,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 8,
+            "new_wrong_on_base_correct": 0,
+            "net_correct_change": 8
+          },
+          "44": {
+            "n": 64,
+            "after_correct": 48,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 8,
+            "new_wrong_on_base_correct": 2,
+            "net_correct_change": 6
+          }
+        },
+        "template": {
+          "42": {
+            "n": 64,
+            "after_correct": 52,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 11,
+            "new_wrong_on_base_correct": 1,
+            "net_correct_change": 10
+          },
+          "43": {
+            "n": 64,
+            "after_correct": 49,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 9,
+            "new_wrong_on_base_correct": 2,
+            "net_correct_change": 7
+          },
+          "44": {
+            "n": 64,
+            "after_correct": 48,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 8,
+            "new_wrong_on_base_correct": 2,
+            "net_correct_change": 6
+          }
+        },
+        "osgenesis": {
+          "42": {
+            "n": 64,
+            "after_correct": 40,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 0,
+            "new_wrong_on_base_correct": 2,
+            "net_correct_change": -2
+          },
+          "43": {
+            "n": 64,
+            "after_correct": 40,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 0,
+            "new_wrong_on_base_correct": 2,
+            "net_correct_change": -2
+          },
+          "44": {
+            "n": 64,
+            "after_correct": 41,
+            "after_response_reasons": {
+              "valid": 64
+            },
+            "new_correct_on_base_invalid_by_reason": {},
+            "new_correct_on_base_valid_wrong": 2,
+            "new_wrong_on_base_correct": 3,
+            "net_correct_change": -1
+          }
+        }
+      }
+    },
+    "desktop": {
+      "n": 334,
+      "base_correct": 205,
+      "base_response_reasons": {
+        "valid": 321,
+        "no_supported_complete_point_array": 8,
+        "outside_actual_input_bounds": 5
+      },
+      "conditions": {
+        "target": {
+          "42": {
+            "n": 334,
+            "after_correct": 214,
+            "after_response_reasons": {
+              "valid": 333,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 5,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 16,
+            "new_wrong_on_base_correct": 15,
+            "net_correct_change": 9
+          },
+          "43": {
+            "n": 334,
+            "after_correct": 215,
+            "after_response_reasons": {
+              "valid": 332,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 5,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 17,
+            "new_wrong_on_base_correct": 15,
+            "net_correct_change": 10
+          },
+          "44": {
+            "n": 334,
+            "after_correct": 216,
+            "after_response_reasons": {
+              "valid": 333,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 5,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 16,
+            "new_wrong_on_base_correct": 13,
+            "net_correct_change": 11
+          }
+        },
+        "intent": {
+          "42": {
+            "n": 334,
+            "after_correct": 208,
+            "after_response_reasons": {
+              "valid": 332,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 3,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 14,
+            "new_wrong_on_base_correct": 17,
+            "net_correct_change": 3
+          },
+          "43": {
+            "n": 334,
+            "after_correct": 212,
+            "after_response_reasons": {
+              "valid": 332,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 15,
+            "new_wrong_on_base_correct": 15,
+            "net_correct_change": 7
+          },
+          "44": {
+            "n": 334,
+            "after_correct": 211,
+            "after_response_reasons": {
+              "valid": 333,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 13,
+            "new_wrong_on_base_correct": 14,
+            "net_correct_change": 6
+          }
+        },
+        "template": {
+          "42": {
+            "n": 334,
+            "after_correct": 211,
+            "after_response_reasons": {
+              "valid": 332,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 17,
+            "new_wrong_on_base_correct": 18,
+            "net_correct_change": 6
+          },
+          "43": {
+            "n": 334,
+            "after_correct": 211,
+            "after_response_reasons": {
+              "valid": 331,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 14,
+            "new_wrong_on_base_correct": 15,
+            "net_correct_change": 6
+          },
+          "44": {
+            "n": 334,
+            "after_correct": 211,
+            "after_response_reasons": {
+              "valid": 333,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 3,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 17,
+            "new_wrong_on_base_correct": 17,
+            "net_correct_change": 6
+          }
+        },
+        "osgenesis": {
+          "42": {
+            "n": 334,
+            "after_correct": 214,
+            "after_response_reasons": {
+              "valid": 331,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 13,
+            "new_wrong_on_base_correct": 11,
+            "net_correct_change": 9
+          },
+          "43": {
+            "n": 334,
+            "after_correct": 210,
+            "after_response_reasons": {
+              "valid": 332,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 5,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 13,
+            "new_wrong_on_base_correct": 16,
+            "net_correct_change": 5
+          },
+          "44": {
+            "n": 334,
+            "after_correct": 207,
+            "after_response_reasons": {
+              "valid": 331,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 12,
+            "new_wrong_on_base_correct": 17,
+            "net_correct_change": 2
+          }
+        }
+      }
+    },
+    "web": {
+      "n": 437,
+      "base_correct": 264,
+      "base_response_reasons": {
+        "valid": 414,
+        "no_supported_complete_point_array": 16,
+        "outside_actual_input_bounds": 7
+      },
+      "conditions": {
+        "target": {
+          "42": {
+            "n": 437,
+            "after_correct": 269,
+            "after_response_reasons": {
+              "valid": 436,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 7
+            },
+            "new_correct_on_base_valid_wrong": 13,
+            "new_wrong_on_base_correct": 19,
+            "net_correct_change": 5
+          },
+          "43": {
+            "n": 437,
+            "after_correct": 267,
+            "after_response_reasons": {
+              "valid": 434,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 6
+            },
+            "new_correct_on_base_valid_wrong": 12,
+            "new_wrong_on_base_correct": 19,
+            "net_correct_change": 3
+          },
+          "44": {
+            "n": 437,
+            "after_correct": 266,
+            "after_response_reasons": {
+              "valid": 434,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 5
+            },
+            "new_correct_on_base_valid_wrong": 12,
+            "new_wrong_on_base_correct": 19,
+            "net_correct_change": 2
+          }
+        },
+        "intent": {
+          "42": {
+            "n": 437,
+            "after_correct": 263,
+            "after_response_reasons": {
+              "valid": 436,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 5,
+              "outside_actual_input_bounds": 5
+            },
+            "new_correct_on_base_valid_wrong": 14,
+            "new_wrong_on_base_correct": 25,
+            "net_correct_change": -1
+          },
+          "43": {
+            "n": 437,
+            "after_correct": 271,
+            "after_response_reasons": {
+              "valid": 433,
+              "outside_actual_input_bounds": 4
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 5,
+              "outside_actual_input_bounds": 6
+            },
+            "new_correct_on_base_valid_wrong": 15,
+            "new_wrong_on_base_correct": 19,
+            "net_correct_change": 7
+          },
+          "44": {
+            "n": 437,
+            "after_correct": 265,
+            "after_response_reasons": {
+              "valid": 435,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 5
+            },
+            "new_correct_on_base_valid_wrong": 15,
+            "new_wrong_on_base_correct": 23,
+            "net_correct_change": 1
+          }
+        },
+        "template": {
+          "42": {
+            "n": 437,
+            "after_correct": 267,
+            "after_response_reasons": {
+              "valid": 436,
+              "outside_actual_input_bounds": 1
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 5,
+              "outside_actual_input_bounds": 6
+            },
+            "new_correct_on_base_valid_wrong": 16,
+            "new_wrong_on_base_correct": 24,
+            "net_correct_change": 3
+          },
+          "43": {
+            "n": 437,
+            "after_correct": 270,
+            "after_response_reasons": {
+              "valid": 434,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 5,
+              "outside_actual_input_bounds": 5
+            },
+            "new_correct_on_base_valid_wrong": 13,
+            "new_wrong_on_base_correct": 17,
+            "net_correct_change": 6
+          },
+          "44": {
+            "n": 437,
+            "after_correct": 266,
+            "after_response_reasons": {
+              "valid": 435,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 6
+            },
+            "new_correct_on_base_valid_wrong": 14,
+            "new_wrong_on_base_correct": 22,
+            "net_correct_change": 2
+          }
+        },
+        "osgenesis": {
+          "42": {
+            "n": 437,
+            "after_correct": 276,
+            "after_response_reasons": {
+              "valid": 428,
+              "outside_actual_input_bounds": 9
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 2
+            },
+            "new_correct_on_base_valid_wrong": 22,
+            "new_wrong_on_base_correct": 16,
+            "net_correct_change": 12
+          },
+          "43": {
+            "n": 437,
+            "after_correct": 269,
+            "after_response_reasons": {
+              "valid": 431,
+              "outside_actual_input_bounds": 6
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 19,
+            "new_wrong_on_base_correct": 21,
+            "net_correct_change": 5
+          },
+          "44": {
+            "n": 437,
+            "after_correct": 276,
+            "after_response_reasons": {
+              "valid": 430,
+              "outside_actual_input_bounds": 7
+            },
+            "new_correct_on_base_invalid_by_reason": {
+              "no_supported_complete_point_array": 4,
+              "outside_actual_input_bounds": 3
+            },
+            "new_correct_on_base_valid_wrong": 20,
+            "new_wrong_on_base_correct": 15,
+            "net_correct_change": 12
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Base-output-defined accounting is not an annotation-only subgroup analysis or a new independent benchmark.",
+    "Invalidity includes numeric bounds failures as well as schema failures; these are not all formatting errors.",
+    "Transitions do not isolate a causal effect of output formatting, geometry calibration, image adaptation or instruction semantics.",
+    "Every original instruction remains in the primary score; no outcome-based filtering or rescoring is applied."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "working_draft_build_and_visual_check_passed_not_submission_ready",
+  "recorded_on": "2026-12-31",
+  "pdf_sha256": "4a5c19757d572b60dbdf7810409543731ea0f26a95b09c8792caab5660c09574",
+  "pdf_bytes": 218443,
+  "pages": 10,
+  "main_content_last_page": 7,
+  "limitations_first_page": 7,
+  "final_log_sha256": "17aa380c096ffbb7bbf4097d25affe87ff9cb4ca09dc44b56ad2151c511e0319",
+  "undefined_citations_or_references_in_final_log": false,
+  "overfull_boxes_in_final_log": false,
+  "pdf_metadata_author": "",
+  "page_size": "A4",
+  "visual_inspection": "All ten current Poppler PNG renders inspected; no clipping, text overlap or unreadable table/figure identified. Complete matrix table on page6, shared-scale figure on page7, all seed correct counts on page10.",
+  "completed_evidence": "Four registered conditions, three seeds, all four endpoints; complete summary and response-validity accounting independently checked. Twenty bibliography entries traced to primary sources.",
+  "limitations": [
+    "Model-assisted visual inspection and independent model-assisted quantitative review, not external human peer review",
+    "Working-draft and not-for-submission labels remain",
+    "Negative-control and original human-demonstration studies, actual human fidelity ratings, scientific contribution assessment and final complete-artifact integrity review remain incomplete",
+    "This record describes current PDF bytes, not the previously published code-only GitHub snapshot or older v6 archive"
+  ]
+}

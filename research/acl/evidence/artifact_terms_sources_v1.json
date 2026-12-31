@@ -1,0 +1,46 @@
+{
+  "status": "provider_notice_evidence_not_a_complete_rights_or_privacy_clearance",
+  "recorded_on": "2026-12-31",
+  "sources": {
+    "screenspot_v2": {
+      "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "readme_url": "https://huggingface.co/datasets/os-copilot/ScreenSpot-v2/resolve/5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c/README.md",
+      "readme_sha256": "98b45ea81164d1e1a1dd82255207053b15cd6c69d922a1c5cf3387ce604d4b74",
+      "readme_bytes": 28,
+      "api_url": "https://huggingface.co/api/datasets/os-copilot/ScreenSpot-v2/revision/5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+      "api_response_sha256": "3269f11a4620146657da5c923d513ea9603fb32693cd78a590fee71e18d0f3b2",
+      "api_revision_matches": true,
+      "card_declared_license": "apache-2.0"
+    },
+    "osgenesis_mobile": {
+      "revision": "872b66a76210a43fca7c15c2b160c31829e9dc52",
+      "readme_url": "https://huggingface.co/datasets/OS-Copilot/OS-Genesis-mobile-data/resolve/872b66a76210a43fca7c15c2b160c31829e9dc52/README.md",
+      "readme_sha256": "de9de63e21e60e882277a6268e8153abb6c14aaf3e9a7f83e7f98ac14bf37170",
+      "readme_bytes": 542,
+      "api_url": "https://huggingface.co/api/datasets/OS-Copilot/OS-Genesis-mobile-data/revision/872b66a76210a43fca7c15c2b160c31829e9dc52",
+      "api_response_sha256": "b9a5e32255d04d158feec410b0fa14d2ba7f439bdb34f0ce0915403bcaac7098",
+      "api_revision_matches": true,
+      "card_declared_license": "mit"
+    },
+    "androidcontrol_readme": {
+      "url": "https://github.com/google-research/google-research/blob/0159c5e09c10917a962059be5493737cfd611d0f/android_control/README.md",
+      "revision": "0159c5e09c10917a962059be5493737cfd611d0f",
+      "git_blob_sha1": "4f5ec1ce4e0155cc12b22dc338e78324b9b86d3e",
+      "readme_sha256": "e4f8baa15441fb63cad07220cc5a4de177a1f785d4fe1fed5cfcbf3c3867faf1",
+      "verification": "GitHub connector fetched immutable blob and commit-pinned file; original contents API bytes also retained locally",
+      "observed_notice": "Apache License Version 2.0 notice refers to this file; this record does not infer separate grants over all app content or participant data"
+    },
+    "qwen_model": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/66285546d2b821cf421d4f5eb2576359d3770cd3/LICENSE",
+      "license_title": "Qwen RESEARCH LICENSE AGREEMENT",
+      "license_sha256": "b5c0e5cf74cf51af1ecbc4af597cfcd13fd9925611838884a681070838a14a50",
+      "evidence": "research/acl/model_snapshot.json; earlier pinned-license verification reused"
+    }
+  },
+  "limits": [
+    "Hugging Face browser blob pages returned internal errors; the same official pinned resolve/API URLs succeeded with normal TLS verification.",
+    "Provider metadata is a provenance observation, not legal advice or proof of all underlying rights.",
+    "Private legacy collection consent, app-content redistribution scope, prospective annotation sharing and derivative/model release permissions still require author confirmation.",
+    "The first ignored source_records.json generated an invalid derived GitHub blob display URL; that derived URL is not used here. The original API payload is retained, and the connector-verified commit plus path above is authoritative."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "working_draft_build_and_visual_check_passed_not_submission_ready",
+  "recorded_on": "2026-12-31",
+  "pdf_sha256": "891dbf8b338752c8c94f51c6b72120c6620dfab0f59dd85f920e4845fc50317a",
+  "pdf_bytes": 246925,
+  "pages": 11,
+  "main_content_last_page": 8,
+  "limitations_first_page": 8,
+  "source_tex_sha256": "ad88376859af53904489e60ade49c2615861c3cc8efa2755ad325b3c21403c44",
+  "final_log_sha256": "b35a556bb41ac5aca2ba28cc269c8f9993c20cac5bc827db664bbe790844c89b",
+  "build_log_sha256": "80f8eff15e4f9a682727ba30758b4fff09be99a63ffb4642a6470e43968705db",
+  "undefined_citations_or_references_in_final_log": false,
+  "overfull_boxes_in_final_log": false,
+  "pdf_metadata_author": "",
+  "page_size": "A4",
+  "public_recomputation_evidence_sha256": "74589bc1a2648f558aa9ea67fcbb10d2f7e407edfc05e6e563278a7cb3d4b679",
+  "outside_checkout_verification_sha256": "9ca4ff7406a51380fa3ddad6dbd6b4c2e38c85ea071790c315403883246dfc16",
+  "page_render_sha256": {
+    "page-01.png": "8e2085ec6de2cf70e5014d01e9b7bb8bc254af9407c8cb2e2ce61ef864276a18",
+    "page-02.png": "a7ce354fb56988a5e65eb843650a27245a5960f481122f5b28ae95492d9c4d17",
+    "page-03.png": "280a8ec8bf8e7e6084e17f86f4e9994998d85830aec73d31a12c0ddcd24775aa",
+    "page-04.png": "67e90b814396f3810ea3cee589e1f388d49146941fb0b5af53ea8e5b3117152a",
+    "page-05.png": "bf911633ba2b757ae823e5ff83e432d7cf47ab86532b59a1ec6bd8a773bdd36c",
+    "page-06.png": "0f8820eb02ff5ac20b3148f6de9d324edd778b366db551cafe11cd36c2df475a",
+    "page-07.png": "c4c8100b9b99af6b0ca1bd3d049a73aeb011d0ec6cd0c5ade28c062375c6117f",
+    "page-08.png": "418bcb351eb8b0b97a18cae75b7c622bbe3c58d4841a8bc517b68f453ae030b4",
+    "page-09.png": "987f540a05bb3046b11d8ab3d5f0447f88b857766d5f65c6b52d615aae691f11",
+    "page-10.png": "e1409272e2e201ea80f1fc313535392f0fc082fe5b9ec3e205c433dadcc1b7c9",
+    "page-11.png": "fc367a6ffadadb28027a9369e159ff162b154360f3a7c2990a7ff5fdacceccf8"
+  },
+  "visual_inspection": "Initial v15 rendered all12 pages and every page was individually inspected. Condensed repetitive appendix prose after finding a final page with only four lines. Final v15b has11 pages: pages1-9 byte-identical to the individually inspected initial renders; final pages10-11 individually inspected. No clipping, overlap or unreadable tables/figures; four-line final page removed.",
+  "updates": [
+    "Introduction and interpretation directly distinguish training-pair sensitivity from recovered-text utility without a new mechanism or novelty claim",
+    "Appendix reports complete public-matrix recomputation and available/withheld raw parser scope, with existing-environment limitation",
+    "Fixed caption spacing; main scientific comparisons and all seed tables preserved"
+  ],
+  "limitations": [
+    "Model-assisted wording review and visual inspection, not external human peer review",
+    "Human-demonstration results, genuine language-fidelity ratings, final novelty and complete artifact review remain incomplete",
+    "Draft/not-for-submission marker remains; current isolated source/public-point verification is not a final software/data archive"
+  ]
+}

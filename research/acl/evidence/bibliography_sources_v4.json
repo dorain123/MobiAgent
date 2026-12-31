@@ -1,0 +1,28 @@
+{
+  "scope": "Versioned correction after checking the published SeeClick PDF byline; retains earlier machine-export provenance",
+  "recorded_on": "2026-12-31",
+  "previous_audit_sha256": "3c86e6b50c9163619ecb6d079b55a5565590f297e3c360e06cb09bfd785c734f",
+  "bib_sha256": {
+    "references.bib": "9dcb68cd5298e22a6dfed4f1714199b8c883b57b95404232d58c4aad610e3746",
+    "additional_references.bib": "a179f8d08ed043a0e40a8e666a782df57509687a8483cff0662b2a06196610b9"
+  },
+  "entry_count": 20,
+  "correction": {
+    "key": "cheng-etal-2024-seeclick",
+    "field": "author_5",
+    "previous_machine_bibtex": "YanTao, Li",
+    "corrected_bibtex": "Li, Yantao",
+    "published_byline": "Yantao Li",
+    "pdf_url": "https://aclanthology.org/2024.acl-long.505.pdf",
+    "pdf_sha256": "8e1f6809e35751d762714286c55e79e81bae071608f90ef561d804aa59d7e406",
+    "pdf_bytes": 10691605,
+    "page": 1,
+    "corroborating_source": "https://arxiv.org/abs/2401.10935",
+    "conflict": "The Anthology machine export and author repository's copied citation use the previous reversed field, while the published PDF and arXiv author list show Yantao Li. The published byline is used for the correction.",
+    "access": "Browser PDF access failed; a normal HTTPS retrieval of the identical official URL succeeded. Original bytes retained locally; no new experimental inference."
+  },
+  "limits": [
+    "Bibliographic metadata checks do not establish that every possible claim is supported; current manuscript claim support is reviewed separately.",
+    "Model-assisted source checking, not external human peer review or final submission certification."
+  ]
+}
