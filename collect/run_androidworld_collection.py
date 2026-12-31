@@ -47,12 +47,16 @@ def task_types():
     return {item.__name__: item for item in [clock.ClockStopWatchRunning, contacts.ContactsAddContact, markor.MarkorCreateNote]}
 
 
-def prepare(path):
+def prepare(path, profile_dir=None):
     if path.exists():
         raise FileExistsError("Frozen episode manifest already exists")
     names = ["ClockStopWatchRunning"] * 4 + ["ContactsAddContact"] * 8 + ["MarkorCreateNote"] * 8
     random.Random(20261231).shuffle(names)
     registry = task_types()
+    profiles = {app: (profile_dir / f"{app}.md").read_text(encoding="utf-8").strip()
+                for app in ["clock", "contacts", "markor"]} if profile_dir is not None else {}
+    if any(not content for content in profiles.values()):
+        raise ValueError("App profiles must not be empty")
     episodes = []
     for index, name in enumerate(names, 1):
         seed = 20261231 + index
@@ -64,6 +68,8 @@ def prepare(path):
                          "hidden_task_goal": registry[name](dict(parameters)).goal})
     write_json(path, {"status": "frozen_technical_pilot_not_final_evaluation", "androidworld_revision": "2482603679e6e0f021b71885a39cd22fb4676550",
                      "mode": "A_free_exploration_task_goal_not_given_to_collector", "episodes": episodes,
+                     "protocol_revision": 3 if profiles else 2, "app_profiles": profiles,
+                     "observation_backend": "upstream_UIAUTOMATOR_with_uiautomator2_fresh_xml",
                      "budget": {"depth": 2, "breadth": 2, "seconds": 240, "model_calls": 16, "physical_actions": 16},
                      "model": "autosearch-local-qwen3b", "decider_coordinate_contract": "normalized_bbox4_explicit_example_and_actual_validator_action_whitelist",
                      "limits": ["Four repetitions of the same unparameterized clock goal are collection repeats, not four distinct task goals.",
@@ -109,6 +115,8 @@ def collect_episode(env, episode, folder, client, sdk, configuration):
 
     folder.mkdir()
     record = {**episode, "status": "initializing", "mode": configuration["mode"], "oracle_success": None}
+    profile = configuration.get("app_profiles", {}).get(episode["app"])
+    record["app_profile_sha256"] = hashlib.sha256(profile.encode("utf-8")).hexdigest() if profile else None
     record_path = folder / "episode.json"
     write_json(record_path, record)
     task = task_types()[episode["task"]](dict(episode["parameters"]))
@@ -152,6 +160,7 @@ def collect_episode(env, episode, folder, client, sdk, configuration):
                     partial_path_counter=partial_counter, page_counter=[1], steps_dir=str(folder / "steps"),
                     paths_dir=str(folder / "paths"), partial_paths_dir=str(folder / "partial_paths"),
                     enable_ui_semantic_collect=False, ui_pages_dir=str(folder / "ui_pages"), page_registry={},
+                    app_profile_content=profile,
                     collect_queue=None, queue_lock=None, index_lock=None, index_path=None, ui_collect_async=False,
                     ui_collect_queue_size=1, runtime=runtime, collect_number=0,
                 )
@@ -189,16 +198,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--prepare", action="store_true")
+    parser.add_argument("--profile-dir", type=Path, help="Embed generic app profiles when preparing a new manifest")
     parser.add_argument("--sdk", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--smoke-proof", type=Path)
     parser.add_argument("--warmup", action="store_true")
     args = parser.parse_args()
+    if args.profile_dir and not args.prepare:
+        parser.error("--profile-dir is only valid with --prepare; execution uses the profiles frozen in the manifest")
     from collect.androidworld_compat import load_pilot_env, prepare_local_androidworld
 
     prepare_local_androidworld()
     if args.prepare:
-        prepare(args.manifest)
+        prepare(args.manifest, profile_dir=args.profile_dir)
         print("Frozen twenty-episode pilot manifest created")
         return
     if not args.sdk or not args.output or not args.smoke_proof:
