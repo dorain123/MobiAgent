@@ -55,26 +55,31 @@ Contacts, Markor and Clock. Each run contained eight, eight and four
 episodes for these applications, respectively. We withheld the benchmark
 goals from the explorer. Each episode allowed depth two, branching
 factor two, up to 16 model calls and 16 physical attempts. The collector
-checked the 240-second limit before new calls and actions. A local
-Qwen2.5-VL-3B-Instruct model \citep{bai2025qwen25vltechnicalreport} supplied language and
-visual decisions. The control and the NF4 run used the same ordered
-instances at different precisions.
+checked the 240-second limit before new calls and actions. We used
+local Qwen2.5-VL-Instruct models \citep{bai2025qwen25vltechnicalreport}.
+We compared 3B and 7B at NF4 precision with BF16 computation, holding
+the source code, ordered instances and budgets fixed. We also report
+an earlier 3B BF16 run on the same instances.
 
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{2.7pt}
+\setlength{\tabcolsep}{2.1pt}
 \begin{tabular}{lrrrrr}
 \toprule
 Model & Runs & Refs. & Keys & Cropped & Labels\\
 \midrule
-BF16 & 5 & 29 & 11 & 8 & 7\\
+3B BF16 & 5 & 29 & 11 & 8 & 7\\
      & 10 & 43 & 15 & 11 & 8\\
      & 20 & 87 & 24 & 14 & 10\\
 \midrule
-NF4 & 5 & 22 & 10 & 7 & 6\\
+3B NF4 & 5 & 22 & 10 & 7 & 6\\
     & 10 & 44 & 18 & 12 & 9\\
     & 20 & 74 & 25 & 17 & 10\\
+\midrule
+7B NF4 & 5 & 7 & 3 & 3 & 3\\
+    & 10 & 25 & 12 & 11 & 8\\
+    & 20 & 49 & 21 & 17 & 8\\
 \bottomrule
 \end{tabular}
 \caption{Cumulative yield. Cropped groups require the same app,
@@ -84,12 +89,21 @@ exclude Clock, so these prefixes have different app mixtures.}
 \label{tab:growth}
 \end{table}
 
-The number of distinct descriptions reached ten in each run
+The larger model changed the mix of interactions
 (Table~\ref{tab:growth}). A fixed navigation vocabulary covered 23
-of 24 BF16 candidates and 24 of 25 NF4 candidates. Each run produced
-one candidate outside that vocabulary. All 40 final benchmark checks
-were negative. Since exploration received no benchmark instructions,
-these checks measure incidental completion only.
+of 24 BF16 candidates, 24 of 25 for 3B NF4 and 11 of 21 for 7B NF4.
+Eight of the ten remaining 7B candidates came from Markor. The two
+NF4 arms produced the same number of cropped groups. All 60 final
+benchmark checks were negative. Since exploration received no
+benchmark instructions, these checks measure incidental completion only.
+
+The 7B run issued more model requests (124 versus 102) and executed
+more actions (156 versus 123). It opened an app 32 times, navigated
+back 24 times and entered text 14 times. The 3B run spent 120
+of its 123 actions on clicks. Both pixels and UI elements remained
+unchanged across 43 actions with 7B and 13 with 3B. Such actions
+can still change hidden state. A click-only export misses much of
+what changed with the larger model.
 
 \section{Does a plausible click have a trace?}
 
@@ -119,6 +133,15 @@ execution. This links an intent to its compound actions or records
 a decision with no click. Recovery and popup actions outside this
 scope lack a binding. A missing identifier alone cannot identify
 which type of action occurred.
+
+We repeated this diagnostic on the 46 NF4 candidates, using two
+new shuffled reviews by the same visual model. Both predicted boxes
+contained the click for 25/25 candidates from 3B and 19/21 from
+7B. The two failures concerned ambiguous folder icons. Requiring a
+single matching interactive event as well left 13 and 14 candidates,
+respectively. Multiple matching events affected 11 candidates from
+3B and four from 7B. This rule penalizes repeated execution even
+when the action is appropriate.
 
 \section{Can discovered goals be repeated?}
 
@@ -152,9 +175,15 @@ We paired a parser for the public instruction template with a text-only
 3B planner. Both first checked the instruction against a fixed grammar
 and validated its numerical range. Only the script used the parsed
 values to construct actions. Both used the same visible control
-resolver. Each attempt
-allowed eight actions and 120 seconds. Model attempts used a single
+resolver. Each attempt allowed eight actions and 120 seconds.
+Model attempts used a single
 greedy response, with no repair or intermediate reward.
+
+The full duration request drives planning. Before resolving each
+button, the shared executor constructs a local instruction such as
+\emph{Press `3'}. That string supplies the grounding text in both
+arms. AndroidWorld scores the final device state independently of
+these button descriptions.
 
 \begin{table}[t]
 \centering

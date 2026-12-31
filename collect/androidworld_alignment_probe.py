@@ -110,39 +110,53 @@ def audit_batch(batch, episodes, cases, details):
 
 
 def probe(pilot, review):
+    groups = []
+    for suffix in ("004", "profile_001", "point_001", "native_001"):
+        batch = pilot / f"pilot_{suffix}"
+        export = pilot / ("quality_004_v1" if suffix == "004" else f"quality_{suffix}")
+        groups.append((batch.name, batch, export))
+    return probe_batches(groups, review)
+
+
+def probe_batches(groups, review):
     results = score(review, review / "model_A.csv", review / "model_B.csv")
     key = read(review / "private/key.json")
     totals = {name: Counter() for name in ("steps", "unique_ids", "cross")}
     batches = {}
-    ids = set()
-    for suffix in ("004", "profile_001", "point_001", "native_001"):
-        batch = pilot / f"pilot_{suffix}"
-        export = pilot / ("quality_004_v1" if suffix == "004" else f"quality_{suffix}")
-        cases, (binding,) = collect_cases([(suffix, export)])
+    ids, seen = set(), set()
+    expected = {b["input"]: b["candidates"] for b in key["batches"]}
+    for name, batch, export in groups:
+        cases, (binding,) = collect_cases([(name, Path(export))])
+        batch = Path(batch)
         if binding["input"] != file_hash(batch / "input_binding.json"):
             raise ValueError("Batch does not match candidate export")
-        if ids.intersection(cases) or not any(b["candidates"] == binding["candidates"] for b in key["batches"]):
-            raise ValueError("Shared IDs or unbound review packet")
+        if (name in batches or binding["input"] in seen
+                or expected.get(binding["input"]) != binding["candidates"]):
+            raise ValueError("Repeated batch or unbound review packet")
+        seen.add(binding["input"])
         for cid, case in cases.items():
             if any(case[k] != key["cases"][cid][k] for k in ("image_sha256", "point_pixels", "instruction", "image_size")):
                 raise ValueError("Model packet differs from candidate export")
         ids.update(cases)
         report = audit_batch(batch, binding["episodes"], cases, results["details"])
-        batches[batch.name] = report
+        batches[name] = report
         for k, counts in report.items():
             totals[k].update(counts)
-    if ids != results["details"].keys():
+    if ids != results["details"].keys() or seen != expected.keys():
         raise ValueError("Unexpected review case set")
-    return {"batches": batches, "totals": totals, "model_only": True}
+    return {"batches": batches, "totals": totals, "model_only": True, "reviewed_ids": len(ids),
+            "scope": "Totals count candidate IDs once per source batch. A shared ID has one pair of model ratings."}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pilot", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--pilot", type=Path)
+    source.add_argument("--batch", nargs=3, action="append", metavar=("NAME", "EPISODES", "QUALITY"))
     parser.add_argument("--review", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    report = probe(args.pilot, args.review)
+    report = probe_batches(args.batch, args.review) if args.batch else probe(args.pilot, args.review)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2)

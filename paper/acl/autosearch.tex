@@ -21,20 +21,21 @@ Automatically Collected Mobile GUI Supervision}
 One mobile interaction can occur in several saved trajectories.
 Which of these records supply distinct training examples, and how
 does an increase in examples relate to coverage of user actions?
-We present AutoSearch, a mobile interface collector that records a
-local instruction before execution and preserves the evidence needed
-to check the resulting action. We distinguish exploratory clicks,
-repeatable local interactions and benchmark-verified tasks.
-An inventory of 91,829 historical click references yields 17,588
-distinct candidate examples. In a prospective AndroidWorld study,
-both a model that extracts time fields and a fixed parser reach all
-20 new timer goals. Over the last ten goals the model arm contributes
-52 additional image--instruction pairs and no new target groups.
-We train small visual grounding adapters on matched samples from
-these executions. The results show why a collection study needs
-separate measures of data volume, target coverage and learning
-utility. The evidence supports parameterized reuse within a bounded
-interface, with substantial uncertainty about wider transfer.
+We audit two historical AutoSearch sources. Geometric checks and
+deduplication reduce 91,829 click references to 17,588 distinct
+image--description--point triples. These records cannot establish
+when the descriptions were written or whether the intended actions
+succeeded. We separately evaluate a collector that logs local
+instructions before execution. On one AndroidWorld timer template,
+a model extracting time fields and a fixed parser each satisfy the
+final state check for all 20 new durations. The last ten durations
+add 52 image--instruction pairs in the model arm without expanding
+its 11 control groups. Both arms supply identical templated button
+instructions, click points and boxes in all 64 training pairs.
+We find no clear difference between the resulting grounding
+adapters on a previously inspected mobile benchmark. Measuring both
+input growth and control coverage reveals what additional
+collection buys within a parameterized task.
 \end{abstract}
 
 \section{Introduction}
@@ -143,14 +144,14 @@ The device operates without a human choosing each next action.
 \subsection{Binding actions to observations}
 
 Let $s_t$ be the screen before an action and $u_t$ the local
-instruction. For a logged decision we store an identifier,
-$u_t$, the observed history and the name of the checker. The
-resulting record can correspond to zero or more physical attempts.
-Each bound attempt stores the identifier, the decision digest,
-the requested operation, execution status and observations on
-either side of the interaction. During a Clock trial the full plan
-is written before the first action. No final reward is available
-to the planner while it is producing the sequence.
+instruction. Before execution we log an identifier, $u_t$, a history
+and an optional checker name. In Clock the history consists of
+preceding button labels in the plan. A decision may end before any
+device attempt. Each attempt recorded within its scope carries the
+decision identifier and digest, the requested operation, status and
+available observations. A rejected or failed attempt can lack a
+post-action observation. In Clock the executor saves the full plan
+before the first action. The planner receives no reward feedback.
 
 For the prospective grounding export we require a negative initial
 check, normal return and a positive final check. We remove setup
@@ -317,7 +318,7 @@ how sensitive a comparison of collectors can be to status-bar and
 other peripheral changes. Cropping can also discard task-relevant
 information, so we use full images for training.
 
-A second observation concerns where language modeling helps.
+The format of the planner's output also matters.
 Serializing time as individual keys introduces opportunities for
 format and place-value errors. Asking for explicit fields permits
 the executor to enforce a small action vocabulary. For the fixed
