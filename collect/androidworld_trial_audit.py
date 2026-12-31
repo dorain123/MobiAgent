@@ -72,7 +72,8 @@ def _actions(folder, case, row, stats):
     app = case["app"]
     decisions = sorted((root / "decisions").glob("decision_*"))
     trailing = status in ("control_unavailable", "unsafe_replay_abstained")
-    _check(len(decisions) == count + int(trailing), "Missing or surplus decisions")
+    lookup_failed = is_local and status == "technical_error" and row.get("error_type") == "ValueError"
+    _check(len(decisions) == count + int(trailing or lookup_failed), "Missing or surplus decisions")
     _check(sorted(root.glob("action_*")) == [root / f"action_{i:04d}" for i in range(1, count + 1)],
            "Physical action count or index mismatch")
     if is_local:
@@ -80,6 +81,9 @@ def _actions(folder, case, row, stats):
         if decisions and _read(decisions[0])["intent"] == "Dismiss contact onboarding overlay":
             _check(app == "contacts", "Unexpected setup")
             labels.append("dismiss_overlay")
+        if len(decisions) > len(labels) and _read(decisions[len(labels)])["intent"] == "Restore Contacts starting tab":
+            _check(app == "contacts", "Unexpected Contacts reset")
+            labels.append("reset_contacts")
         if case["prelude"]:
             labels.append(case["prelude"])
         labels.append(case["label"])
@@ -96,6 +100,8 @@ def _actions(folder, case, row, stats):
         intent, checker = f"Press '{label}'", case["task"]
         if is_local:
             intent = "Dismiss contact onboarding overlay" if label == "dismiss_overlay" else f"Open '{label}'"
+            if label == "reset_contacts":
+                intent = "Restore Contacts starting tab"
             checker = "local_open_v1" if i == len(labels) else "setup"
         _check(d["id"] == i and d["app"] == app and d["intent"] == intent and d["checker"] == checker
                and d["history"] == labels[:i - 1] and previous <= d["created_unix_ns"], "Decision sequence mismatch")
@@ -121,6 +127,9 @@ def _actions(folder, case, row, stats):
                    and n.get("is_visible") and n.get("is_clickable") and n.get("bbox_pixels") ==
                    dict(x_min=0, x_max=1080, y_min=0, y_max=2400) for n in before), "Unverified overlay")
         else:
+            if label == "reset_contacts":
+                label = "Contacts"
+                stats["reset_clicks"] += 1
             hit = local.label_at(app, before, x, y) == label
             if checker == "setup" or case["mode"] == "live":
                 _check(hit and local.resolve_label(app, label, before) == (x, y), "Local label mismatch")
@@ -188,7 +197,11 @@ def audit_trials(manifest: Path, episodes: Path) -> dict:
         stats["observed_negative"] += row["final"] == 0
         stats["unobserved"] += row["final"] is None
         _frame(folder, "initial", row["initial_obs"])
-        final = _frame(folder, "final", row["final_obs"])
+        if phase == "local" and row["status"] == "technical_error" and "final_obs" not in row:
+            _check(row["final"] is None and row.get("error_type"), "Unobserved technical failure required")
+            stats["failed_without_final_frame"] += 1
+        else:
+            final = _frame(folder, "final", row["final_obs"])
         _actions(folder, case, row, stats)
         if phase != "local":
             match = _element_match(case, final)

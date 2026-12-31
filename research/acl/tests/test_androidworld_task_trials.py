@@ -4,11 +4,34 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch, Mock
 
 from collect.run_androidworld_task_trials import build_design, check_calibration, summarize
 
 
 class TaskTrialTests(unittest.TestCase):
+    def test_contacts_waits_out_a_transient_button_and_restores_the_starting_tab(self):
+        from collect.run_androidworld_task_trials import ready_contacts
+
+        def node(name, label, selected):
+            return dict(resource_id="com.google.android.contacts:id/" + name,
+                        package_name="com.google.android.contacts", is_visible=True, is_enabled=True,
+                        content_description=label, is_selected=selected, is_clickable=not selected,
+                        bbox_pixels=dict(x_min=10, x_max=40, y_min=10, y_max=50))
+        splash = [node("floating_action_button", "Create contact", False)]
+        other = [node("highlights", "Highlights", True), node("contacts", "Contacts", False)]
+        ready = [node("contacts", "Contacts", True), *splash]
+        device = Mock()
+        from contextlib import nullcontext
+        device.decision.return_value = nullcontext()
+        history = []
+        with patch("collect.run_androidworld_task_trials._elements", side_effect=[other, other, ready, ready]), \
+                patch("time.sleep"):
+            actual = ready_contacts(None, device, splash, history)
+        self.assertEqual(actual, ready)
+        device.click.assert_called_once_with(25, 30)
+        self.assertEqual(history, ["reset_contacts"])
+
     def test_two_clock_policies_get_identical_goals_without_calibration_leakage(self):
         design = build_design([])
         pairs = design["transfer"]

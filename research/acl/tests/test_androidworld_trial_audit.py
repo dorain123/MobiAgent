@@ -164,3 +164,25 @@ class TrialAuditTests(unittest.TestCase):
         group = audit_trials(self.manifest, folder)["groups"]["LocalOpen/fixed"]
         self.assertEqual((group["attempted"], group["observed"], group["unobserved"]), (1, 0, 1))
         self.assertEqual(group["unexecuted_decisions"], 1)
+
+    def test_failed_lookup_can_have_a_decision_without_a_click_or_final_frame(self):
+        case = dict(task="LocalOpen", app="contacts", label="Highlights", prelude=None,
+                    goal="Open 'Highlights'", mode="live")
+        row = dict(task="LocalOpen", app="contacts", mode="live", status="technical_error", error_type="ValueError",
+                   initial=0, final=None, physical_attempts=0, model_calls=0, teardown="completed")
+        folder = self.new_phase("local", case, row)
+        row.pop("final_obs")
+        write(folder / "records.json", [row])
+        write(folder / "case_001/receipt.json", row)
+        decisions = folder / "case_001/observed_actions/decisions"
+        decisions.mkdir()
+        write(decisions / "decision_0001.json", dict(id=1, app="contacts", intent=case["goal"],
+                                                    history=[], checker="local_open_v1", created_unix_ns=2))
+        group = audit_trials(self.manifest, folder)["groups"]["LocalOpen/live"]
+        self.assertEqual(group["unexecuted_decisions"], 1)
+        self.assertEqual(group["failed_without_final_frame"], 1)
+        self.assertEqual(group["positive"], 0)
+        write(folder / "records.json", [dict(row, final=1)])
+        write(folder / "case_001/receipt.json", dict(row, final=1))
+        with self.assertRaises(ValueError):
+            audit_trials(self.manifest, folder)

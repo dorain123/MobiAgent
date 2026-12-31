@@ -19,7 +19,7 @@ _PROMPT = (
 )
 
 
-def make_plan(goal: str, mode: str, client=None) -> list[str]:
+def make_plan(goal: str, mode: str, client=None, *, examples=False) -> list[str]:
     """Plan once. Retain wrong but permitted digit sequences for independent evaluation."""
     timer = _TIMER.fullmatch(goal)
     if timer:
@@ -37,9 +37,19 @@ def make_plan(goal: str, mode: str, client=None) -> list[str]:
     if mode != "model" or client is None:
         raise ValueError("Expected script or model with a local chat client")
 
+    messages = [{"role": "system", "content": _PROMPT}]
+    if examples:
+        for query, answer in [
+            ("Create a timer with 0 hours, 2 minutes, and 5 seconds. Do not start the timer.",
+             '["Timer","2","0","5"]'),
+            ("Create a timer with 13 hours, 7 minutes, and 48 seconds. Do not start the timer.",
+             '["Timer","1","3","0","7","4","8"]'),
+        ]:
+            messages.extend([{"role": "user", "content": query}, {"role": "assistant", "content": answer}])
+    messages.append({"role": "user", "content": goal})
     response = client.chat.completions.create(
         model="autosearch-local-qwen3b", temperature=0, max_tokens=96,
-        messages=[{"role": "system", "content": _PROMPT}, {"role": "user", "content": goal}],
+        messages=messages,
     )
     if len(response.choices) != 1 or response.choices[0].finish_reason != "stop":
         raise ValueError("Expected a single complete response")

@@ -27,6 +27,18 @@ def client_for(content):
 
 
 class TimerTransferTests(unittest.TestCase):
+    def test_demonstrations_illustrate_the_contract_without_relaxing_validation(self):
+        goal = TIMER.format(8, 0, 9)
+        client = client_for('["Timer","8","0","0","0","9"]')
+        plan = make_plan(goal, "model", client, examples=True)
+        self.assertEqual(plan, ["Timer", "8", "0", "0", "0", "9"])
+        turns = client.chat.completions.create.call_args.kwargs["messages"]
+        self.assertEqual(turns[-1], {"role": "user", "content": goal})
+        self.assertTrue(any(t["role"] == "assistant" for t in turns))
+        self.assertFalse(any(goal in t["content"] for t in turns[:-1]))
+        with self.assertRaises(ValueError):
+            make_plan(goal, "model", client_for('["08","00","09"]'), examples=True)
+
     def test_hundred_public_timer_goals_preserve_keypad_place_values(self):
         rng = random.Random(1202)
         cases = [(0, 0, 0), (0, 0, 5), (0, 1, 0), (1, 0, 0), (23, 59, 59)]

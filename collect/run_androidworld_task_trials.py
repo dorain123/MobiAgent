@@ -53,7 +53,7 @@ def build_design(goals):
             sessions.append(dict(app=app, label=label, goal=f"Open '{label}'", mode=mode, task="LocalOpen",
                                  reset=reset, params=params, prelude=PRELUDE.get(label),
                                  source=item["source"], source_action_sha256=item["source_action_sha256"]))
-    return {"revision": REVISION, "version": 1, "local": sessions, "transfer": transfer,
+    return {"revision": REVISION, "version": 2, "local": sessions, "transfer": transfer,
             "calibration": [dict(calibration, mode="script")],
             "limits": {"seconds": 120, "model_calls": 1, "actions": 8}}
 
@@ -97,6 +97,30 @@ def _fixed_point(root, plan):
     return row["action"]["x"], row["action"]["y"]
 
 
+def ready_contacts(env, device, nodes, history):
+    """Wait for two consistent selected-tab observations before relying on a reset."""
+    deadline = time.monotonic() + 25
+    previous = None
+    restored = False
+    while time.monotonic() < deadline:
+        tabs = tuple(sorted(n["resource_id"] for n in nodes if n.get("is_selected") and n.get("is_visible")
+                            and n.get("resource_id") in {local.PACKAGES["contacts"] + ":id/" + title
+                                                         for title in ("contacts", "highlights", "nav_manage")}))
+        if len(tabs) == 1 and tabs == previous:
+            if tabs[0].endswith(":id/contacts"):
+                if local.classify("contacts", "Contacts", nodes, nodes) == "already_present":
+                    return nodes
+            elif not restored:
+                with device.decision("Restore Contacts starting tab", history=history, checker="setup"):
+                    device.click(*local.resolve_label("contacts", "Contacts", nodes))
+                history.append("reset_contacts")
+                restored = True
+        previous = tabs
+        time.sleep(.25)
+        nodes = _elements(env)
+    raise TimeoutError("Contacts start page could not be independently confirmed")
+
+
 def _run_local(env, device, plan, history_root, row):
     app, label = plan["app"], plan["label"]
     history = []
@@ -109,6 +133,9 @@ def _run_local(env, device, plan, history_root, row):
             device.click(180, 2320)
         history.append("dismiss_overlay")
         nodes = _elements(env)
+    if app == "contacts":
+        nodes = ready_contacts(env, device, nodes, history)
+        row["start_page_confirmed"] = True
     if plan["prelude"]:
         target = plan["prelude"]
         with device.decision(f"Open '{target}'", history=history, checker="setup"):
@@ -154,7 +181,7 @@ def _run_clock(env, device, task, plan, client, row):
     if plan["mode"] == "model":
         device.budget.take_model_call()
     try:
-        labels = clock_ui.make_plan(plan["goal"], plan["mode"], client)
+        labels = clock_ui.make_plan(plan["goal"], plan["mode"], client, examples=True)
     except ValueError:
         row["status"] = "planner_rejected"
     else:
