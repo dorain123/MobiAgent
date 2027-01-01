@@ -37,6 +37,15 @@ def capture(adb, folder, name):
     return xml
 
 
+def reveal_sections(adb, folder, name, xml):
+    if not ui.needs_home_scroll(xml):
+        return xml, 0
+    check_focus(adb)
+    adb("shell", "input", "swipe", "540", "1850", "540", "1350", "700")
+    time.sleep(.8)
+    return capture(adb, folder, name), 1
+
+
 def attempt(adb, client, folder, section, mode):
     row = dict(section=section, mode=mode, goal=ui.GOALS[section], taps=0, model_calls=0, success=False)
     write_json(folder / "planned.json", row)
@@ -44,6 +53,7 @@ def attempt(adb, client, folder, section, mode):
     adb("shell", "am", "start", "-W", "-n", "com.android.settings/.Settings")
     time.sleep(1)
     home = capture(adb, folder, "home")
+    home, row["setup_swipes"] = reveal_sections(adb, folder, "home_scrolled", home)
     visible = ui.visible_sections(home)
     row["visible"] = visible
     if section not in visible or ui.page_matches(home, section):
@@ -73,6 +83,7 @@ def attempt(adb, client, folder, section, mode):
     adb("shell", "input", "keyevent", "KEYCODE_BACK")
     time.sleep(.8)
     reset = capture(adb, folder, "reset")
+    reset, row["reset_swipes"] = reveal_sections(adb, folder, "reset_scrolled", reset)
     checks = ui.assess(section, initial, first, second, reset)
     return dict(row, status="returned", **checks)
 

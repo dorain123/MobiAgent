@@ -55,3 +55,9 @@ python -B -m research.acl.scripts.run_androidworld_small_transfer --root "$work/
 ## 追加检查
 
 种子 43 和 44 固定取上述两份训练清单，模型和脚本各一遍。只改训练随机种子，评测固定种子 42。保留每个结果，报告各种子分数和跨种子均值，不以最高分选模型。两次运行分别在原命令上增加 `--seed 43` 与 `--seed 44`，且更换输出目录。独立数据采集批次的变异仍未包含在内。
+
+汇总命令同时读取基座生成时的 `summary.json` 和原始回答。它检查评测种子、权重版本记录、适配器路径、文字及画面摘要，逐项对照每条基座预测，允许重评分只改变解析点与命中标记。首次实验需指定 `--initial` 且仅提供种子 42。完整汇总要求且仅接受 42、43、44 各一次。原始训练文件夹和记录的适配器路径须保持一致。
+
+```powershell
+& $pilot -B -m research.acl.scripts.summarize_androidworld_small_transfer --root "$work/pairs" --public $public --baseline $base --runs "$work/run42" "$work/run43" "$work/run44" --output "$work/three_seeds.json"
+```

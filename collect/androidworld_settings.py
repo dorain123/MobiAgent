@@ -12,9 +12,9 @@ GOALS = {section: f"Open the {section} section in Settings. Do not change any se
 # Development hypotheses: calibrate against the target image before freezing trials.
 _MARKERS = {
     "Apps": ("Recently opened apps", "Default apps"),
-    "Notifications": ("App notifications", "Notification history"),
+    "Notifications": ("App settings", "Notification history"),
     "Battery": ("Battery usage", "Battery Saver"),
-    "Storage": ("Storage manager", "Free up space"),
+    "Storage": ("Free up space", "Documents & other"),
     "Sound & vibration": ("Media volume", "Call volume"),
     "Display": ("Brightness level", "Adaptive brightness"),
 }
@@ -90,6 +90,16 @@ def visible_sections(xml: str) -> list[str]:
     return list(_entries(xml))
 
 
+def needs_home_scroll(xml: str) -> bool:
+    """Recognize the unscrolled API 33 home viewport independently of the requested goal."""
+    if visible_sections(xml) != list(SECTIONS[:5]):
+        return False
+    containers = [n for n in _parse(xml).iter("node") if _visible(n) and n.get("package") == PACKAGE
+                  and n.get("resource-id") == PACKAGE + ":id/main_content_scrollable_container"
+                  and n.get("scrollable") == "true" and _bounds(n) == (0, 770, 1080, 2400)]
+    return len(containers) == 1
+
+
 def resolve_label(xml: str, label: str) -> tuple[int, int]:
     entries = _entries(xml)
     if label not in entries:
@@ -135,9 +145,12 @@ def make_plan(goal: str, mode: str, client=None, *, visible) -> list[str]:
 def page_matches(xml: str, section: str) -> bool:
     if section not in SECTIONS:
         raise ValueError("Unknown section")
-    texts = [node.get("text", "") for node in _parse(xml).iter("node")
-             if node.get("package") == PACKAGE and _visible(node) and _bounds(node)]
-    return texts.count(section) == 1 and all(marker in texts for marker in _MARKERS[section])
+    visible = [node for node in _parse(xml).iter("node")
+               if node.get("package") == PACKAGE and _visible(node) and _bounds(node)]
+    titles = [node.get("content-desc") for node in visible
+              if node.get("resource-id") == PACKAGE + ":id/collapsing_toolbar"]
+    texts = {node.get("text", "") for node in visible}
+    return titles == [section] and all(marker in texts for marker in _MARKERS[section])
 
 
 def assess(section: str, initial: str, after_one: str, after_two: str, reset: str) -> dict:
