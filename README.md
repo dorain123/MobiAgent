@@ -1,12 +1,19 @@
-# GUI supervision study: working code snapshot
+# AutoSearch mobile GUI supervision study
 
-This branch is a code-only research checkpoint, not a submission-ready paper or final experiment release. It contains allowlisted AutoSearch collector code, local grounding training/scoring tools, tests, fixed study protocols, safe aggregate evidence and manuscript source. It has separate Git history from the private research checkout. Original source headers and the Apache-2.0 license are retained.
+Start with the [framework paper](paper/acl/autosearch.tex), its [build instructions](paper/acl/AUTOSEARCH.md) and the [experiment ledger](research/acl/ANDROIDWORLD_METHOD_RESULTS_v1.md). This research checkpoint includes the collector, local grounding experiments, tests, protocols, aggregate evidence and manuscript sources. It has a separate history from the private research checkout. Original source headers and the Apache-2.0 license are retained.
 
-The four-condition matrix, fixed label-permutation diagnostic and official human-demonstration reference are complete, with three seeds per condition and18 formal models. Target training yields mobile correct counts425/424/414 out of501 (base425), internal54/51/51 out of64 (base42), desktop214/215/216 out of334 (base205) and web269/267/266 out of437 (base264). Fixed desktop/web scores increase, but every public condition-versus-base conditional interval includes zero. The registered recovered-step versus target comparison does not establish a transfer advantage. Human-reference mobile counts414/416/415 give82.83%, versus base84.83%, with change-2.00pp and conditional interval[-4.21,0.13]pp. Internal data cover only three sessions. One fixed label permutation harms grounding; it does not authenticate intent semantics or identify correct-language benefit. Actual new language-fidelity human ratings remain zero.
+## What the experiments show
+
+* [Historical audit](research/acl/LEGACY_UI_FILTER_RESULTS_v1.md). Of 17,588 distinct click candidates, 5,592 inputs met a strict UI-tree check. The check measures local agreement between a description, a point and a control. It cannot certify full tasks.
+* [Paired exploration](research/acl/ANDROIDWORLD_PAIRED_RESULTS_v1.md). Across 40 episodes per condition, the default prompt yielded 31 distinct candidates and the guided combination yielded four. The full benchmark goal remained hidden.
+* [Task-conditioned collection](research/acl/ANDROIDWORLD_SMALL_TRANSFER_RESULTS_v1.md). A local planner and a fixed parser each met the timer checker on 20 fresh durations. Grounding adapters trained on 64 examples per arm averaged 85.76% and 85.10% on a previously inspected mobile set. The base achieved 84.83%. This small study does not establish a reliable improvement over the base.
+* [Earlier language study](paper/acl/main.tex). A separate 18-adapter matrix compares labels, templates, recovered steps, external sources and a fixed label permutation. Short targets improved the internal result, while the public mobile mean fell from 84.83% to 84.03%.
+
+Independent human acceptance of the new examples, permissions and author disclosures remain open. The manuscripts are working drafts.
 
 ## Run the code
 
-The AndroidWorld local pilot is complete: 20 baseline attempts and three six-instance diagnostics. It uses the original Qwen2.5-VL-3B-Instruct model for exploration, decisions and grounding, with no new training. See the [pilot results and limitations](research/acl/ANDROIDWORLD_PILOT_RESULTS_v1.md) and [Windows runbook](research/acl/ANDROIDWORLD_PILOT_RUNBOOK.md). Free exploration produced limited candidates and no final task-oracle successes; these are not task-conditioned benchmark scores or evidence of transfer gains. Raw pilot data and local environment files are excluded.
+For the dedicated emulator, use the [Windows runbook](research/acl/ANDROIDWORLD_PILOT_RUNBOOK.md). The [initial pilot](research/acl/ANDROIDWORLD_PILOT_RESULTS_v1.md) used the original Qwen2.5-VL-3B-Instruct model. Subsequent studies include [model size](research/acl/ANDROIDWORLD_MODEL_SCALE_PROTOCOL_v1.md), [examples and UI rules](research/acl/ANDROIDWORLD_GUIDANCE_RESULTS_v1.md), [read-only Settings navigation](research/acl/ANDROIDWORLD_SETTINGS_RESULTS_v1.md) and new training runs. Keep device traces and weights local.
 
 Use Python3.10+ and a separate environment for the pinned GPU experiment stack. The observed training versions are in `research/acl/requirements-experiments.txt` and `research/acl/evidence/runtime_versions.json`. CPU development dependencies are recorded separately in `research/acl/requirements-development-observed.txt`; that inventory describes an existing environment, not a freshly rebuilt lockfile. Do not mix its Pillow/NumPy versions into the training environment. Real device collection additionally needs the relevant Android/Harmony driver and configured ADB connection.
 
@@ -16,6 +23,7 @@ From this branch's root in PowerShell:
 $env:PYTHONPATH = "$PWD\auto_explore\src;$PWD"
 python -m collect.grounding_experiment --help
 python -m unittest discover -s collect/tests
+python -m unittest discover -s research/acl/tests
 python -m unittest discover -s auto_explore/tests
 python -m unittest discover -s auto_explore/comparison -p test_comparison.py
 ```
@@ -31,9 +39,9 @@ Private AutoSearch training/internal screenshots are absent. This branch alone c
 - `auto_explore/src/`: collector invariants, intent provenance, bounded restoration and artifact publication.
 - `collect/`: dataset conversion, matched studies, training, scoring and exploratory diagnostics.
 - `research/acl/`: fixed protocols, source/model pins, dependency inventories and aggregate evidence.
-- `paper/acl/`: anonymous working manuscript sources and bibliography. Official ACL style files, generated figures and compiled PDFs are omitted here. Obtain the two style files from the exact official revision/hashes in `template_provenance.json`, generate the required figure as below, then run `latexmk -pdf main.tex` in `paper/acl/`.
+- `paper/acl/` includes the current framework paper, the companion study and the earlier language paper. The [framework build](paper/acl/AUTOSEARCH.md) uses a native TeX plot. Only the earlier language paper requires the matrix plot below.
 
-The independently audited complete matrix aggregate is included as `research/acl/evidence/matrix_v2_completed_v1.json`. It contains counts, statistics and source hashes, not private examples. Before compiling the paper in a fresh checkout, generate its vector figure with Matplotlib:
+The complete matrix aggregate is included as `research/acl/evidence/matrix_v2_completed_v1.json`. To reproduce the earlier language paper (`main.tex`), generate its vector figure with Matplotlib.
 
 ```powershell
 python -m collect.plot_grounding_results --summary research/acl/evidence/matrix_v2_completed_v1.json --output paper/acl/generated/matrix_v2b
@@ -43,4 +51,4 @@ The output directory must be fresh. Public-only matrix recomputation and separat
 
 Raw screenshots, state-probe observation images, private reviews, annotation packets/keys/ratings, public per-example benchmark exports, logs, model weights, credentials and the original Git history are excluded. Aggregate reports do not replace the separate complete source/result archive or its independent reproduction checks. The archive packaging and retained-observation replay tools require their documented source assets; this code-only branch does not include those assets.
 
-`publication_manifest.json` lists every released file's SHA256 and records the limited transformation of mocked test IP addresses to RFC5737 addresses. Production source is otherwise copied byte-for-byte. The working manuscript and model-assisted code/audits require author verification; this checkpoint does not certify scientific novelty, independent human evaluation, complete reviewer resolution or ACL acceptance.
+`publication_manifest.json` documents the earlier snapshot at `bb31043`. For subsequent changes use the Git tree of the specific revision, including its updated code, tests and research notes. Read the [paper build notes](paper/acl/AUTOSEARCH.md) before packaging any manuscript.

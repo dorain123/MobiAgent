@@ -9,7 +9,7 @@ import unittest
 from PIL import Image
 
 from auto_explore.adapters.androidworld import AndroidWorldDevice
-from collect.androidworld_frontier import FrontierRecorder
+from collect.androidworld_frontier import FrontierRecorder, _digest
 from collect.androidworld_frontier_audit import audit_frontiers
 from collect.grounding_dataset import file_hash, screenshot_hash, write_json
 
@@ -89,8 +89,29 @@ class FrontierAuditTests(unittest.TestCase):
                                                "clicks_without_decision", "matched_intent_clicks")], [2, 1, 2, 1, 1])
         self.assertEqual(result["all_click_effects"]["observed"], 2)
         self.assertEqual(result["matched_intent_effects"]["observed"], 1)
+        self.assertEqual(len(result["observed_targets"]), 1)
+        self.assertFalse(result["observed_targets"][0]["verb_alias"])
         self.assertNotIn("PRIVATE_GOAL", json.dumps(result))
         self.assertNotIn("Alarm", json.dumps(result))
+
+    def test_verb_sensitivity_never_changes_the_primary_count_or_rescues_wrong_targets(self):
+        original = self.audit()["observed_targets"][0]
+        for intent, extra in [("Tap 'Alarm'", 1), ("click 'Alarm'", 1), ("Tap 'Clock'", 0),
+                              ("Tap Alarm", 0), ("Tap 'Alarm' then edit it", 0)]:
+            with self.subTest(intent=intent):
+                items = json.loads(self.frontier.read_bytes())["candidates"]
+                items[0]["task_sha256"] = _digest(intent)
+                change(self.frontier, candidates=items)
+                for index, path in enumerate(sorted(self.decision.parent.glob("decision_*.json")), 1):
+                    info = json.loads(path.read_bytes())
+                    info["frontier"]["sha256"] = file_hash(self.frontier)
+                    change(path, frontier=info["frontier"], intent=intent if index == 1 else info["intent"])
+                change(self.first, decision=dict(id=1, sha256=file_hash(self.decision)))
+                result = self.audit()
+                self.assertEqual(result["matched_intent_effects"]["observed"], 0)
+                self.assertEqual(len(result["observed_targets"]), extra)
+                if extra:
+                    self.assertEqual(result["observed_targets"][0], dict(original, verb_alias=True))
 
     def test_frontier_digest_covers_unselected_candidate(self):
         items = json.loads(self.frontier.read_bytes())["candidates"]

@@ -1,5 +1,11 @@
 # ACL working manuscript
 
+The current AutoSearch framework manuscript is [autosearch.tex](autosearch.tex). Follow [AUTOSEARCH.md](AUTOSEARCH.md) for both the full paper and its companion study. See the [results ledger](../../research/acl/ANDROIDWORLD_METHOD_RESULTS_v1.md) for data boundaries and replication instructions.
+
+## Earlier language study
+
+The remaining instructions apply to `main.tex` and its external matrix figure.
+
 This directory contains the anonymous working manuscript. The original `essay/` is retained separately in the development checkout and is not included in publication snapshots. Official ACL style identities are pinned in `template_provenance.json`. Published software archives omit `acl.sty`; obtain that exact official dependency before compiling. The bibliography style is included unchanged with its LPPL headers; code-only snapshots may omit it too. See `THIRD_PARTY_NOTICES.md`.
 
 **Status: working draft, not submission ready.** The full four-condition matrix, fixed label-pairing diagnostic, original human-demonstration reference and automatic public diagnostics are complete. Actual independent language ratings, contribution assessment, final artifact review and author declarations remain incomplete. A successful LaTeX build is only a format check.

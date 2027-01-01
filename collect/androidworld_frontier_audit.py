@@ -109,10 +109,22 @@ def _click(app, point, before, after, decision, counts, effects, matched):
     else:
         counts["matched_intent_clicks"] += 1
         matched[effect] += 1
+    if label not in local.CHECKS[app] or effect != "observed":
+        return None
+    # Post hoc language sensitivity only. Require the original quoted label,
+    # matched point and independently observed destination in both variants.
+    if target is None:
+        normalized = re.sub(r"^(?:Tap|click) ", "Click ", decision["intent"].strip())
+        if local.target_for_intent(app, normalized) != label:
+            return None
+    elif target != label:
+        return None
+    return dict(verb_alias=target is None, goal_sha256=_digest(app + "\n" + label))
 
 
 def _actions(root, episode, decisions, counts, effects, matched):
     previous = 0
+    observed = []
     attempted, executed = set(), set()
     actions = list(_files(root, "action", ""))
     _check(len(actions) == episode.get("observed_action_records", 0) == episode.get("physical_action_attempts", 0),
@@ -159,9 +171,12 @@ def _actions(root, episode, decisions, counts, effects, matched):
             point = action["x"], action["y"]
             _check(all(type(x) is int and 0 <= x < n for x, n in zip(point, row["before"]["image_size"])),
                    "Invalid click point")
-            _click(episode["app"], point, before, after, decision, counts, effects, matched)
+            target = _click(episode["app"], point, before, after, decision, counts, effects, matched)
+            if target is not None:
+                observed.append(dict(target, app=episode["app"], episode=episode["episode_id"], action=i))
     counts["decisions_without_attempt"] += len(decisions) - len(attempted)
     counts["decisions_without_execution"] += len(decisions) - len(executed)
+    return observed
 
 
 def audit_frontiers(manifest: Path, episodes: Path) -> dict:
@@ -179,6 +194,7 @@ def audit_frontiers(manifest: Path, episodes: Path) -> dict:
                                     "intent_mismatch_or_ambiguous matched_intent_clicks").split(), 0))
     effects = Counter(dict.fromkeys(("observed", "unknown", "unconfirmed", "already_present"), 0))
     matched = effects.copy()
+    observed = []
     for i, (case, record) in enumerate(zip(planned, progress["records"]), 1):
         folder = episodes / f"episode_{i:03d}"
         _check(record == _read(folder / "episode.json") and case["episode_id"] == folder.name
@@ -192,10 +208,12 @@ def audit_frontiers(manifest: Path, episodes: Path) -> dict:
         root = folder / "observed_actions"
         frontiers = _frontiers(root, case["app"], design["budget"], counts)
         decisions = _decisions(root, case["app"], frontiers, counts)
-        _actions(root, record, decisions, counts, effects, matched)
+        observed.extend(_actions(root, record, decisions, counts, effects, matched))
+    _check(sum(not row["verb_alias"] for row in observed) == matched["observed"], "Lost local effect")
     return {"manifest_sha256": binding["manifest_sha256"], "counts": counts,
-            "all_click_effects": effects, "matched_intent_effects": matched,
+            "all_click_effects": effects, "matched_intent_effects": matched, "observed_targets": observed,
             "limits": ["Frontiers without decisions and decisions without attempts lack downstream hash commitments.",
+                       "Verb aliases are a post hoc sensitivity analysis, excluded from matched intent counts.",
                        "Local effects count executed clicks, not independent tasks or human judgments."]}
 
 

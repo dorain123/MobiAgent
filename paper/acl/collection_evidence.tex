@@ -156,6 +156,49 @@ vocabulary. One click missed both independently predicted boxes in
 the diagnostic below. The other matched multiple recorded actions.
 Improved parsing alone did not yield more uniquely traceable clicks.
 
+\paragraph{Two further batches.}
+Before inspecting the four development outcomes we fixed a comparison
+of the default prompt (C0) with the full template, long examples and
+click check (C3). Each condition ran on the same 20 instances per
+batch. C0 ran first in one batch and second in the other. Each
+condition covered 32 new Contacts and Markor parameterizations and
+eight repetitions of the fixed Clock task. Initial images were
+pixel-identical in 10 of 40 pairs. In 35 pairs the visible clickable
+controls matched on bounds, resource ID, class and selection.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Run & Calls & Clicks & Keys & Other\\
+\midrule
+Batch 1, C0 & 145 & 91 & 18 & 5\\
+Batch 1, C3 & 149 & 25 & 3 & 3\\
+Batch 2, C3 & 134 & 29 & 2 & 2\\
+Batch 2, C0 & 137 & 88 & 20 & 4\\
+\midrule
+Pooled C0 & 282 & 179 & 31 & 7\\
+Pooled C3 & 283 & 54 & 4 & 4\\
+\bottomrule
+\end{tabular}
+\caption{Eighty completed explorations. Other counts keys outside
+the navigation vocabulary. Pooling removes seven duplicate keys
+across batches for C0 and one for C3.}
+\label{tab:paired}
+\end{table}
+
+C3 increased the fraction of keys outside the navigation vocabulary
+but reduced their count (Table~\ref{tab:paired}). At 5, 10, 20 and
+40 episodes the cumulative key counts were 7, 11, 18 and 31 for C0
+and 2, 2, 3 and 4 for C3. Cropped control groups grew from 12 to
+20 in the second half for C0 and remained at three for C3.
+The decision parser accepted 58/108 C0 replies and 54/179 C3
+replies. All 125 C3 rejections supplied two values for a box.
+The navigation rule stopped no clicks. The combined intervention
+therefore gives little evidence about the rule alone.
+
 \section{Does a plausible click have a trace?}
 
 For a separate diagnostic we combined the 20 BF16 episodes with three
@@ -193,6 +236,22 @@ single matching interactive event as well left 13 and 14 candidates,
 respectively. Multiple matching events affected 11 candidates from
 3B and four from 7B. This rule penalizes repeated execution even
 when the action is appropriate.
+
+For the two new batches, paired visual reviews covered all 35
+distinct keys. Both boxes contained the point for 31/31 C0 keys
+and 3/4 C3 keys. Adding the single-event requirement within each
+batch left 11/18 and 12/20 for C0, and 1/3 and 0/2 for C3. We lack
+the independent human ratings required for our planned estimate
+of accepted examples per episode.
+
+At the action level, 69/179 C0 clicks and 11/54 C3 clicks reached
+a supported local destination. For 29 C0 clicks the logged prior
+instruction also named the corresponding control under a restricted
+grammar. These covered six local goals in 15 episodes, with 26 of
+the clicks in Markor. None of the 42 bound C3 clicks had instructions
+covered by the grammar. A post hoc check also allowing \emph{Tap}
+and lowercase \emph{click} recovered no additional matches. Missing
+coverage precludes treating a missing match as an incorrect action.
 
 \section{Can discovered goals be repeated?}
 
