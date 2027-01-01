@@ -16,7 +16,7 @@ _MARKERS = {
     "Battery": ("Battery usage", "Battery Saver"),
     "Storage": ("Free up space", "Documents & other"),
     "Sound & vibration": ("Media volume", "Call volume"),
-    "Display": ("Brightness level", "Adaptive brightness"),
+    "Display": ("Brightness level", "Screen timeout"),
 }
 
 

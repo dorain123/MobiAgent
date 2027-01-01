@@ -19,14 +19,21 @@ def verify_device(adb):
         raise RuntimeError("Expected the dedicated API 33 pilot AVD")
 
 
-def check_focus(adb):
-    focus = adb("shell", "dumpsys", "window")
-    if not re.search(r"mCurrentFocus=Window\{[^}\n]*\scom\.android\.settings/", focus):
-        raise RuntimeError("Settings does not own the foreground")
+def check_focus(adb, *, settling=False):
+    for attempt_index in range(9):
+        focus = adb("shell", "dumpsys", "window")
+        windows = re.findall(r"mCurrentFocus=([^\r\n]+)", focus)
+        if len(windows) == 1 and re.match(r"Window\{[^}\n]*\scom\.android\.settings/", windows[0]):
+            return
+        if not settling or windows != ["null"]:
+            raise RuntimeError("Settings does not own the foreground")
+        if attempt_index < 8:
+            time.sleep(.25)
+    raise RuntimeError("Focus remained null after navigation")
 
 
 def capture(adb, folder, name):
-    check_focus(adb)
+    check_focus(adb, settling=name in {"home", "after_one", "reset"})
     dump = adb("exec-out", "uiautomator", "dump", "/dev/tty")
     check_focus(adb)
     start, end = dump.find("<hierarchy"), dump.find("</hierarchy>")

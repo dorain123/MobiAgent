@@ -34,7 +34,7 @@ def toolbar(title):
     return node("", 10, **{"resource-id": settings.PACKAGE + ":id/collapsing_toolbar", "content-desc": title})
 
 
-DISPLAY = screen(toolbar("Display"), node("Brightness level", 30), node("Adaptive brightness", 50))
+DISPLAY = screen(toolbar("Display"), node("Brightness level", 30), node("Screen timeout", 50))
 
 
 def client(reply, finish="stop"):
@@ -88,6 +88,7 @@ class SettingsTests(unittest.TestCase):
 
     def test_api33_title_is_the_toolbar_description_not_a_matching_list_entry(self):
         self.assertTrue(settings.page_matches(DISPLAY, "Display"))
+        self.assertFalse(settings.page_matches(DISPLAY.replace("Screen timeout", "Dark theme"), "Display"))
         self.assertFalse(settings.page_matches(DISPLAY.replace("collapsing_toolbar", "title"), "Display"))
         self.assertTrue(settings.page_matches(screen(toolbar("Notifications"), node("App settings", 30),
                                                     node("Notification history", 50)), "Notifications"))
@@ -116,6 +117,25 @@ class SettingsTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 guard(adb)
             self.assertFalse(any("tap" in call.args for call in adb.call_args_list))
+
+    def test_after_navigation_only_a_transient_null_focus_can_be_polled(self):
+        pending = "mCurrentFocus=null"
+        active = "mCurrentFocus=Window{ab u0 com.android.settings/.SubSettings}"
+        foreign = "mCurrentFocus=Window{ab u0 other/.Activity}"
+        with patch("collect.run_androidworld_settings_trials.time.sleep"):
+            adb = Mock(side_effect=[pending, pending, active])
+            check_focus(adb, settling=True)
+            self.assertEqual(adb.call_count, 3)
+            for status, settling in [(foreign, True), (pending, False), ("", True)]:
+                adb = Mock(side_effect=[status, active])
+                with self.assertRaises(RuntimeError):
+                    check_focus(adb, settling=settling)
+                self.assertEqual(adb.call_count, 1)
+            adb = Mock(return_value=pending)
+            with self.assertRaises(RuntimeError):
+                check_focus(adb, settling=True)
+            self.assertLessEqual(adb.call_count, 10)
+            self.assertTrue(all(call.args == ("shell", "dumpsys", "window") for call in adb.call_args_list))
 
     def test_stale_home_abstains_and_wrong_destination_is_scored_against_original_goal(self):
         module = "collect.run_androidworld_settings_trials."

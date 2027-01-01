@@ -149,6 +149,13 @@ The rule rejected none of the seven clicks it inspected. Each
 condition ran once, so differences also reflect sampling and
 device variation.
 
+We then shortened the examples and used the literal click syntax
+recognized by the label resolver. The decision parser accepted
+7/21 responses. Two candidates remained, both outside the navigation
+vocabulary. One click missed both independently predicted boxes in
+the diagnostic below. The other matched multiple recorded actions.
+Improved parsing alone did not yield more uniquely traceable clicks.
+
 \section{Does a plausible click have a trace?}
 
 For a separate diagnostic we combined the 20 BF16 episodes with three
@@ -275,6 +282,20 @@ inputs within either arm. All 64 pairs had identical instructions,
 coordinates and boxes. Only 15 paired images matched exactly, rising
 to 61 after removing the top and bottom tenths. This comparison has
 little variation in the supervision itself.
+
+\paragraph{Porting the protocol to Settings.}
+We also adapted the planning and checking procedure to six
+read-only navigation goals on the same emulator. This required a
+separate executor for Settings, a list of allowed sections, scroll
+and focus checks, and two markers per destination. Initial
+calibration failed on all six pages. One later attempt stopped
+after losing foreground confirmation and a subsequent run passed
+five pages. After revising the display marker, calibration passed
+all six. In fresh paired executions on those same pages, the model
+and script each passed six of six single-tap goals. No alternative
+section matched both observations in 60 checks. The instructions
+named the desired section explicitly. These custom tests measure
+adaptation to known pages and carry no AndroidWorld score.
 
 \section{Does the supervision transfer?}
 
