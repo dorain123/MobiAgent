@@ -1,5 +1,9 @@
 \documentclass[11pt]{article}
-\usepackage[preprint]{acl}
+\ifdefined\AutoSearchReview
+  \usepackage[review]{acl}
+\else
+  \usepackage[preprint]{acl}
+\fi
 \usepackage{times}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -23,20 +27,21 @@ Which of these records supply distinct training examples, and how
 does an increase in examples relate to coverage of user actions?
 We audit two historical AutoSearch sources. Geometric checks and
 deduplication reduce 91,829 click references to 17,588 distinct
-image--description--point triples. These records cannot establish
-when the descriptions were written or whether the intended actions
-succeeded. We separately evaluate a collector that logs local
-instructions before execution. On one AndroidWorld timer template,
+image--description--point triples. Requiring agreement with a unique
+UI label and clickable control retains 5,592 inputs. In a
+source-matched comparison with 512 training examples per arm,
+filtering raises mean mobile grounding accuracy from 83.97\% to
+85.96\% across three seeds. The difference is concentrated on
+text targets. The interval for the gain over the base includes zero.
+We separately evaluate a collector that logs instructions before
+execution. On one AndroidWorld timer template,
 a model extracting time fields and a fixed parser each satisfy the
 final state check for all 20 new durations. The last ten durations
 add 52 image--instruction pairs in the model arm without expanding
-its 11 control groups. Both arms supply identical templated button
-instructions, click points and boxes in all 64 training pairs.
-Across three training seeds, grounding accuracy on a previously
-inspected mobile benchmark averages 85.76\% for the model arm,
-85.10\% for the script and 84.83\% for the base. Measuring both
-input growth and control coverage reveals what additional
-collection buys within a parameterized task.
+its 11 control groups. The two collectors supply identical button
+instructions, points and boxes in all 64 training pairs. These
+results distinguish growth in training inputs from growth in the
+set of controls an agent learns to operate.
 \end{abstract}
 
 \section{Introduction}
@@ -78,10 +83,9 @@ other interfaces?
 We contribute an executable separation of instruction provenance,
 device evidence and task outcome. We quantify the gaps between
 these measurements using both historical and prospectively logged
-data. Finally, we compare the resulting supervision under equal
-training budgets. A successful collection episode is one unit of
-analysis. A training example and an independently observed outcome
-are two others.
+data. Two matched training experiments test the value of a device
+consistency filter on historical clicks and the effect of changing
+the planner on newly collected demonstrations.
 
 \section{Related Work}
 
@@ -262,6 +266,57 @@ independent task check. The smaller experiment changes both the
 domain and the number of updates, and cannot isolate a benefit
 from verification alone.
 
+\subsection{Does UI evidence help select training data?}
+
+We fixed a new comparison before training or seeing the full UI
+audit. We excluded every image from the three validation sources
+and all earlier training images. Within the remaining pool of
+11,004 candidates, 1,796 met the strict UI filter. We shuffled by
+source and sampled in round-robin order, skipping a source for
+both arms when either pool ran out. The unfiltered arm could draw
+examples that passed the filter. Both arms used 512 distinct images
+with equal counts per source across eight sources. They shared
+83 example IDs and 87 images. No training image appeared in either
+evaluation set. We repeated the 128-update protocol for each arm.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Set & Base & Raw & Filter & $\Delta$\\
+\midrule
+Internal & 65.63 & 81.25 & 82.81 & $+1.56$\\
+Mobile & 84.83 & 83.97 & 85.96 & $+2.00$\\
+\quad Text & 94.14 & 91.26 & 95.98 & $+4.71$\\
+\quad Icon & 72.04 & 73.93 & 72.20 & $-1.74$\\
+\bottomrule
+\end{tabular}
+\caption{Source-matched training on historical clicks. Raw draws
+from all eligible candidates. Filter requires UI consistency.
+Differences use unrounded mean accuracies over three seeds.
+The two mobile subgroups were examined post hoc.}
+\label{tab:filtered}
+\end{table}
+
+The filtered adapters answered 432, 431 and 429 of 501 mobile
+instructions correctly compared with 423, 416 and 423 for raw
+sampling in seeds 42, 43 and 44. The mean difference was $+2.00$
+points $[0.21,3.86]$ using the same paired screenshot bootstrap.
+Compared with the base, the filtered arm gained $1.13$ points
+$[-0.84,3.12]$. On the 64 internal examples, the difference between
+sampling methods was $+1.56$ points $[-5.21,8.85]$.
+
+The gain over raw sampling concentrated on the 290 text targets
+($+4.71$ points $[2.72,6.94]$). All three seeds lost ground on
+the 211 icons ($-1.74$ points $[-4.99,1.42]$).
+The filter reduced the number of distinct normalized instructions
+from 368 to 257 and the median target area from 0.654\% to 0.392\%
+of the screen. These changes confound any explanation based solely
+on annotation correctness. Table~\ref{tab:filtered} evaluates the
+sampling policy on a previously inspected benchmark.
+
 \section{Discussion}
 
 \begin{figure}[t]
@@ -329,23 +384,27 @@ on more varied instructions or applications.
 
 \section{Conclusion}
 
-AutoSearch records how an instruction is connected to a physical
-action and what evidence supports its outcome. A historical audit
-recovers a large candidate pool. Fresh executions establish that
-selected interactions can be repeated and exported for training.
-Reporting both example yield and control coverage exposes an
-important limit to scaling by varying parameters alone.
+The historical audit recovered 5,592 inputs with local UI evidence.
+At a matched training budget, selecting such inputs improved
+grounding relative to raw sampling, mainly on text. New executions
+showed that doubling the number of timer goals from ten to twenty
+added 52 model-collected inputs but no new control group. Collection
+studies should report both counts and test the resulting supervision
+on interfaces beyond the source application.
 
 \section*{Limitations}
-The historical data lack reliable path roles. Our small device
+The historical data lack reliable path roles. The archived UI
+trees have matching step numbers but no original time-of-capture
+digests. Our small device
 study uses one emulator layout and several hand-authored page
 predicates. The strongest task result concerns a single grammar
 and application. Our programmatic checks do not replace independent
-human judgments. The same model supplied both sets of visual ratings.
+human judgments. A single visual model supplied all paired ratings.
 The grounding intervals condition on the fitted models and a fixed
 training set per condition. They omit independent collection variability.
 The mobile endpoint was previously inspected and serves as a
-regression check. We have no evidence of general quality
+regression check. Training evaluates point prediction only.
+No adapted model performed the full mobile tasks. We have no evidence of general quality
 non-inferiority or lower total cost than human collection.
 
 \section*{Ethical Considerations}

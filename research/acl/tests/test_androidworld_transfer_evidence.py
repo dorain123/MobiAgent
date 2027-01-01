@@ -2,10 +2,28 @@ from pathlib import Path
 import unittest
 
 from collect.grounding_experiment import MODEL_REVISION
+from research.acl.scripts.describe_mobile_transfer import describe
 from research.acl.scripts.summarize_androidworld_small_transfer import check_evaluation, check_rescore, check_seeds
 
 
 class TransferEvidenceTests(unittest.TestCase):
+    def test_type_breakdown_keeps_the_same_cases_despite_row_order_and_counts_invalid_as_wrong(self):
+        def row(key, kind, correct):
+            return dict(id=key, element_type=kind, image_sha256="same", correct=correct, bbox=[0, 0, 1, 1],
+                        point=[0.5, 0.5] if correct else None)
+        original = [row("a", "text", False), row("b", "text", True), row("c", "icon", True)]
+        updated = [row("c", "icon", False), row("a", "text", True), row("b", "text", True)]
+        left = {seed: original for seed in (42, 43, 44)}
+        right = {seed: updated for seed in (42, 43, 44)}
+        result = describe(original, original, left, right)
+        self.assertEqual(result["text"]["difference"]["delta"], 0.5)
+        self.assertEqual(result["icon"]["difference"]["delta"], -1)
+        self.assertEqual(result["text"]["difference"]["screenshots"], 1)
+        self.assertEqual(result["text"]["difference"]["test_examples"], 2)
+        right[44] = [dict(updated[0], element_type="text"), *updated[1:]]
+        with self.assertRaises(ValueError):
+            describe(original, original, left, right)
+
     def test_final_study_cannot_report_a_convenient_subset(self):
         check_seeds([42], initial=True)
         check_seeds([44, 42, 43])

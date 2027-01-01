@@ -83,4 +83,6 @@ python -B -m research.acl.scripts.run_androidworld_small_transfer --root "$work/
 
 ```powershell
 & $pilot -B -m research.acl.scripts.summarize_androidworld_small_transfer --root "$work/pairs" --public $public --baseline $base --runs "$work/run42" "$work/run43" "$work/run44" --output "$work/three_seeds.json"
+if ($LASTEXITCODE -ne 0) { throw "Incomplete evidence" }
+& $pilot -B -m research.acl.scripts.describe_mobile_transfer --study clock --public $public --baseline "$work/run42/base_mobile/predictions.jsonl" --summary "$work/three_seeds.json" --runs "$work/run42" "$work/run43" "$work/run44" --output "$work/clock_types.json"
 ```

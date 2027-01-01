@@ -30,4 +30,14 @@ pdflatex -interaction=nonstopmode -halt-on-error collection_study.tex
 pdflatex -interaction=nonstopmode -halt-on-error collection_study.tex
 ```
 
-The bibliography for the framework paper combines the two existing study databases and `collection_references.bib`. The compact supplement has an inline bibliography. A successful PDF build checks formatting only.
+For a line-numbered working copy with ACL author masking, build the review entry point from this same directory.
+
+```powershell
+pdflatex -interaction=nonstopmode -halt-on-error autosearch_review.tex
+bibtex autosearch_review
+pdflatex -interaction=nonstopmode -halt-on-error autosearch_review.tex
+pdflatex -interaction=nonstopmode -halt-on-error autosearch_review.tex
+pdflatex -interaction=nonstopmode -halt-on-error autosearch_review.tex
+```
+
+The bibliography for the framework paper combines the two existing study databases and `collection_references.bib`. The compact supplement has an inline bibliography. A successful PDF build checks formatting only. Keep the identified software repository and local review packets separate from any anonymous submission.
