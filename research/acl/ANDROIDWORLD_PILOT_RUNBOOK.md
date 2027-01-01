@@ -1,11 +1,20 @@
 # AndroidWorld 本机技术 pilot
 
+在 PowerShell 里将 `$env:AW_PILOT` 指向独立的 AndroidWorld 工作目录，`$env:AW_MODEL_COMPARE` 指向模型规模对照目录，`$env:AW_EXPERIMENT` 指向另一个用于新输出的目录。首次搭建可在项目根目录使用以下示例。已有实验请填入对应真实目录并保留原始记录。
+
+```powershell
+$parent = Split-Path -Parent $PWD.Path
+$env:AW_PILOT = Join-Path $parent 'aw_pilot_v1'
+$env:AW_MODEL_COMPARE = Join-Path $parent 'aw_model_compare_v1'
+$env:AW_EXPERIMENT = Join-Path $parent 'aw_experiment'
+```
+
 20次基线与18次固定子集诊断已完成，见[完整结果](ANDROIDWORLD_PILOT_RESULTS_v1.md)及[历史基线](ANDROIDWORLD_PILOT_BASELINE_v1.md)。此pilot不训练模型，不进入以后最终测试集。模式A复用AutoSearch自由探索，隐藏任务goal不提供给collector，因此task oracle只能报告偶然达成率，不能当成任务条件策略成功率。
 
 ## 已建立的隔离范围
 
-- 外部工作目录：`D:/cdl/aw_pilot_v1/`，源码固定到`2482603679e6e0f021b71885a39cd22fb4676550`。
-- 独立Python：`D:/cdl/aw_pilot_v1/env/python.exe`，3.11.18。安装上游requirements和editable源码；没有改现有finetun环境。实际依赖清单在该目录`requirements_observed_001.txt`。
+- 外部工作目录：`$env:AW_PILOT/`，源码固定到`2482603679e6e0f021b71885a39cd22fb4676550`。
+- 独立Python：`$env:AW_PILOT/env/python.exe`，3.11.18。安装上游requirements和editable源码；没有改现有finetun环境。实际依赖清单在该目录`requirements_observed_001.txt`。
 - 专用AVD：`AutoSearchAndroidWorldAPI33`，serial `emulator-5584`，console5584/gRPC8556，1080×2400；脚本拒绝其他AVD。
 - 本地teacher：Qwen/Qwen2.5-VL-3B-Instruct，revision `66285546d2b821cf421d4f5eb2576359d3770cd3`，BF16/301056 pixels，监听`127.0.0.1:8126`。两份权重已重新核SHA；各版本请求/响应分别在teacher_004至teacher_008等目录保留，不调用付费provider。最后一轮使用teacher_008，同一基础模型承担三个角色，没有加载LoRA。
 - 临时进程级防休眠不请求显示器常亮、不改电源计划；任务结束创建本工作目录的`stop_power_lease`并核实helper退出/receipt released。
@@ -29,11 +38,11 @@ Google镜像来源、大小及官方SHA1在工作目录`google_apis_image_source
 新机器先在仓库外建Python3.11环境，固定AndroidWorld源码revision并安装其依赖；本机环境已完成，不要对已存在的输出重新初始化。
 
 ```powershell
-conda create --prefix D:/cdl/aw_pilot_v1/env -c conda-forge python=3.11.18 -y
-git clone https://github.com/google-research/android_world.git D:/cdl/aw_pilot_v1/android_world
-git -C D:/cdl/aw_pilot_v1/android_world checkout 2482603679e6e0f021b71885a39cd22fb4676550
-& D:/cdl/aw_pilot_v1/env/python.exe -m pip install -r D:/cdl/aw_pilot_v1/android_world/requirements.txt
-& D:/cdl/aw_pilot_v1/env/python.exe -m pip install -e D:/cdl/aw_pilot_v1/android_world openai uiautomator2 python-dotenv
+conda create --prefix "$env:AW_PILOT/env" -c conda-forge python=3.11.18 -y
+git clone https://github.com/google-research/android_world.git "$env:AW_PILOT/android_world"
+git -C "$env:AW_PILOT/android_world" checkout 2482603679e6e0f021b71885a39cd22fb4676550
+& "$env:AW_PILOT/env/python.exe" -m pip install -r "$env:AW_PILOT/android_world/requirements.txt"
+& "$env:AW_PILOT/env/python.exe" -m pip install -e "$env:AW_PILOT/android_world" openai uiautomator2 python-dotenv
 ```
 
 SDK/镜像另行提供官方API33 Google APIs x86_64 r17，并核上文官方SHA1。本次只安装3个目标App及必要辅助App，不宣称116个AndroidWorld任务全部可用。teacher启动见下方说明，必须在warmup/正式采集之前启动。
@@ -41,7 +50,7 @@ SDK/镜像另行提供官方API33 Google APIs x86_64 r17，并核上文官方SHA
 以下在仓库根目录PowerShell执行，已存在的输出目录不得覆盖；重新试跑时使用新的attempt后缀。长任务检查具体PID/进程状态与日志后继续，不能仅因一次观察超时重启。
 
 ```powershell
-$pilotRoot = 'D:/cdl/aw_pilot_v1'
+$pilotRoot = $env:AW_PILOT
 $pilotPython = "$pilotRoot/env/python.exe"
 $sdkRoot = "$PWD/auto_explore/results/acl_study/android_sdk_ascii"
 $env:PYTHONPATH = "$PWD/auto_explore/src;$PWD"

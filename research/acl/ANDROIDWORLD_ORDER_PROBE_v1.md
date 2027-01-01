@@ -7,9 +7,9 @@
 在仓库根目录执行。输出仅含计数，已存在时换新文件名。固定 3B 批次前 10 个已结束 episode，后续进行中的记录不追加入本次结果。
 
 ```powershell
-$py = 'D:/cdl/aw_pilot_v1/env/python.exe'
+$py = "$env:AW_PILOT/env/python.exe"
 & $py -B -m unittest research.acl.tests.test_androidworld_order_probe
-& $py -B -m collect.androidworld_order_probe --pilot D:/cdl/aw_pilot_v1 --compare D:/cdl/aw_model_compare_v1 --completed-3b 10 --output tmp/aw_methods_v1/order/probe03.json
+& $py -B -m collect.androidworld_order_probe --pilot $env:AW_PILOT --compare $env:AW_MODEL_COMPARE --completed-3b 10 --output tmp/aw_methods_v1/order/probe03.json
 ```
 
 ## 历史表

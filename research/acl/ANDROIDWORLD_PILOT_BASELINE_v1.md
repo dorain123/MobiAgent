@@ -27,6 +27,6 @@
 
 数据规模和覆盖仍不足以开始一轮有说服力的训练：23/24候选属于导航标签，唯一非导航标签为Search contacts。所有候选保留`semantic_completion=unverified`及`instruction_quality=not_human_validated`，真实人评数量为0；本pilot排除在后续最终测试之外。0/20是自由探索偶然达成率，不是任务条件策略benchmark成绩。
 
-运行入口见[本机运行说明](ANDROIDWORLD_PILOT_RUNBOOK.md)。本机原始数据在`D:/cdl/aw_pilot_v1/pilot_004`，导出与自动审计在`quality_004_v1`，均不进入Git。固定清单SHA256为`19f9eb66ee5b107bb262bb64e9b81cca28827debad67ba3d99815c39caf37277`。49个采集源文件与启动时绑定一致；旧训练/统计入口未修改。
+运行入口见[本机运行说明](ANDROIDWORLD_PILOT_RUNBOOK.md)。本机原始数据在`$env:AW_PILOT/pilot_004`，导出与自动审计在`quality_004_v1`，均不进入Git。固定清单SHA256为`19f9eb66ee5b107bb262bb64e9b81cca28827debad67ba3d99815c39caf37277`。49个采集源文件与启动时绑定一致；旧训练/统计入口未修改。
 
 独立工作副本已通过真实导入、新增21项窄测试及原有159项collector测试。这证明该范围的工程检查通过，不代替语义人评或新benchmark结果。后续将单独报告应用profile和点坐标接口诊断，不覆盖这份基线记录。

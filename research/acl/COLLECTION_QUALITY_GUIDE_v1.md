@@ -13,9 +13,9 @@
 按[运行指南](ANDROIDWORLD_PILOT_RUNBOOK.md)准备本机独立 Python 环境。在仓库根目录的 PowerShell 会话执行以下命令，只写仓库外的新清单，不启动设备或模型。清单包含评估端私有数据，不要提交或作为模型输入。
 
 ```powershell
-$pilotPython = 'D:/cdl/aw_pilot_v1/env/python.exe'
+$pilotPython = "$env:AW_PILOT/env/python.exe"
 $env:PYTHONPATH = "$PWD/auto_explore/src;$PWD"
-$out = Join-Path 'D:/cdl/aw_pilot_v1' ("quality_" + [guid]::NewGuid().ToString('N'))
+$out = Join-Path $env:AW_PILOT ("quality_" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $out -ErrorAction Stop | Out-Null
 $base = @('-m', 'collect.run_androidworld_collection', '--prepare', '--seed-start', '20261231')
 $guided = $base + @('--explorer-prompt', 'auto_explore/prompts/explorer_collection_quality_v1.md')

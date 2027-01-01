@@ -27,8 +27,8 @@
 在项目根目录用安装 Pillow 的 Python 运行。准备版号必须全新，已有 pilot_v1 不可覆盖。每个 --group 传条件名和一个由 [grounding 导出器](../../collect/androidworld_grounding.py) 生成的目录。若同一条件有多批，可按预定顺序重复同一条件名，不能重复同一个输入绑定。
 
 ```powershell
-$py = 'D:/cdl/aw_pilot_v1/env/python.exe'
-$pilot = 'D:/cdl/aw_pilot_v1'
+$py = "$env:AW_PILOT/env/python.exe"
+$pilot = $env:AW_PILOT
 $base = 'tmp/aw_methods_v1/review'
 & $py -m collect.androidworld_blind_review prepare `
   --group baseline "$pilot/quality_004_v1" --group profile "$pilot/quality_profile_001" `

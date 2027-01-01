@@ -35,7 +35,7 @@
 在项目根目录运行。实算结果保存在本机 `tmp/aw_methods_v1/yield/pilot_v1.json` 和 `training_decoder.json`。以下使用新文件名，拒绝覆盖。每个 --batch 依次提供唯一批次名、冻结清单、原始采集目录、导出目录。跨批顺序由参数顺序指定，批内按 progress 记录并对照清单、episode 回执及导出顺序，不按文件名重排。
 
 ```powershell
-$p = 'D:/cdl/aw_pilot_v1'
+$p = $env:AW_PILOT
 $out = 'tmp/aw_methods_v1/yield'
 & "$p/env/python.exe" -B -m collect.androidworld_yield_audit `
   --batch baseline "$p/pilot_manifest_v2.json" "$p/pilot_004" "$p/quality_004_v1" `

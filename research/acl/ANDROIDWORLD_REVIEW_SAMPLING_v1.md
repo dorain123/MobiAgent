@@ -43,8 +43,8 @@
 
 ```powershell
 $env:PYTHONPATH="$PWD/auto_explore/src;$PWD"
-& D:/cdl/aw_pilot_v1/env/python.exe -B -m unittest discover -s research/acl/tests -p test_androidworld_review_sampling.py -v
-& D:/cdl/aw_pilot_v1/env/python.exe -B -m collect.androidworld_review_sampling --root D:/cdl/aw_pilot_v1 --output tmp/aw_methods_v1/sampling
+& "$env:AW_PILOT/env/python.exe" -B -m unittest discover -s research/acl/tests -p test_androidworld_review_sampling.py -v
+& "$env:AW_PILOT/env/python.exe" -B -m collect.androidworld_review_sampling --root $env:AW_PILOT --output tmp/aw_methods_v1/sampling
 ```
 
 结果文件为 `tmp/aw_methods_v1/sampling/comparison.json`。每项依次为均值、排序后零基第 50 和第 450 项。未出现的批次计数项按零读。

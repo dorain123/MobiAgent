@@ -8,7 +8,7 @@
 - 服务别名：`autosearch-local-qwen3b`，这里3b是参数规模，不是Qwen3。Explorer、Decider、Grounder共用同一份权重。最新版本将语义动作决策与独立截图定位分开调用，Grounder仍是同一个3B模型。
 - AndroidWorld revision：`2482603679e6e0f021b71885a39cd22fb4676550`；独立Python3.11.18环境。
 - 专用API33 Google APIs x86_64 r17模拟器，1080×2400，WHPX、2核、3072MB。仅验证Clock、Contacts、Markor及必要辅助应用，不代表全部116个任务已安装可用。
-- 原始数据、模型请求、失败留证、版本快照在仓库外 `D:/cdl/aw_pilot_v1/`，不提交GitHub；运行方式见[runbook](ANDROIDWORLD_PILOT_RUNBOOK.md)。
+- 原始数据、模型请求、失败留证、版本快照在仓库外 `$env:AW_PILOT/`，不提交GitHub；运行方式见[runbook](ANDROIDWORLD_PILOT_RUNBOOK.md)。
 
 ## 评估口径
 
