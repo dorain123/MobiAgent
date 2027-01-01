@@ -32,8 +32,9 @@ final state check for all 20 new durations. The last ten durations
 add 52 image--instruction pairs in the model arm without expanding
 its 11 control groups. Both arms supply identical templated button
 instructions, click points and boxes in all 64 training pairs.
-We find no clear difference between the resulting grounding
-adapters on a previously inspected mobile benchmark. Measuring both
+Across three training seeds, grounding accuracy on a previously
+inspected mobile benchmark averages 85.76\% for the model arm,
+85.10\% for the script and 84.83\% for the base. Measuring both
 input growth and control coverage reveals what additional
 collection buys within a parameterized task.
 \end{abstract}
@@ -341,8 +342,8 @@ study uses one emulator layout and several hand-authored page
 predicates. The strongest task result concerns a single grammar
 and application. Our programmatic checks do not replace independent
 human judgments. The same model supplied both sets of visual ratings.
-Our resampling intervals condition on the fitted models and one
-collection per condition. They omit independent collection variability.
+The grounding intervals condition on the fitted models and a fixed
+training set per condition. They omit independent collection variability.
 The mobile endpoint was previously inspected and serves as a
 regression check. We have no evidence of general quality
 non-inferiority or lower total cost than human collection.

@@ -50,7 +50,7 @@ validation sources, their shared images and the old training images leaves
 
 \paragraph{What can the device records corroborate?}
 After inspecting one path per nonempty directory (83 clicks), we
-defined a screen for the remaining audit. For each reference we
+defined a filter for the full audit. For each reference we
 read the UI tree filed under the same step number. We found all
 91,829 trees, including repeats. The recorded box occurred at the
 point for 16,419 candidates. Independently, 9,526 points fell in
@@ -303,26 +303,42 @@ We selected no checkpoint using either evaluation.
 \toprule
 Grounding set & Base & Script & Model\\
 \midrule
-Contacts (10) & 8 & 9 & 9\\
-Markor (8) & 6 & 8 & 7\\
-Mobile (501) & 425 & 427 & 431\\
-\quad Text (290) & 273 & 272 & 273\\
-\quad Icon (211) & 152 & 155 & 158\\
+Dev., seed 42 & 14 & 17 & 16\\
+\quad seed 43 & 14 & 17 & 16\\
+\quad seed 44 & 14 & 15 & 15\\
+Mean (\%) & 77.78 & 90.74 & 87.04\\
+\midrule
+Mobile, seed 42 & 425 & 427 & 431\\
+\quad seed 43 & 425 & 427 & 429\\
+\quad seed 44 & 425 & 425 & 429\\
+Mean (\%) & 84.83 & 85.10 & 85.76\\
 \bottomrule
 \end{tabular}
-\caption{Correct clicks for training seed 42. Script and Model
-identify the collector that produced 64 training inputs. Text
-and icon partition the mobile row in a post hoc breakdown.}
+\caption{Correct clicks on 18 development and 501 mobile examples.
+Script and Model identify the collector of 64 training inputs.
+The base predictions are fixed across training seeds.}
 \label{tab:downstream}
 \end{table}
 
-On the two development apps, the model-collected adapter corrected
-two base errors and the script-collected adapter corrected three
-(Table~\ref{tab:downstream}). On mobile, the first corrected 17 and
-introduced 11, for a change of $+1.20$ percentage points. The second
-corrected 13 and introduced 11, for $+0.40$ points.
-We resampled the 247 screenshot clusters in paired fashion 10,000
-times, conditional on the fitted models. The 95\% intervals were
-$[-0.80,3.21]$ and $[-1.41,2.26]$ points, respectively. The direct
-model-versus-script difference was $+0.80$ points $[-0.19,1.80]$.
-These data are consistent with small gains or losses.
+For training seed 42 the model arm corrected 17 base errors on mobile
+and introduced 11. The script arm corrected 13 and introduced 11.
+Their direct difference was $+0.80$ percentage points with a paired
+95\% interval of $[-0.19,1.80]$. After seeing this result, we trained
+with seeds 43 and 44 using the same two collections
+(Table~\ref{tab:downstream}). We averaged the paired difference for
+each instruction across seeds and resampled the 247 mobile screenshot
+clusters 10,000 times. Relative to the base, the model arm gained
+$0.93$ points $[-0.96,2.86]$ and the script arm gained $0.27$
+$[-1.53,2.07]$.
+
+The model arm exceeded the script arm by $0.67$ points
+$[0.14,1.24]$ on mobile. Twelve instructions had different mean
+scores, ten favoring the model arm and two favoring the script.
+No instruction favored the same arm in every seed. In a post hoc
+breakdown, the model arm's net gain over the base came entirely
+from the 211 icon instructions. On the two development apps, the
+model arm trailed the script by $3.70$ points $[-7.94,0.00]$ across
+15 screenshot clusters. These exploratory intervals condition on
+the six fitted adapters and do not account for multiple comparisons.
+The collectors provided identical paired action labels. The mobile
+gap therefore cannot establish a benefit from language planning.
